@@ -10,12 +10,6 @@
 			"database_id": "7f44ac21-4512-4eac-a4ea-a308c5fc35c2"
 		}
 	],
-	"r2_buckets": [
-		{
-			"binding": "MEDIA",
-			"bucket_name": "real-estate-software-media"
-		}
-	],
 	"triggers": {
 		"crons": ["* * * * *"]
 	}
