@@ -1,0 +1,1090 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Real Estate Software",
+		"description": "AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India",
+		"author": "Real Estate Software"
+	},
+	"settings": {
+		"title": "Real Estate Software",
+		"tagline": "AI-Powered Real Estate CRM India for Developers, Builders, and Brokers",
+		"seo": { "titleSeparator": "—" }
+	},
+	"blockTypes": [
+		{
+			"slug": "marketing_hero",
+			"label": "Hero",
+			"description": "A prominent page introduction with optional calls to action and media",
+			"icon": "sparkle",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
+						{ "slug": "primary_cta_label", "label": "Primary button text", "type": "string" },
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$" }
+						},
+						{ "slug": "secondary_cta_label", "label": "Secondary button text", "type": "string" },
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$" }
+						},
+						{ "slug": "micro_copy", "label": "Micro-copy (shown below buttons)", "type": "string" },
+						{ "slug": "image", "label": "Image", "type": "image" },
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Announcement (shown above the headline)",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow_url",
+							"label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+						},
+						{
+							"slug": "centered",
+							"label": "Center the layout",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_features",
+			"label": "Features",
+			"description": "A grid of product or service features",
+			"icon": "squares-four",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
+						{ "slug": "intro", "label": "Intro paragraph(s) before cards", "type": "text" },
+						{ "slug": "outro", "label": "Closing paragraph(s) after cards", "type": "text" },
+						{
+							"slug": "features",
+							"label": "Features",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": [
+											"zap",
+											"shield",
+											"users",
+											"chart",
+											"code",
+											"globe",
+											"heart",
+											"star",
+											"check",
+											"lock",
+											"clock",
+											"cloud",
+											"building",
+											"leaf",
+											"gauge",
+											"thermometer",
+											"plug",
+											"bell",
+											"file",
+											"sun",
+											"trend"
+										]
+									},
+									{ "slug": "title", "label": "Title", "type": "string", "required": true },
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_testimonials",
+			"label": "Testimonials",
+			"description": "Customer quotes and attribution. The first quote is shown large",
+			"icon": "quotes",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the quotes)",
+							"type": "string"
+						},
+						{
+							"slug": "testimonials",
+							"label": "Testimonials",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "quote",
+										"label": "Quote (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									},
+									{ "slug": "author", "label": "Author name", "type": "string", "required": true },
+									{ "slug": "role", "label": "Role or title", "type": "string" },
+									{ "slug": "company", "label": "Company", "type": "string" },
+									{
+										"slug": "avatar",
+										"label": "Avatar (initials show when empty)",
+										"type": "image"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_pricing",
+			"label": "Pricing",
+			"description": "A comparison of up to three pricing plans",
+			"icon": "tag",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{
+							"slug": "plans",
+							"label": "Plans",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 3,
+								"subFields": [
+									{ "slug": "name", "label": "Plan name", "type": "string", "required": true },
+									{ "slug": "price", "label": "Price", "type": "string", "required": true },
+									{ "slug": "period", "label": "Period", "type": "string" },
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{ "slug": "features", "label": "Features (one per line)", "type": "text" },
+									{
+										"slug": "cta_label",
+										"label": "Button text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "cta_url",
+										"label": "Button link (starts with /, https://, mailto:, tel: or #)",
+										"type": "string",
+										"required": true
+									},
+									{ "slug": "highlighted", "label": "Highlight this plan", "type": "boolean" },
+									{
+										"slug": "badge",
+										"label": "Badge text, for example Most popular",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_faq",
+			"label": "FAQ",
+			"description": "A list of frequently asked questions",
+			"icon": "question",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
+						{
+							"slug": "items",
+							"label": "Questions",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 12,
+								"subFields": [
+									{ "slug": "question", "label": "Question", "type": "string", "required": true },
+									{
+										"slug": "answer",
+										"label": "Answer (leave a blank line between paragraphs)",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_logos",
+			"label": "Logo wall",
+			"description": "A scrolling row of customer or partner logos. Names without a logo show as text",
+			"icon": "buildings",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "headline",
+							"label": "Section label (small text above the logos)",
+							"type": "string"
+						},
+						{
+							"slug": "logos",
+							"label": "Logos",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 24,
+								"subFields": [
+									{ "slug": "name", "label": "Company name", "type": "string", "required": true },
+									{ "slug": "logo", "label": "Logo", "type": "image" }
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_split",
+			"label": "Text and image",
+			"description": "A headline, copy and checklist beside a photo",
+			"icon": "square-half",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{ "slug": "points", "label": "Checklist (one item per line)", "type": "text" },
+						{ "slug": "cta_label", "label": "Link text", "type": "string" },
+						{
+							"slug": "cta_url",
+							"label": "Link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+						},
+						{ "slug": "image", "label": "Image", "type": "image" },
+						{
+							"slug": "image_caption",
+							"label": "Image caption (shown on the photo)",
+							"type": "string"
+						},
+						{
+							"slug": "image_first",
+							"label": "Show the image first",
+							"type": "boolean",
+							"defaultValue": false
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_stats",
+			"label": "Stats",
+			"description": "Headline numbers on a dark panel",
+			"icon": "chart-bar",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (shown muted after the headline)",
+							"type": "text"
+						},
+						{
+							"slug": "stats",
+							"label": "Stats",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{ "slug": "value", "label": "Value", "type": "string", "required": true },
+									{ "slug": "label", "label": "Label", "type": "string", "required": true }
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_cta",
+			"label": "Call to action",
+			"description": "A closing call to action over a photo or dark panel",
+			"icon": "cursor-click",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{
+							"slug": "body",
+							"label": "Body (leave a blank line between paragraphs)",
+							"type": "text"
+						},
+						{ "slug": "primary_cta_label", "label": "Primary button text", "type": "string" },
+						{
+							"slug": "primary_cta_url",
+							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+						},
+						{ "slug": "secondary_cta_label", "label": "Secondary button text", "type": "string" },
+						{
+							"slug": "secondary_cta_url",
+							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+						},
+						{ "slug": "micro_copy", "label": "Micro-copy (shown below buttons)", "type": "string" },
+						{ "slug": "image", "label": "Background image", "type": "image" },
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_contact",
+			"label": "Contact options",
+			"description": "Cards that point readers to the right email address, phone number or page",
+			"icon": "address-book",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
+						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
+						{
+							"slug": "options",
+							"label": "Contact options",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "icon",
+										"label": "Icon",
+										"type": "select",
+										"required": true,
+										"options": ["email", "support", "sales", "phone", "chat", "location"]
+									},
+									{ "slug": "title", "label": "Title", "type": "string", "required": true },
+									{
+										"slug": "description",
+										"label": "Description (leave a blank line between paragraphs)",
+										"type": "text"
+									},
+									{
+										"slug": "link_label",
+										"label": "Link text",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "link_url",
+										"label": "Link (starts with /, https://, mailto:, tel: or #)",
+										"type": "url",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_text",
+			"label": "Text",
+			"description": "Long-form text with headings, lists and links, for pages like About or Privacy",
+			"icon": "article",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#pricing)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "marketing_table",
+			"label": "Comparison Table",
+			"description": "A two-column comparison table",
+			"icon": "table",
+			"category": "Marketing",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{ "slug": "subheadline", "label": "Second sentence (muted)", "type": "text" },
+						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
+						{ "slug": "col1_header", "label": "Column 1 heading", "type": "string", "required": true },
+						{ "slug": "col2_header", "label": "Column 2 heading", "type": "string", "required": true },
+						{
+							"slug": "rows",
+							"label": "Rows",
+							"type": "repeater",
+							"required": true,
+							"validation": {
+								"minItems": 1,
+								"maxItems": 10,
+								"subFields": [
+									{ "slug": "col1_title", "label": "Column 1 item title", "type": "string", "required": true },
+									{ "slug": "col1_desc", "label": "Column 1 item description", "type": "text", "required": true },
+									{ "slug": "col2_title", "label": "Column 2 item title", "type": "string", "required": true },
+									{ "slug": "col2_desc", "label": "Column 2 item description", "type": "text", "required": true }
+								]
+							}
+						},
+						{
+							"slug": "anchor_id",
+							"label": "Section ID (lowercase, for links like /#solutions)",
+							"type": "string",
+							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": ["drafts", "revisions", "preview", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"marketing_hero",
+							"marketing_features",
+							"marketing_testimonials",
+							"marketing_pricing",
+							"marketing_faq",
+							"marketing_logos",
+							"marketing_split",
+							"marketing_stats",
+							"marketing_table",
+							"marketing_cta",
+							"marketing_contact",
+							"marketing_text"
+						],
+						"maxItems": 20
+					}
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Platform",
+					"url": "/#platform"
+				},
+				{
+					"type": "custom",
+					"label": "AI Features",
+					"url": "/#ai-features"
+				},
+				{
+					"type": "custom",
+					"label": "How It Works",
+					"url": "/#how-it-works"
+				},
+				{
+					"type": "custom",
+					"label": "Integrations",
+					"url": "/#integrations"
+				},
+				{
+					"type": "custom",
+					"label": "FAQ",
+					"url": "/#faq"
+				},
+				{
+					"type": "custom",
+					"label": "Book a Free Demo",
+					"url": "#book-demo",
+					"cssClasses": "button"
+				}
+			]
+		},
+		{
+			"name": "footer_product",
+			"label": "Product",
+			"items": [
+				{ "type": "custom", "label": "Platform", "url": "/#platform" },
+				{ "type": "custom", "label": "AI Features", "url": "/#ai-features" },
+				{ "type": "custom", "label": "How It Works", "url": "/#how-it-works" },
+				{ "type": "custom", "label": "Integrations", "url": "/#integrations" }
+			]
+		},
+		{
+			"name": "footer_company",
+			"label": "Solutions",
+			"items": [
+				{ "type": "custom", "label": "Developers & Brokers", "url": "/#solutions" },
+				{ "type": "custom", "label": "Security", "url": "/#security" },
+				{ "type": "custom", "label": "FAQ", "url": "/#faq" },
+				{ "type": "custom", "label": "Contact", "url": "/contact" }
+			]
+		},
+		{
+			"name": "footer_support",
+			"label": "Support",
+			"items": [
+				{ "type": "custom", "label": "Book a Free Demo", "url": "/contact" },
+				{ "type": "custom", "label": "Talk to Sales", "url": "mailto:sales@realestatesoftware.co.in" },
+				{ "type": "custom", "label": "Support", "url": "mailto:support@realestatesoftware.co.in" }
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "AI-Powered Real Estate CRM India",
+							"headline": "The All-in-One Real Estate CRM Software for Developers, Builders, and Brokers",
+							"subheadline": "Capture leads, automate WhatsApp and AI voice follow-ups, schedule site visits, manage live inventory, track channel partners, and streamline post-sales handover in one unified platform built for Indian real estate teams.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "#book-demo",
+							"secondary_cta_label": "See How It Works",
+							"secondary_cta_url": "/#how-it-works",
+							"micro_copy": "Built for Indian Builders, Developers, Channel Partners & Real Estate Agencies • Fast Setup"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"anchor_id": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Your Leads Are Not the Problem.",
+							"subheadline": "Fragmented Follow-Up Is.",
+							"intro": "Whether you are a developer managing multi-tower launches or a brokerage closing resale and primary deals, your team is juggling property portals, WhatsApp chats, call logs, spreadsheets, inventory sheets, and handover files. Every tool switch costs time. Every gap loses a buyer.\n\nThe effort is there. The system is not.",
+							"outro": "The real problem is not effort. It is disconnection.\n\nYour leads, conversations, inventory, site visits, channel partners, and post-sales work sit in different places. Your team spends its day connecting the dots instead of converting buyers.",
+							"features": [
+								{
+									"icon": "globe",
+									"title": "1. Leads Live Everywhere",
+									"description": "Enquiries arrive from 99acres, MagicBricks, Housing.com, Google Ads, Meta, WhatsApp, walk-ins, and channel partners.\nWithout dedicated real estate lead management software, leads stay scattered across tools.\nNobody has one clean view of who came in, who was called, and who is still waiting."
+								},
+								{
+									"icon": "clock",
+									"title": "2. Follow-Ups Depend on Memory",
+									"description": "Sales reps make calls without context and dial leads that were already spoken to.\nBuyers ready to book are missed because follow-ups rely on memory.\nCalling a hot buyer without knowing their budget or configuration requirement kills conversions."
+								},
+								{
+									"icon": "building",
+									"title": "3. Site Visits and Inventory Disconnect",
+									"description": "Agents check one sheet for availability, another for site visits, and a third for bookings.\nUnits get blocked twice and visits are scheduled without the right executive.\nManagers chase status updates instead of closing deals."
+								},
+								{
+									"icon": "file",
+									"title": "4. Handover and Payouts Stall",
+									"description": "For developers: post-booking docs, demand letters, and registration turn into spreadsheet chaos.\nFor brokers: tracking client visits, developer tagging, and commission payouts becomes endless follow-up.\nCritical handover and payout milestones slip without one connected system."
+								}
+							]
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "platform",
+							"anchor_id": "platform",
+							"eyebrow": "Solution",
+							"headline": "Real Estate Software Brings Your Entire Sales Lifecycle Into One Platform",
+							"body": "From instant lead capture and inbuilt AI qualification to site-visit scheduling, real-time inventory, channel partner tracking, and post-sales handover, everything stays connected in one AI real estate CRM.\n\nOne lead record. One conversation history. One sales pipeline. One source of truth."
+						},
+						{
+							"_type": "marketing_table",
+							"_version": 1,
+							"_key": "solutions",
+							"anchor_id": "solutions",
+							"eyebrow": "Built for Both Sides of Real Estate",
+							"headline": "Built Equally for Developers & Builders and Brokers & Agencies",
+							"subheadline": "Most tools force you to adapt to rigid templates. Real Estate Software adapts to how your team actually sells property in India.",
+							"col1_header": "For Real Estate Developers & Builders",
+							"col2_header": "For Real Estate Brokers, Agencies & Channel Partners",
+							"rows": [
+								{
+									"col1_title": "Multi-Project & Tower Inventory",
+									"col1_desc": "Live unit status (Available, Blocked, Booked) across phases and towers with zero double-booking.",
+									"col2_title": "Centralized Multi-Developer Pipeline",
+									"col2_desc": "Manage leads across dozens of builder projects from a single screen."
+								},
+								{
+									"col1_title": "Channel Partner Management",
+									"col1_desc": "Register partner leads with timestamped tagging, prevent ownership disputes, and track commission payouts.",
+									"col2_title": "Client Requirement Matching",
+									"col2_desc": "Instantly match buyer budgets, locations, and BHK preferences against your active property listings."
+								},
+								{
+									"col1_title": "Cost Sheets & Post-Sales Handover",
+									"col1_desc": "Generate transparent cost sheets, track payment milestones, demand letters, and key handover checklists.",
+									"col2_title": "Site-Visit & Brokerage Tracking",
+									"col2_desc": "Log every builder visit, protect client attribution, and track pending vs. cleared commissions."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "ai-features",
+							"anchor_id": "ai-features",
+							"eyebrow": "Core AI Features",
+							"headline": "Inbuilt AI That Works Around the Clock",
+							"subheadline": "As a modern AI CRM for real estate, our platform doesn't just store contacts—it actively engages, qualifies, and follows up with buyers even when your team is offline.",
+							"features": [
+								{
+									"icon": "zap",
+									"title": "Instant Lead Qualification",
+									"description": "Inbuilt AI asks the right questions, captures budget, preferred location, BHK configuration, and buying timeline, and routes hot leads to the right salesperson."
+								},
+								{
+									"icon": "users",
+									"title": "24/7 WhatsApp AI Conversations",
+									"description": "Buyers get instant answers on WhatsApp at midnight, on weekends, and during site visits without waiting for an agent."
+								},
+								{
+									"icon": "bell",
+									"title": "Automated AI Voice Calling",
+									"description": "Run automated inbound and outbound AI phone calls to greet new enquiries, verify buyer interest, confirm site visits, and re-engage cold leads."
+								},
+								{
+									"icon": "clock",
+									"title": "Automated Site-Visit Booking",
+									"description": "The AI schedules visits onto your team's calendar, shares Google Maps location pins on WhatsApp, and sends timely reminders to reduce no-shows."
+								},
+								{
+									"icon": "trend",
+									"title": "Always-On Campaign Response",
+									"description": "Leads from portals, Google Ads, and Meta Ads are contacted within seconds—while buyer intent is at its peak."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "operations",
+							"anchor_id": "operations",
+							"eyebrow": "ONE PLATFORM, NO ADD-ONS",
+							"headline": "Beyond Basic Lead Tracking. Built for Real Estate Operations.",
+							"subheadline": "Marketing, calling, site visits, inventory, and post-sales run inside the same real estate CRM software, so nothing needs stitching together.",
+							"features": [
+								{
+									"icon": "check",
+									"title": "Post-Sales and Handover",
+									"description": "Take every buyer from booking to possession with milestone checklists, assigned owners, and payment timelines."
+								},
+								{
+									"icon": "trend",
+									"title": "Marketing Automation",
+									"description": "Run automated drip campaigns, nurture dormant leads, and re-target interested buyers across channels."
+								},
+								{
+									"icon": "zap",
+									"title": "AI Calling & Site-Visit Automation",
+									"description": "Make automated outbound/inbound AI calls, confirm site visits, and send reminders without manual dialing."
+								},
+								{
+									"icon": "file",
+									"title": "Documentation Tracking",
+									"description": "Track booking forms, agreements, registration status, demand letters, and approvals in one central file."
+								},
+								{
+									"icon": "users",
+									"title": "Channel Partner Management",
+									"description": "Register broker leads, protect lead ownership, and reconcile brokerage payouts without disputes."
+								},
+								{
+									"icon": "globe",
+									"title": "WhatsApp Business Automation",
+									"description": "Turn India's highest-response messaging app into a structured, trackable sales channel."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "how-it-works",
+							"anchor_id": "how-it-works",
+							"eyebrow": "How It Works",
+							"headline": "From First Enquiry to Final Handover in One Connected Workflow",
+							"subheadline": "Most real estate teams lose deals in the handoffs between marketing, pre-sales, site visits, and closing. With our real estate lead management software, every action updates the same buyer record automatically.",
+							"features": [
+								{
+									"icon": "zap",
+									"title": "01 | Capture & Instant AI Qualification",
+									"description": "Enquiries from property portals, Google Ads, Meta Ads, walk-ins, and channel partners flow into one central lead record. Inbuilt AI immediately responds via WhatsApp and voice call, captures budget, configuration, and timeline, removes duplicates, and assigns qualified buyers to the right executive."
+								},
+								{
+									"icon": "clock",
+									"title": "02 | Guided Follow-Ups & Site-Visit Scheduling",
+									"description": "Sales reps work from a single timeline showing every call recording, WhatsApp chat, and ad source. Automated nurture sequences keep buyers warm, while AI books site visits, assigns the right relationship manager, and sends WhatsApp location pins and reminders."
+								},
+								{
+									"icon": "building",
+									"title": "03 | Live Inventory Sync & Deal Closure",
+									"description": "During the site visit or negotiation, teams check real-time unit availability across projects and towers from the same screen. Once a buyer decides, block the unit instantly without double-booking, generate cost sheets, and log the deal with full source or broker attribution."
+								},
+								{
+									"icon": "check",
+									"title": "04 | Seamless Post-Sales, Handover & Payouts",
+									"description": "Instead of starting over on spreadsheets, the closed deal transitions directly into post-sales inside the same CRM. Track payment schedules, demand letters, documentation, and key handover—or track developer invoices and brokerage payouts for agency teams."
+								}
+							]
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "marketing-automation",
+							"anchor_id": "marketing-automation",
+							"eyebrow": "AI Marketing Automation",
+							"headline": "Run Smarter Campaigns. Connect Ad Spend Directly to Site Visits.",
+							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Connect your marketing directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
+							"points": "Instant Ad & Portal Lead Sync: Zero-delay capture from Google Ads, Meta Lead Ads (Facebook & Instagram), website forms, and property portals.\nMulti-Channel AI Nurture Flows: Automated follow-up sequences across WhatsApp, AI voice calls, SMS, and email tailored to buyer interest.\nSmart Lead Re-Engagement: Automatically revive old or unresponsive enquiries when new inventory, offers, or price revisions launch.\nSource-to-Booking ROI Tracking: See exactly which campaigns, ad sets, and portals generate site visits and closed deals—not just raw clicks.",
+							"cta_label": "Explore Marketing & Lead Automation",
+							"cta_url": "#book-demo"
+						},
+						{
+							"_type": "marketing_split",
+							"_version": 1,
+							"_key": "pre-sales-ai",
+							"anchor_id": "pre-sales-ai",
+							"eyebrow": "AI for Pre-Sales",
+							"headline": "24/7 Conversational AI That Qualifies Buyers and Books Visits",
+							"body": "Buyers enquire late at night, during lunch breaks, and over weekends. Our inbuilt conversational AI across WhatsApp and Voice ensures no buyer ever waits in a queue.",
+							"points": "Natural Conversations on WhatsApp & Voice: Engages inbound and outbound enquiries naturally, answers project FAQs, and shares brochures or floor plans instantly.\nStructured Requirement Capture: Automatically logs budget, preferred location, unit configuration, and purchase timeline directly into the CRM fields.\nDirect Calendar & Visit Scheduling: Checks rep availability, books the site visit, and triggers automated WhatsApp confirmations and reminders.\nContext-Rich Agent Handoff: When a buyer is ready to speak with a human or arrives on site, your sales rep gets the full chat transcript, call summary, and requirement card.",
+							"cta_label": "Book a Live AI Demo",
+							"cta_url": "#book-demo"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "integrations-stack",
+							"anchor_id": "integrations",
+							"eyebrow": "Integrations & Ecosystem",
+							"headline": "Connects With Your Entire Real Estate & Marketing Stack",
+							"subheadline": "Eliminate manual data entry. Sync your telephony, messaging, ad platforms, enterprise systems, and PropTech tools directly with Real Estate Software.",
+							"features": [
+								{
+									"icon": "plug",
+									"title": "Communication & Telephony",
+									"description": "WhatsApp Business API, Exotel (Cloud Telephony & Call Recording)"
+								},
+								{
+									"icon": "trend",
+									"title": "Marketing & Lead Generation",
+									"description": "Google Ads, Facebook & Meta Lead Ads, Property Portals & Website Forms"
+								},
+								{
+									"icon": "cloud",
+									"title": "Enterprise & CRM Ecosystem",
+									"description": "SAP, Salesforce, Zoho"
+								},
+								{
+									"icon": "building",
+									"title": "PropTech Partner Integrations",
+									"description": "CRE Matrix, FloorTap, PropVR, HomeCapital, The Phygital Studio"
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "security",
+							"anchor_id": "security",
+							"eyebrow": "Product Trust & Security",
+							"headline": "Designed for Data Security, Transparency, and Fast Adoption",
+							"subheadline": "Choosing a new real estate CRM India platform shouldn't mean months of complex IT setup or risking your buyer database.",
+							"features": [
+								{
+									"icon": "lock",
+									"title": "100% Data Ownership & Role-Based Access",
+									"description": "Control exactly who can view, edit, or export leads. Mask phone numbers for calling teams and protect your database from unauthorized downloads."
+								},
+								{
+									"icon": "cloud",
+									"title": "Dedicated Onboarding & Data Migration",
+									"description": "Our team helps import your existing Excel sheets, configure your project inventory or property listings, and connect your WhatsApp and ad accounts in days."
+								},
+								{
+									"icon": "shield",
+									"title": "Transparent Architecture",
+									"description": "No hidden per-message markups on WhatsApp APIs and no bloated legacy modules you never use—just clean, fast software built for daily real estate sales."
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"anchor_id": "faq",
+							"headline": "Common Questions About Real Estate Software",
+							"items": [
+								{
+									"question": "What makes this different from generic CRM tools?",
+									"answer": "Generic CRMs don't understand towers, unit blocking, cost sheets, channel partner tagging, or site-visit workflows. Real Estate Software is purpose-built real estate CRM software designed specifically for how Indian builders, developers, and brokers capture leads and close property deals."
+								},
+								{
+									"question": "How do the inbuilt AI features work for pre-sales?",
+									"answer": "As an AI real estate CRM, the platform includes inbuilt WhatsApp AI and automated AI voice calling. Whenever a new lead arrives from an ad, portal, or website, the AI responds within seconds, answers basic project questions, qualifies budget and configuration, and books site visits automatically."
+								},
+								{
+									"question": "Is this platform suitable for both builders and independent brokers/agencies?",
+									"answer": "Yes. Developers and builders use it to manage multi-tower inventory, channel partner attribution, demand letters, and post-sales handover. Brokers and real estate agencies use it as real estate lead management software to organize buyer requirements, schedule developer site visits, and track brokerage payouts."
+								},
+								{
+									"question": "Can we integrate Google Ads, Meta Ads, WhatsApp, and our existing tools?",
+									"answer": "Yes. You can connect Google Ads, Facebook/Meta Ads, WhatsApp Business API, Exotel telephony, enterprise systems like SAP, Zoho, and Salesforce, as well as PropTech partners including CRE Matrix, PropVR, FloorTap, HomeCapital, and The Phygital Studio."
+								},
+								{
+									"question": "How quickly can our team get started?",
+									"answer": "Most teams go live within a few days. We assist with importing your existing leads, setting up your projects or property listings, configuring WhatsApp and AI workflows, and training your sales reps."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"anchor_id": "demo",
+							"headline": "Ready to Bring Your Entire Real Estate Sales Cycle Into One Platform?",
+							"body": "Stop losing buyers between spreadsheets, portals, and disconnected apps. Book a personalized walkthrough to see how Real Estate Software automates follow-ups, increases site visits, and simplifies closings for your team.",
+							"primary_cta_label": "Book Your Free Personalized Demo",
+							"primary_cta_url": "#book-demo",
+							"micro_copy": "Live product walkthrough tailored to your workflow • No commitment required"
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "contact-hero",
+							"headline": "Book Your Free Personalized Demo",
+							"subheadline": "Live product walkthrough tailored to your workflow • No commitment required. Reach out to the team that fits your needs.",
+							"centered": true
+						},
+						{
+							"_type": "marketing_contact",
+							"_version": 1,
+							"_key": "contact-options",
+							"options": [
+								{
+									"icon": "sales",
+									"title": "Book a Sales Demo",
+									"description": "Walk through multi-tower inventory, WhatsApp & Voice AI pre-sales, and channel partner tracking.",
+									"link_label": "sales@realestatesoftware.co.in",
+									"link_url": "mailto:sales@realestatesoftware.co.in"
+								},
+								{
+									"icon": "support",
+									"title": "Customer Onboarding & Support",
+									"description": "Get help migrating Excel sheets, connecting WhatsApp Business API, or configuring ad integrations.",
+									"link_label": "support@realestatesoftware.co.in",
+									"link_url": "mailto:support@realestatesoftware.co.in"
+								},
+								{
+									"icon": "email",
+									"title": "Partnerships & General",
+									"description": "Connect with us regarding PropTech integrations, channel partner networks, or general enquiries.",
+									"link_label": "hello@realestatesoftware.co.in",
+									"link_url": "mailto:hello@realestatesoftware.co.in"
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,545 @@
+/*
+  theme.css -- Real Estate Software theme overrides.
+  Background: Soft ice-blue / periwinkle-lavender mist (from reference images 1 & 2)
+  Text:       Crisp black (#0B0F19)
+  4-Shade Accent System (from funnel reference image 3):
+    1. Cobalt Blue: #3B66F5
+    2. Sky Blue:    #56B4FC
+    3. Violet:      #9575F8
+    4. Rose Pink:   #F075BE
+*/
+
+:root,
+:root.dark {
+	color-scheme: light;
+
+	/* 4 Funnel Accent Shades */
+	--shade-1: #3b66f5;
+	--shade-2: #56b4fc;
+	--shade-3: #9575f8;
+	--shade-4: #f075be;
+
+	/* Surfaces & Black Text */
+	--color-bg: #eef3ff;
+	--color-surface: rgb(255 255 255 / 0.88);
+	--color-sunken: rgb(255 255 255 / 0.56);
+	--color-text: #0b0f19;
+	--color-text-secondary: #1f2937;
+	--color-muted: #4b5563;
+
+	/* Borders */
+	--color-border: rgb(59 102 245 / 0.12);
+	--color-border-strong: rgb(59 102 245 / 0.26);
+
+	/* Brand & Accent */
+	--color-brand: #3b66f5;
+	--color-brand-strong: #2952e3;
+	--color-brand-soft: #9575f8;
+	--color-on-brand: #ffffff;
+	--color-brand-ring: rgb(59 102 245 / 0.22);
+
+	--color-accent: #9575f8;
+	--color-accent-soft: rgb(149 117 248 / 0.16);
+
+	/* Night panels (for closing CTA without photo) */
+	--color-night: #0f172a;
+	--color-on-night: #ffffff;
+	--color-on-night-muted: rgb(255 255 255 / 0.76);
+
+	/* Frosted glass */
+	--glass-bg: rgb(255 255 255 / 0.78);
+	--chip-bg: rgb(15 23 42 / 0.82);
+	--chip-text: #ffffff;
+
+	/* Ambient glows using the 4 funnel shades */
+	--glow-daylight:
+		radial-gradient(60% 70% at 100% 0%, rgb(86 180 252 / 0.22), transparent 68%),
+		radial-gradient(50% 60% at 0% 100%, rgb(149 117 248 / 0.16), transparent 70%);
+	--glow-dusk:
+		radial-gradient(55% 85% at 88% 0%, rgb(59 102 245 / 0.42), transparent 65%),
+		radial-gradient(45% 70% at 12% 100%, rgb(240 117 190 / 0.28), transparent 70%),
+		radial-gradient(40% 60% at 50% 50%, rgb(149 117 248 / 0.22), transparent 70%);
+
+	/* Shadows */
+	--shadow-card:
+		0 0 0 1px rgb(59 102 245 / 0.1),
+		0 2px 6px rgb(15 23 42 / 0.04),
+		0 12px 30px -12px rgb(59 102 245 / 0.12);
+	--shadow-card-hover:
+		0 0 0 1px rgb(149 117 248 / 0.28),
+		0 4px 10px rgb(15 23 42 / 0.05),
+		0 20px 44px -14px rgb(59 102 245 / 0.2);
+	--shadow-glass:
+		inset 0 0 0 1px rgb(255 255 255 / 0.88),
+		0 0 0 1px rgb(59 102 245 / 0.12),
+		0 12px 32px -12px rgb(59 102 245 / 0.16);
+
+	/* Typography: Playfair Display (Display & Card Headings) + Inter (Body) */
+	--font-heading: var(--font-display);
+	--font-weight-display: 700;
+	--font-weight-heading: 600;
+	--font-size-display: clamp(40px, 5.2vw, 78px);
+	--font-size-h2: clamp(32px, 3.8vw, 50px);
+	--leading-tight: 1.04;
+	--leading-snug: 1.1;
+	--tracking-tight: -0.02em;
+	--tracking-snug: -0.015em;
+}
+
+/* Soft pastel ice-blue & periwinkle-lavender mist site background (Images 1 & 2) */
+body {
+	background-color: #f3f6ff;
+	background-image:
+		radial-gradient(85% 65% at 10% 8%, #e4ecff 0%, transparent 60%),
+		radial-gradient(75% 60% at 92% 14%, #d5e6ff 0%, transparent 58%),
+		radial-gradient(70% 65% at 80% 82%, #e6deff 0%, transparent 62%),
+		radial-gradient(65% 55% at 14% 88%, #e9f1ff 0%, transparent 60%);
+	background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   Animations & 4-Shade Gradient Effects (respects prefers-reduced-motion)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	/* Scroll-reveal base state (applied progressively by PageView.astro) */
+	.reveal-ready {
+		opacity: 0;
+		translate: 0 24px;
+		scale: 0.985;
+		transition:
+			opacity 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			translate 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			scale 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition-delay: calc(var(--stagger, 0) * 75ms);
+		will-change: opacity, translate, scale;
+	}
+
+	.reveal-ready.is-visible {
+		opacity: 1;
+		translate: 0 0;
+		scale: 1;
+	}
+
+	/* Primary CTA: 4-shade gradient flow + sheen */
+	.btn-primary {
+		position: relative;
+		overflow: hidden;
+		background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-2) 45%, var(--shade-3) 80%, var(--shade-4) 100%);
+		background-size: 200% 200%;
+		background-position: 0% 50%;
+		border: none;
+		transition:
+			background-position 450ms var(--ease-out),
+			transform 200ms var(--ease-out),
+			box-shadow 250ms var(--ease-out);
+	}
+
+	.btn-primary::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			115deg,
+			transparent 20%,
+			rgb(255 255 255 / 0.28) 50%,
+			transparent 80%
+		);
+		translate: -120% 0;
+		transition: translate 550ms var(--ease-out);
+		pointer-events: none;
+	}
+
+	.btn-primary:hover {
+		background-position: 100% 50%;
+		transform: translateY(-2px);
+		box-shadow:
+			0 10px 28px -6px rgb(59 102 245 / 0.45),
+			0 4px 16px -4px rgb(149 117 248 / 0.35);
+	}
+
+	.btn-primary:hover::after {
+		translate: 120% 0;
+	}
+
+	.btn-primary:active {
+		transform: translateY(0) scale(0.98);
+	}
+
+	/* Secondary & Glass buttons */
+	.btn-secondary,
+	.btn-glass,
+	.btn-light {
+		transition:
+			transform 200ms var(--ease-out),
+			box-shadow 200ms var(--ease-out),
+			border-color 200ms var(--ease-out);
+	}
+
+	.btn-secondary:hover,
+	.btn-glass:hover,
+	.btn-light:hover {
+		transform: translateY(-2px);
+	}
+
+	/* Card hover elevation + 4-shade icon tile cycle */
+	.card--lift {
+		backdrop-filter: blur(12px);
+		transition:
+			transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			border-color 280ms var(--ease-out);
+	}
+
+	.card--lift:hover {
+		transform: translateY(-4px);
+		box-shadow:
+			0 0 0 1px rgb(149 117 248 / 0.28),
+			0 20px 44px -16px rgb(59 102 245 / 0.2);
+	}
+
+	.icon-tile {
+		transition:
+			transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			background-color 250ms var(--ease-out),
+			color 250ms var(--ease-out);
+	}
+
+	.feature:nth-child(4n + 1) .icon-tile {
+		background: rgb(59 102 245 / 0.12);
+		color: var(--shade-1);
+	}
+	.feature:nth-child(4n + 2) .icon-tile {
+		background: rgb(86 180 252 / 0.16);
+		color: #0284c7;
+	}
+	.feature:nth-child(4n + 3) .icon-tile {
+		background: rgb(149 117 248 / 0.15);
+		color: #7c3aed;
+	}
+	.feature:nth-child(4n + 4) .icon-tile {
+		background: rgb(240 117 190 / 0.15);
+		color: #db2777;
+	}
+
+	.card--lift:hover .icon-tile {
+		transform: scale(1.08) rotate(-2deg);
+	}
+
+	/* Hero announcement pill: static eyebrow (not a CTA), clean contrast */
+	.hero__announce {
+		animation: rise-in 900ms var(--ease-out) both;
+		box-shadow: 0 0 0 1px rgb(59 102 245 / 0.16), 0 4px 14px -6px rgb(59 102 245 / 0.12);
+		cursor: default;
+	}
+
+	/* Hero CTA group & micro-copy below Book a Free Demo */
+	.hero__cta-group {
+		display: grid;
+		gap: 10px;
+	}
+
+	.hero__micro {
+		margin: 0;
+		font-size: 13.5px;
+		line-height: 1.5;
+		color: var(--color-muted);
+	}
+
+	/* Section label / pill across every section */
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		width: fit-content;
+		padding: 6px 14px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.92);
+		border: 1px solid rgb(59 102 245 / 0.22);
+		box-shadow: 0 4px 14px -6px rgb(59 102 245 / 0.16);
+		color: var(--shade-1, #3b66f5);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow::before {
+		content: "";
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-3) 100%);
+		flex: none;
+	}
+
+	/* Features intro & outro paragraphs (Problem section) */
+	.features__intro {
+		max-width: 68ch;
+		margin-block: 0 36px;
+		display: grid;
+		gap: 12px;
+		font-size: 17px;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.features__intro p,
+	.features__outro p {
+		margin: 0;
+	}
+
+	.features__outro {
+		max-width: 68ch;
+		margin-block-start: 40px;
+		display: grid;
+		gap: 10px;
+		font-size: 16.5px;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.features__outro-lead {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(22px, 2.2vw, 28px);
+		line-height: 1.25;
+		color: var(--color-text);
+	}
+
+	/* Media frames smooth zoom on hover */
+	.media__img img {
+		transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.media:hover .media__img img {
+		transform: scale(1.03);
+	}
+
+	/* Checklist items subtle slide */
+	.split__points li {
+		transition: transform 200ms var(--ease-out);
+	}
+
+	.split__points li:hover {
+		transform: translateX(4px);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Problem Section: Watermark Numbers, Point-Wise List & 4-Card Accordion
+   -------------------------------------------------------------------------- */
+#problem .feature {
+	position: relative;
+	overflow: visible;
+	padding-block-start: 72px;
+}
+
+@media (max-width: 959px) {
+	#problem .features {
+		margin-block-start: 24px;
+		row-gap: 32px;
+	}
+}
+
+#problem .feature:nth-child(1) {
+	--card-shade: var(--shade-1);
+	--card-shadow: rgb(59 102 245 / 0.28);
+}
+#problem .feature:nth-child(2) {
+	--card-shade: var(--shade-2);
+	--card-shadow: rgb(86 180 252 / 0.32);
+}
+#problem .feature:nth-child(3) {
+	--card-shade: var(--shade-3);
+	--card-shadow: rgb(149 117 248 / 0.3);
+}
+#problem .feature:nth-child(4) {
+	--card-shade: var(--shade-4);
+	--card-shadow: rgb(240 117 190 / 0.3);
+}
+
+/* Big light-shaded number in top-left, protruding outside the top edge */
+#problem .feature__num {
+	position: absolute;
+	top: -32px;
+	left: 18px;
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: clamp(88px, 7.8vw, 112px);
+	line-height: 0.85;
+	letter-spacing: -0.04em;
+	color: color-mix(in srgb, var(--card-shade) 20%, transparent);
+	pointer-events: none;
+	user-select: none;
+	transition: color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Point-wise list inside Problem cards */
+#problem .feature__points {
+	list-style: none;
+	margin: 14px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+#problem .feature__points li {
+	position: relative;
+	padding-inline-start: 16px;
+	font-size: 14.5px;
+	line-height: 1.5;
+	color: var(--color-text-secondary);
+}
+
+#problem .feature__points li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.55em;
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--card-shade);
+}
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+	#problem .features {
+		display: flex;
+		flex-direction: row;
+		align-items: stretch;
+		gap: 16px;
+		margin-block-start: 28px;
+		height: clamp(370px, 45vh, 440px);
+	}
+
+	#problem .feature {
+		flex: 1 1 0%;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		padding: 76px 26px 28px;
+		background: rgb(255 255 255 / 0.92);
+		transition:
+			flex 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+			box-shadow 0.35s cubic-bezier(0.2, 0.9, 0.3, 1),
+			border-color 0.35s,
+			transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+
+	/* Cohesive, slightly larger asymmetric shapes floating above bottom edge */
+	#problem .feature:nth-child(1) .icon-tile {
+		width: 124px;
+		height: 120px;
+		border-radius: 56% 44% 52% 48% / 46% 54% 46% 54%;
+	}
+
+	#problem .feature:nth-child(2) .icon-tile {
+		width: 120px;
+		height: 124px;
+		border-radius: 44% 56% 46% 54% / 54% 44% 56% 46%;
+	}
+
+	#problem .feature:nth-child(3) .icon-tile {
+		width: 128px;
+		height: 118px;
+		border-radius: 32px 54px 28px 46px;
+	}
+
+	#problem .feature:nth-child(4) .icon-tile {
+		width: 118px;
+		height: 126px;
+		border-radius: 26px 52px 34px 28px;
+	}
+
+	#problem .feature__title {
+		margin-block-start: 0;
+		padding-inline-end: 0;
+		font-size: clamp(21px, 1.75vw, 25px);
+		line-height: 1.22;
+		color: var(--color-text);
+		transition: padding-inline-end 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+
+	#problem .icon-tile {
+		position: absolute;
+		left: 50%;
+		bottom: 24px;
+		transform: translateX(-50%);
+		font-size: 50px;
+		background: color-mix(in srgb, var(--card-shade) 14%, #ffffff);
+		color: var(--card-shade);
+		border: 1px solid color-mix(in srgb, var(--card-shade) 28%, transparent);
+		transition:
+			left 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			bottom 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			width 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			height 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			border-radius 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			font-size 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+			opacity 0.3s ease,
+			background-color 0.35s,
+			color 0.35s;
+	}
+
+	#problem .feature__points {
+		max-width: 44ch;
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(8px);
+		transition:
+			opacity 0.16s ease,
+			transform 0.2s ease;
+	}
+
+	/* Compress non-hovered sibling cards */
+	#problem .features:has(.feature:hover) .feature:not(:hover) {
+		flex: 0.72 1 0%;
+	}
+
+	#problem .features:has(.feature:hover) .feature:not(:hover) .icon-tile {
+		transform: translateX(-50%) scale(0.88);
+		opacity: 0.72;
+	}
+
+	/* Expand hovered card, dock icon to top-right, reveal point-wise copy */
+	#problem .feature:hover {
+		flex: 2.35 1 0%;
+		transform: translateY(-2px);
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--card-shade) 45%, transparent),
+			0 24px 52px -16px var(--card-shadow);
+	}
+
+	#problem .feature:hover .feature__num {
+		color: color-mix(in srgb, var(--card-shade) 24%, transparent);
+		transform: scale(1.04);
+	}
+
+	#problem .feature:hover .feature__title {
+		padding-inline-end: 68px;
+	}
+
+	#problem .feature:hover .icon-tile {
+		left: calc(100% - 76px);
+		bottom: calc(100% - 76px);
+		transform: translateX(0) scale(1);
+		width: 52px;
+		height: 52px;
+		border-radius: 14px;
+		font-size: 24px;
+		background: var(--card-shade);
+		color: #ffffff;
+		border-color: transparent;
+	}
+
+	#problem .feature:hover .feature__points {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translateY(0);
+		transition:
+			opacity 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) 0.24s,
+			transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) 0.22s;
+	}
+}

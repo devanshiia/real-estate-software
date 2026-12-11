@@ -1,0 +1,143 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+
+type TableBlock = Extract<PageContentBlock, { _type: "marketing_table" }>;
+type Props = BlockComponentProps<TableBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, subheadline, col1_header, col2_header, rows } = value;
+---
+
+<section id={anchor_id || undefined} class="section">
+	<div class="container">
+		<header class="section-header">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h2 class="section-headline">{headline}</h2>
+			{subheadline && <p class="section-subheadline">{subheadline}</p>}
+		</header>
+
+		<div class="table-wrap card">
+			<table class="compare-table">
+				<thead>
+					<tr>
+						<th scope="col">{col1_header}</th>
+						<th scope="col">{col2_header}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						rows.map((row) => (
+							<tr>
+								<td data-label={col1_header}>
+									<strong>{row.col1_title}:</strong> {row.col1_desc}
+								</td>
+								<td data-label={col2_header}>
+									<strong>{row.col2_title}:</strong> {row.col2_desc}
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+
+<style>
+	.table-wrap {
+		overflow: hidden;
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		backdrop-filter: blur(12px);
+		box-shadow: var(--shadow-card);
+	}
+
+	.compare-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: start;
+	}
+
+	.compare-table th {
+		padding: 20px 26px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(18px, 1.6vw, 22px);
+		line-height: 1.25;
+		color: var(--color-text);
+		background: linear-gradient(
+			90deg,
+			rgb(59 102 245 / 0.08) 0%,
+			rgb(149 117 248 / 0.08) 100%
+		);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.compare-table th + th {
+		border-inline-start: 1px solid var(--color-border);
+	}
+
+	.compare-table td {
+		width: 50%;
+		padding: 20px 26px;
+		vertical-align: top;
+		font-size: 15.5px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.compare-table td + td {
+		border-inline-start: 1px solid var(--color-border);
+	}
+
+	.compare-table tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.compare-table td strong {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.compare-table tbody tr {
+		transition: background-color 180ms ease;
+	}
+
+	.compare-table tbody tr:hover {
+		background-color: rgb(59 102 245 / 0.035);
+	}
+
+	@media (max-width: 720px) {
+		.compare-table thead {
+			display: none;
+		}
+
+		.compare-table,
+		.compare-table tbody,
+		.compare-table tr,
+		.compare-table td {
+			display: block;
+			width: 100%;
+		}
+
+		.compare-table td + td {
+			border-inline-start: 0;
+		}
+
+		.compare-table td {
+			padding: 16px 20px;
+		}
+
+		.compare-table td::before {
+			content: attr(data-label);
+			display: block;
+			margin-block-end: 6px;
+			font-family: var(--font-display);
+			font-weight: 700;
+			font-size: 15px;
+			color: var(--shade-1, #3b66f5);
+		}
+	}
+</style>

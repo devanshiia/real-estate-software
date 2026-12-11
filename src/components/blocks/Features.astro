@@ -1,0 +1,152 @@
+---
+import { Icon } from "astro-iconset/components";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageContentBlock } from "../../../emdash-env";
+import { toParagraphs } from "../../utils/text";
+
+type FeaturesBlock = Extract<PageContentBlock, { _type: "marketing_features" }>;
+type Props = BlockComponentProps<FeaturesBlock>;
+
+const { value } = Astro.props;
+const { anchor_id, eyebrow, headline, subheadline, features } = value;
+const intro = "intro" in value && typeof value.intro === "string" ? value.intro : undefined;
+const outro = "outro" in value && typeof value.outro === "string" ? value.outro : undefined;
+const isProblem = anchor_id === "problem";
+
+const iconMap: Record<string, string> = {
+	zap: "ph:lightning",
+	shield: "ph:shield-check",
+	users: "ph:users-three",
+	chart: "ph:chart-bar",
+	code: "ph:code",
+	globe: "ph:globe",
+	heart: "ph:heart",
+	star: "ph:star",
+	check: "ph:check-circle",
+	lock: "ph:lock",
+	clock: "ph:clock",
+	cloud: "ph:cloud",
+	building: "ph:buildings",
+	leaf: "ph:leaf",
+	gauge: "ph:gauge",
+	thermometer: "ph:thermometer-simple",
+	plug: "ph:plug",
+	bell: "ph:bell-simple",
+	file: "ph:file-text",
+	sun: "ph:sun",
+	trend: "ph:trend-up",
+};
+---
+
+<section
+	id={anchor_id || undefined}
+	class="sheet sheet--sunken sheet-section"
+>
+	<div class="container sheet-body">
+		<header class="section-header">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h2 class="section-headline">{headline}</h2>
+			{subheadline && <p class="section-subheadline">{subheadline}</p>}
+		</header>
+		{
+			intro && (
+				<div class="features__intro">
+					{toParagraphs(intro).map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
+			)
+		}
+		<ul class="features" role="list">
+			{
+				features.map((feature, idx) => {
+					const title = isProblem ? feature.title.replace(/^\d+\.\s*/, "") : feature.title;
+					const points = isProblem
+						? feature.description.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+						: [];
+					return (
+						<li class="card card--lift feature">
+							{isProblem && (
+								<span class="feature__num" aria-hidden="true">
+									{idx + 1}
+								</span>
+							)}
+							<span class="icon-tile" aria-hidden="true">
+								<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+							</span>
+							<h3 class="feature__title">{title}</h3>
+							{isProblem ? (
+								<ul class="feature__points">
+									{points.map((point) => (
+										<li>{point}</li>
+									))}
+								</ul>
+							) : (
+								toParagraphs(feature.description).map((paragraph) => (
+									<p class="feature__description">{paragraph}</p>
+								))
+							)}
+						</li>
+					);
+				})
+			}
+		</ul>
+		{
+			outro && (
+				<div class="features__outro">
+					{toParagraphs(outro).map((paragraph, idx) => (
+						<p class={idx === 0 ? "features__outro-lead" : undefined}>{paragraph}</p>
+					))}
+				</div>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.features {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+		list-style: none;
+	}
+
+	.feature {
+		padding: 28px 28px 32px;
+	}
+
+	.feature__title {
+		margin-block-start: 28px;
+		font-size: 16px;
+		line-height: 1.4;
+		letter-spacing: -0.005em;
+	}
+
+	.feature__description {
+		margin-block-start: 8px;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+
+	@media (max-width: 960px) {
+		.features {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.features {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.feature {
+			padding: 24px;
+		}
+
+		.feature__title {
+			margin-block-start: 20px;
+		}
+	}
+</style>
