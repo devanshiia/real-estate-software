@@ -1,32 +1,19 @@
 import type { APIRoute } from "astro";
-import { DatabaseSync } from "node:sqlite";
-import { resolve } from "node:path";
 
 export const prerender = false;
 
-const DB_PATH = resolve(process.cwd(), "data.db");
+interface D1PreparedStatementLike {
+	bind(...values: unknown[]): D1PreparedStatementLike;
+	run(): Promise<{ meta?: { last_row_id?: number } }>;
+}
 
-function getDb(): DatabaseSync {
-	const db = new DatabaseSync(DB_PATH);
-	db.exec(`
-		CREATE TABLE IF NOT EXISTS demo_enquiries (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			name TEXT NOT NULL,
-			email TEXT NOT NULL,
-			phone TEXT NOT NULL,
-			company TEXT,
-			role TEXT NOT NULL,
-			message TEXT,
-			source_page TEXT,
-			created_at TEXT NOT NULL DEFAULT (datetime('now'))
-		)
-	`);
-	return db;
+interface D1DatabaseLike {
+	prepare(query: string): D1PreparedStatementLike;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
 	let body: Record<string, unknown>;
 	try {
 		body = (await request.json()) as Record<string, unknown>;
@@ -68,18 +55,44 @@ export const POST: APIRoute = async ({ request }) => {
 		);
 	}
 
-	let db: DatabaseSync | null = null;
+	const runtime = (locals as { runtime?: { env?: { DB?: D1DatabaseLike } } }).runtime;
+	const db = runtime?.env?.DB;
+	if (!db) {
+		return new Response(
+			JSON.stringify({ ok: false, error: "Database binding (DB) is not configured." }),
+			{ status: 500, headers: { "Content-Type": "application/json" } },
+		);
+	}
+
 	try {
-		db = getDb();
-		const stmt = db.prepare(`
-			INSERT INTO demo_enquiries (name, email, phone, company, role, message, source_page)
-			VALUES (?, ?, ?, ?, ?, ?, ?)
-		`);
-		const result = stmt.run(name, email, phone, company, "Demo Enquiry", null, sourcePage);
+		await db
+			.prepare(
+				`CREATE TABLE IF NOT EXISTS demo_enquiries (
+					id INTEGER PRIMARY KEY AUTOINCREMENT,
+					name TEXT NOT NULL,
+					email TEXT NOT NULL,
+					phone TEXT NOT NULL,
+					company TEXT,
+					role TEXT NOT NULL,
+					message TEXT,
+					source_page TEXT,
+					created_at TEXT NOT NULL DEFAULT (datetime('now'))
+				)`,
+			)
+			.run();
+
+		const result = await db
+			.prepare(
+				`INSERT INTO demo_enquiries (name, email, phone, company, role, message, source_page)
+				 VALUES (?, ?, ?, ?, ?, ?, ?)`,
+			)
+			.bind(name, email, phone, company, "Demo Enquiry", null, sourcePage)
+			.run();
+
 		return new Response(
 			JSON.stringify({
 				ok: true,
-				id: Number(result.lastInsertRowid),
+				id: result.meta?.last_row_id ?? 1,
 				message: "Thank you! Your demo request has been received. Our team will contact you shortly.",
 			}),
 			{ status: 201, headers: { "Content-Type": "application/json" } },
@@ -90,7 +103,5 @@ export const POST: APIRoute = async ({ request }) => {
 			JSON.stringify({ ok: false, error: "Could not save your enquiry. Please try again." }),
 			{ status: 500, headers: { "Content-Type": "application/json" } },
 		);
-	} finally {
-		db?.close();
 	}
 };

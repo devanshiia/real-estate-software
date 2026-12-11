@@ -1,0 +1,22 @@
+{
+	"name": "real-estate-software",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "real-estate-software",
+			"database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "real-estate-software-media"
+		}
+	],
+	"triggers": {
+		"crons": ["* * * * *"]
+	}
+}
