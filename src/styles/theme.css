@@ -939,7 +939,13 @@ body {
 	position: relative;
 }
 
+.hiw-track {
+	min-height: 220vh;
+}
+
 .hiw-sticky {
+	position: sticky;
+	top: 90px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 16px;
@@ -951,7 +957,6 @@ body {
 	}
 
 	.hiw-sticky {
-		position: sticky;
 		top: 96px;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-items: stretch;

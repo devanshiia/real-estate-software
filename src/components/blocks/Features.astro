@@ -368,16 +368,17 @@ const iconMap: Record<string, string> = {
 		pillBtns.forEach((btn) => btn.addEventListener("click", onSelect));
 
 		const onScroll = () => {
-			if (window.innerWidth < 960) return;
 			const rect = root.getBoundingClientRect();
 			const scrollable = root.offsetHeight - window.innerHeight;
 			if (scrollable <= 40) return;
-			const progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+			const stickyTop = window.innerWidth < 960 ? 90 : 96;
+			const progress = Math.max(0, Math.min(0.9999, (stickyTop - rect.top) / scrollable));
 			const idx = Math.floor(progress * total);
 			setActive(idx);
 		};
 
 		window.addEventListener("scroll", onScroll, { passive: true });
+		onScroll();
 	});
 </script>
 
