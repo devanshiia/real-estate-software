@@ -2264,17 +2264,20 @@ body {
 /* --------------------------------------------------------------------------
    Brand Logo Lockups (Light / Dark) & Center Hub Mark
    -------------------------------------------------------------------------- */
-.brand-logo-img {
-	height: 36px;
+.nav .brand-logo-img {
+	height: 40px;
 	width: auto;
 	max-width: 240px;
 	object-fit: contain;
 	display: block;
 }
 
-.footer__logo .brand-logo-img {
-	height: 40px;
-	max-width: 260px;
+.footer__brand .brand-logo-img {
+	height: 46px;
+	width: auto;
+	max-width: 280px;
+	object-fit: contain;
+	display: block;
 }
 
 .brand-logo--dark {
