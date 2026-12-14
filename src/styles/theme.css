@@ -132,7 +132,11 @@ body {
 }
 
 :root.dark .headline-accent {
-	color: #60a5fa;
+	background: linear-gradient(118deg, #60a5fa 0%, #a78bfa 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
 }
 
 :root.dark .eyebrow {
@@ -185,7 +189,11 @@ body {
 	}
 
 	:root:not(.light) .headline-accent {
-		color: #60a5fa;
+		background: linear-gradient(118deg, #60a5fa 0%, #a78bfa 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
 	}
 
 	:root:not(.light) .eyebrow {
@@ -342,7 +350,12 @@ body {
 
 	.headline-accent {
 		font-style: italic;
-		color: #2563eb;
+		background: linear-gradient(118deg, #1e3a8a 0%, #6d4ae6 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+		padding-inline-end: 0.08em;
 	}
 
 	/* Hero announcement pill: static eyebrow (not a CTA), clean contrast */
