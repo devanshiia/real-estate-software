@@ -168,9 +168,11 @@ const { anchor_id, eyebrow, headline, subheadline, col1_header, col2_header, row
 		}
 
 		.table-pill.is-active {
-			background: linear-gradient(135deg, var(--shade-1, #3b66f5) 0%, #6d4ae6 100%);
+			background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-2) 45%, var(--shade-3) 80%, var(--shade-4) 100%);
+			background-size: 200% 200%;
+			background-position: 0% 50%;
 			color: #ffffff;
-			box-shadow: 0 6px 16px -4px rgb(59 102 245 / 0.35);
+			box-shadow: 0 8px 20px -6px rgb(59 102 245 / 0.42);
 		}
 
 		.compare-table thead {
