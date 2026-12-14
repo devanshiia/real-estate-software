@@ -14,6 +14,7 @@ const intro = "intro" in value && typeof value.intro === "string" ? value.intro 
 const outro = "outro" in value && typeof value.outro === "string" ? value.outro : undefined;
 const isProblem = anchor_id === "problem";
 const isIntegrations = anchor_id === "integrations";
+const isHowItWorks = anchor_id === "how-it-works";
 
 const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
 	"Communication & Telephony": [
@@ -77,7 +78,7 @@ const iconMap: Record<string, string> = {
 	class="sheet sheet--sunken sheet-section"
 >
 	<div class="container sheet-body">
-		<header class="section-header">
+		<header class:list={["section-header", { "section-header--center hiw-header": isHowItWorks }]}>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
 			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}
@@ -91,7 +92,118 @@ const iconMap: Record<string, string> = {
 				</div>
 			)
 		}
-		<ul class="features" role="list">
+		{
+			isHowItWorks ? (
+				<div class="hiw-track" data-hiw-root style="--active-step: 0;">
+					<div class="hiw-sticky">
+						<div class="card hiw-card hiw-left">
+							<div class="hiw-left__titles">
+								{features.map((feature, idx) => {
+									const parts = feature.title.split("|").map((s) => s.trim());
+									const stepNum = parts.length > 1 ? parts[0] : String(idx + 1).padStart(2, "0");
+									const cleanTitle = parts.length > 1 ? parts.slice(1).join(" | ") : feature.title;
+									return (
+										<div
+											class:list={["hiw-left__title", { "is-active": idx === 0 }]}
+											data-hiw-panel={idx}
+										>
+											<span class="hiw-step-badge">Step {stepNum}</span>
+											<h3>{cleanTitle}</h3>
+										</div>
+									);
+								})}
+							</div>
+							<div class="hiw-steps" role="tablist" aria-label="Workflow steps">
+								{features.map((feature, idx) => {
+									const parts = feature.title.split("|").map((s) => s.trim());
+									const stepNum = parts.length > 1 ? parts[0] : String(idx + 1).padStart(2, "0");
+									const cleanTitle = parts.length > 1 ? parts.slice(1).join(" | ") : feature.title;
+									return (
+										<button
+											type="button"
+											role="tab"
+											class:list={["hiw-step", { "is-active": idx === 0 }]}
+											data-hiw-step={idx}
+											aria-selected={idx === 0 ? "true" : "false"}
+											aria-expanded={idx === 0 ? "true" : "false"}
+										>
+											<span class="hiw-step__row">
+												<span class="hiw-step__num">{stepNum}.</span>
+												<span class="hiw-step__label">{cleanTitle}</span>
+											</span>
+											<span class="hiw-step__desc">
+												<span class="hiw-step__desc-inner">
+													{toParagraphs(feature.description).map((paragraph) => (
+														<span class="hiw-step__p">
+															<RichInline text={paragraph} />
+														</span>
+													))}
+												</span>
+											</span>
+										</button>
+									);
+								})}
+							</div>
+						</div>
+
+						<div class="card hiw-card hiw-right">
+							<div class="hiw-pills" role="tablist" aria-label="Workflow stage icons">
+								{features.map((feature, idx) => {
+									const parts = feature.title.split("|").map((s) => s.trim());
+									const cleanTitle = parts.length > 1 ? parts.slice(1).join(" | ") : feature.title;
+									return (
+										<button
+											type="button"
+											role="tab"
+											class:list={["hiw-pill", { "is-active": idx === 0 }]}
+											data-hiw-step={idx}
+											aria-label={cleanTitle}
+											aria-selected={idx === 0 ? "true" : "false"}
+											title={cleanTitle}
+										>
+											<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+										</button>
+									);
+								})}
+							</div>
+							<div class="hiw-stage">
+								<div class="hiw-stage__track">
+									{features.map((feature, idx) => {
+										const parts = feature.title.split("|").map((s) => s.trim());
+										const stepNum = parts.length > 1 ? parts[0] : String(idx + 1).padStart(2, "0");
+										const cleanTitle = parts.length > 1 ? parts.slice(1).join(" | ") : feature.title;
+										return (
+											<div
+												class:list={["hiw-slide", { "is-active": idx === 0 }]}
+												data-hiw-slide={idx}
+											>
+												<div class="hiw-slide__top">
+													<span class="icon-tile hiw-slide__icon" aria-hidden="true">
+														<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+													</span>
+													<span class="hiw-slide__num" aria-hidden="true">
+														{stepNum}
+													</span>
+												</div>
+												<h4 class="hiw-slide__title">{cleanTitle}</h4>
+												<p class="hiw-slide__body">
+													<RichInline text={feature.description} />
+												</p>
+												<div class="hiw-slide__progress" aria-hidden="true">
+													{features.map((_, dotIdx) => (
+														<span class:list={["hiw-dot", { "is-done": dotIdx <= idx }]} />
+													))}
+												</div>
+											</div>
+										);
+									})}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			) : (
+				<ul class="features" role="list">
 			{
 				features.map((feature, idx) => {
 					const title = isProblem ? feature.title.replace(/^\d+\.\s*/, "") : feature.title;
@@ -155,7 +267,9 @@ const iconMap: Record<string, string> = {
 					);
 				})
 			}
-		</ul>
+				</ul>
+			)
+		}
 		{
 			outro && (
 				<div class="features__outro">
@@ -167,6 +281,64 @@ const iconMap: Record<string, string> = {
 		}
 	</div>
 </section>
+
+<script>
+	const hiwRoots = document.querySelectorAll<HTMLElement>("[data-hiw-root]");
+	hiwRoots.forEach((root) => {
+		const panels = root.querySelectorAll<HTMLElement>("[data-hiw-panel]");
+		const slides = root.querySelectorAll<HTMLElement>("[data-hiw-slide]");
+		const stepBtns = root.querySelectorAll<HTMLButtonElement>(".hiw-step[data-hiw-step]");
+		const pillBtns = root.querySelectorAll<HTMLButtonElement>(".hiw-pill[data-hiw-step]");
+		const total = slides.length;
+		if (!total) return;
+
+		let current = 0;
+
+		const setActive = (index: number) => {
+			const clamped = Math.max(0, Math.min(total - 1, index));
+			if (clamped === current && root.style.getPropertyValue("--active-step") === String(clamped)) {
+				return;
+			}
+			current = clamped;
+			root.style.setProperty("--active-step", String(clamped));
+
+			panels.forEach((el, i) => el.classList.toggle("is-active", i === clamped));
+			slides.forEach((el, i) => el.classList.toggle("is-active", i === clamped));
+			stepBtns.forEach((btn, i) => {
+				const active = i === clamped;
+				btn.classList.toggle("is-active", active);
+				btn.setAttribute("aria-selected", active ? "true" : "false");
+				btn.setAttribute("aria-expanded", active ? "true" : "false");
+			});
+			pillBtns.forEach((btn, i) => {
+				const active = i === clamped;
+				btn.classList.toggle("is-active", active);
+				btn.setAttribute("aria-selected", active ? "true" : "false");
+			});
+		};
+
+		const onSelect = (e: Event) => {
+			const target = e.currentTarget as HTMLElement | null;
+			const idx = Number(target?.dataset.hiwStep ?? 0);
+			setActive(idx);
+		};
+
+		stepBtns.forEach((btn) => btn.addEventListener("click", onSelect));
+		pillBtns.forEach((btn) => btn.addEventListener("click", onSelect));
+
+		const onScroll = () => {
+			if (window.innerWidth < 960) return;
+			const rect = root.getBoundingClientRect();
+			const scrollable = root.offsetHeight - window.innerHeight;
+			if (scrollable <= 40) return;
+			const progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+			const idx = Math.floor(progress * total);
+			setActive(idx);
+		};
+
+		window.addEventListener("scroll", onScroll, { passive: true });
+	});
+</script>
 
 <style>
 	.features {
