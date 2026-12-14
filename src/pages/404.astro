@@ -1,26 +1,157 @@
 ---
+import { Icon } from "astro-iconset/components";
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Page not found">
-	<section class="container empty-state">
-		<p class="display not-found__code">404</p>
-		<h1 class="display empty-state__title">Page not found</h1>
-		<p class="lead">
-			This room is empty. The page you’re looking for doesn’t exist or has moved.
-		</p>
-		<div class="actions">
-			<a href="/" class="btn btn-lg">Go home</a>
-			<a href="/contact" class="btn btn-lg btn-secondary">Contact us</a>
+<Base title="404 — Page not found">
+	<section class="container not-found">
+		<div class="card not-found__card">
+			<p class="eyebrow">404 • Error</p>
+			<p class="display not-found__code">404</p>
+			<h1 class="display not-found__headline">
+				<span class="vscroll">
+					<span class="vscroll__fixed">This page is</span>
+					<span class="vscroll__window" aria-label="Not Found">
+						<span class="vscroll__track">
+							<span class="vscroll__word">Not Found</span>
+							<span class="vscroll__word" aria-hidden="true">Unavailable</span>
+							<span class="vscroll__word" aria-hidden="true">Moved</span>
+							<span class="vscroll__word" aria-hidden="true">Missing</span>
+							<span class="vscroll__word" aria-hidden="true">Not Found</span>
+						</span>
+					</span>
+				</span>
+			</h1>
+			<p class="lead not-found__lead">
+				The link you followed may be broken, or the page may have been moved or removed.
+			</p>
+			<div class="actions not-found__actions">
+				<a href="/" class="btn btn-primary btn-lg">
+					Go Home
+					<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+				</a>
+				<a href="/contact" class="btn btn-secondary btn-lg">Contact Us</a>
+			</div>
 		</div>
 	</section>
 </Base>
 
 <style>
+	.not-found {
+		padding-block: clamp(56px, 8vw, 112px);
+		display: flex;
+		justify-content: center;
+	}
+
+	.not-found__card {
+		width: 100%;
+		max-width: 780px;
+		padding: clamp(36px, 6vw, 68px) clamp(24px, 5vw, 56px);
+		border-radius: 30px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 18px;
+	}
+
 	.not-found__code {
-		font-size: clamp(120px, 22vw, 240px);
-		line-height: 0.85;
+		font-size: clamp(88px, 16vw, 168px);
+		line-height: 0.9;
 		letter-spacing: var(--tracking-tight);
-		color: var(--color-muted);
+		background: linear-gradient(118deg, #1e3a8a 0%, #3b66f5 48%, #6d4ae6 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+		margin: 4px 0 0;
+	}
+
+	.not-found__headline {
+		font-size: clamp(28px, 4vw, 46px);
+		line-height: 1.2;
+		color: var(--color-text);
+		margin: 0;
+	}
+
+	.vscroll {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.28em;
+	}
+
+	.vscroll__window {
+		display: inline-block;
+		height: 1.25em;
+		overflow: hidden;
+		vertical-align: middle;
+		mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+		-webkit-mask-image: linear-gradient(
+			to bottom,
+			transparent 0%,
+			#000 18%,
+			#000 82%,
+			transparent 100%
+		);
+	}
+
+	.vscroll__track {
+		display: flex;
+		flex-direction: column;
+		animation: vscroll-loop 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+	}
+
+	.vscroll__word {
+		display: block;
+		height: 1.25em;
+		line-height: 1.25em;
+		font-style: italic;
+		background: linear-gradient(118deg, var(--shade-1, #3b66f5) 0%, var(--shade-3, #9575f8) 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+
+	@keyframes vscroll-loop {
+		0%,
+		16% {
+			transform: translateY(0%);
+		}
+		22%,
+		40% {
+			transform: translateY(-20%);
+		}
+		46%,
+		64% {
+			transform: translateY(-40%);
+		}
+		70%,
+		88% {
+			transform: translateY(-60%);
+		}
+		94%,
+		100% {
+			transform: translateY(-80%);
+		}
+	}
+
+	.not-found__lead {
+		max-width: 46ch;
+		margin: 4px 0 6px;
+		color: var(--color-text-secondary);
+	}
+
+	.not-found__actions {
+		justify-content: center;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.vscroll__track {
+			animation: none;
+			transform: translateY(0%);
+		}
 	}
 </style>
