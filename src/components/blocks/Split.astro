@@ -22,6 +22,7 @@ const cta =
 		? { label: value.cta_label, url: sanitizeHref(value.cta_url) }
 		: undefined;
 const isPreSalesAi = anchor_id === "pre-sales-ai";
+const isMarketingAuto = anchor_id === "marketing-automation";
 ---
 
 <section
@@ -31,8 +32,9 @@ const isPreSalesAi = anchor_id === "pre-sales-ai";
 		"section",
 		{
 			"split--image-first": image_first,
-			"split--text-only": !image && !isPreSalesAi,
+			"split--text-only": !image && !isPreSalesAi && !isMarketingAuto,
 			"split--presales": isPreSalesAi,
+			"split--marketing": isMarketingAuto,
 		},
 	]}
 >
@@ -44,7 +46,10 @@ const isPreSalesAi = anchor_id === "pre-sales-ai";
 			{points.length > 0 && (
 				<ul class="split__points" role="list">
 					{points.map((point, idx) => (
-						<li data-presales-point={isPreSalesAi ? idx : undefined}>
+						<li
+							data-presales-point={isPreSalesAi ? idx : undefined}
+							data-mkt-point={isMarketingAuto ? idx : undefined}
+						>
 							<span class="tick" aria-hidden="true">
 								<Icon name="ph:check" />
 							</span>
@@ -153,6 +158,81 @@ const isPreSalesAi = anchor_id === "pre-sales-ai";
 					</div>
 				</div>
 			</div>
+		) : isMarketingAuto ? (
+			<div class="mkt-visual" data-mkt-visual aria-hidden="true">
+				{/* Top Row: Source Capture */}
+				<div class="pv-card mkt-sources is-highlighted" data-mkt-card="0">
+					<div class="pv-card__head">
+						<span class="pv-card__title">Instant Source Capture</span>
+						<span class="pv-pill pv-pill--blue">Synced in 0.4s</span>
+					</div>
+					<div class="mkt-source-pills">
+						<div class="mkt-source-pill">
+							<span class="mkt-source-pill__name">Meta Lead Ads</span>
+							<span class="mkt-source-pill__meta">+42 Leads • 0s Sync</span>
+						</div>
+						<div class="mkt-source-pill">
+							<span class="mkt-source-pill__name">Google Ads</span>
+							<span class="mkt-source-pill__meta">+28 Leads • 0s Sync</span>
+						</div>
+						<div class="mkt-source-pill">
+							<span class="mkt-source-pill__name">Property Portals</span>
+							<span class="mkt-source-pill__meta">+19 Leads • MagicBricks / 99acres</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="mkt-flow-line" />
+
+				{/* Middle Layer: AI Nurture & Re-Engagement */}
+				<div class="pv-card mkt-nurture" data-mkt-card="1">
+					<div class="pv-card__head">
+						<span class="pv-card__title">AI Nurture &amp; Re-Engagement</span>
+						<span class="pv-pill pv-pill--indigo">Automated Flow</span>
+					</div>
+					<div class="mkt-trigger" data-mkt-card="2">
+						<span class="mkt-trigger__label">Trigger:</span>
+						<span>Cold Lead Re-engaged (New Tower Launch)</span>
+					</div>
+					<div class="mkt-actions">
+						<span class="mkt-step">Day 1: WhatsApp Brochure</span>
+						<span class="mkt-arrow">→</span>
+						<span class="mkt-step">Day 2: AI Voice Follow-up</span>
+						<span class="mkt-arrow">→</span>
+						<span class="mkt-step">Day 4: Email</span>
+					</div>
+				</div>
+
+				<div class="mkt-flow-line" />
+
+				{/* Bottom Hero Card: Campaign ROI Leaderboard */}
+				<div class="pv-card mkt-roi" data-mkt-card="3">
+					<div class="pv-card__head">
+						<span class="pv-card__title">Campaign ROI Leaderboard</span>
+						<span class="pv-pill pv-pill--green">Revenue Attribution</span>
+					</div>
+					<div class="mkt-table">
+						<div class="mkt-row mkt-row--head">
+							<span>Campaign</span>
+							<span>Spend</span>
+							<span>Visits</span>
+							<span>Bookings</span>
+						</div>
+						<div class="mkt-row mkt-row--win">
+							<span class="mkt-camp">Meta - Luxury 3BHK</span>
+							<span>₹1.2L</span>
+							<span>34</span>
+							<span class="mkt-rev">6 (₹9.4 Cr)</span>
+						</div>
+						<div class="mkt-row">
+							<span class="mkt-camp">Google - Search Intent</span>
+							<span>₹85K</span>
+							<span>21</span>
+							<span class="mkt-rev">4 (₹6.1 Cr)</span>
+						</div>
+					</div>
+				</div>
+			</div>
 		) : null}
 	</div>
 </section>
@@ -176,6 +256,27 @@ const isPreSalesAi = anchor_id === "pre-sales-ai";
 		pointEls.forEach((el, idx) => {
 			el.addEventListener("mouseenter", () => setStep(idx));
 			el.addEventListener("click", () => setStep(idx));
+		});
+	}
+
+	const mktSection = document.getElementById("marketing-automation");
+	if (mktSection) {
+		const pointEls = mktSection.querySelectorAll<HTMLElement>("[data-mkt-point]");
+		const cards = mktSection.querySelectorAll<HTMLElement>("[data-mkt-card]");
+
+		const setMktStep = (idx: number) => {
+			pointEls.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+			cards.forEach((card) => {
+				const cardIdx = Number(card.dataset.mktCard ?? -1);
+				card.classList.toggle("is-highlighted", cardIdx === idx);
+			});
+		};
+
+		setMktStep(0);
+
+		pointEls.forEach((el, idx) => {
+			el.addEventListener("mouseenter", () => setMktStep(idx));
+			el.addEventListener("click", () => setMktStep(idx));
 		});
 	}
 </script>
