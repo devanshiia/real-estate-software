@@ -1399,3 +1399,19 @@ body {
 		max-width: 48ch;
 	}
 }
+
+/* Center Solution (#platform) section */
+#platform .split__grid {
+	justify-content: center;
+	text-align: center;
+}
+
+#platform .split__grid > div {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+#platform .split__body {
+	margin-inline: auto;
+}
