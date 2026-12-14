@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const prerender = false;
 
@@ -13,7 +14,7 @@ interface D1DatabaseLike {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
 	let body: Record<string, unknown>;
 	try {
 		body = (await request.json()) as Record<string, unknown>;
@@ -55,8 +56,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		);
 	}
 
-	const runtime = (locals as { runtime?: { env?: { DB?: D1DatabaseLike } } }).runtime;
-	const db = runtime?.env?.DB;
+	const db = (env as { DB?: D1DatabaseLike }).DB;
 	if (!db) {
 		return new Response(
 			JSON.stringify({ ok: false, error: "Database binding (DB) is not configured." }),

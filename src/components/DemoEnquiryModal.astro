@@ -357,7 +357,12 @@ import { Icon } from "astro-iconset/components";
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(payload),
 			});
-			const json = (await res.json()) as { ok?: boolean; id?: number; message?: string; error?: string };
+			let json: { ok?: boolean; id?: number; message?: string; error?: string } = {};
+			try {
+				json = (await res.json()) as typeof json;
+			} catch {
+				json = {};
+			}
 
 			if (!res.ok || !json.ok) {
 				errorEl.textContent = json.error || "Please check your details and try again.";
