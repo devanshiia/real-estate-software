@@ -493,17 +493,19 @@ body {
 }
 
 .integration-chip--logo-only {
-	width: 50px;
-	height: 50px;
-	padding: 0;
-	border-radius: 14px;
-	background: var(--color-surface);
+	width: auto;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 4px;
+	border: none;
+	border-radius: 0;
+	background: transparent;
 }
 
 .integration-chip--logo-only.integration-chip--wide {
 	width: auto;
-	min-width: 50px;
-	padding-inline: 12px;
+	min-width: 44px;
+	padding-inline: 6px;
 }
 
 .integration-chip:hover {
