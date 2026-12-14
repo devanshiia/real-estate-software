@@ -217,16 +217,18 @@ const iconMap: Record<string, string> = {
 						{features.map((feature, idx) => (
 							<li class="ops-orbit-item" style={`--i: ${idx};`}>
 								<span class="ops-spoke" aria-hidden="true" />
-								<div class="card card--lift feature ops-card">
-									<span class="icon-tile" aria-hidden="true">
-										<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
-									</span>
-									<h3 class="feature__title">{feature.title}</h3>
-									{toParagraphs(feature.description).map((paragraph) => (
-										<p class="feature__description">
-											<RichInline text={paragraph} />
-										</p>
-									))}
+								<div class="ops-card-pos">
+									<div class="card feature ops-card">
+										<span class="icon-tile" aria-hidden="true">
+											<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+										</span>
+										<h3 class="feature__title">{feature.title}</h3>
+										{toParagraphs(feature.description).map((paragraph) => (
+											<p class="feature__description">
+												<RichInline text={paragraph} />
+											</p>
+										))}
+									</div>
 								</div>
 							</li>
 						))}
