@@ -958,12 +958,6 @@ body {
 	}
 }
 
-@media (max-width: 959px) {
-	.hiw-left {
-		display: none;
-	}
-}
-
 .hiw-card {
 	border-radius: 30px;
 	padding: 36px;
@@ -1243,6 +1237,37 @@ body {
 
 .hiw-dot.is-done {
 	background: linear-gradient(90deg, var(--shade-1) 0%, var(--shade-3) 100%);
+}
+
+@media (max-width: 959px) {
+	.hiw-card.hiw-left {
+		display: none;
+	}
+
+	.hiw-stage {
+		height: auto;
+		overflow: visible;
+	}
+
+	.hiw-stage__track {
+		height: auto;
+		transform: none !important;
+		transition: none;
+	}
+
+	.hiw-slide {
+		display: none;
+		height: auto;
+		padding: 22px 20px;
+	}
+
+	.hiw-slide.is-active {
+		display: flex;
+	}
+
+	.hiw-slide__num {
+		font-size: 44px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
