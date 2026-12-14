@@ -17,14 +17,15 @@ const isIntegrations = anchor_id === "integrations";
 
 const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
 	"Communication & Telephony": [
-		{ name: "WhatsApp Business API", logo: "https://cdn.simpleicons.org/whatsapp/25D366" },
+		{ name: "WhatsApp Business API", logo: "/logos/whatsapp-business.png" },
 		{
 			name: "Exotel (Cloud Telephony & Call Recording)",
-			logo: "https://www.google.com/s2/favicons?domain=exotel.com&sz=64",
+			logo: "/logos/exotel.png",
+			wide: true,
 		},
 	],
 	"Marketing & Lead Generation": [
-		{ name: "Google Ads", logo: "/logos/google-ads.svg" },
+		{ name: "Google Ads", logo: "/logos/google-ads.png", wide: true },
 		{ name: "Facebook & Meta Lead Ads", logo: "https://cdn.simpleicons.org/meta/0081FB" },
 		{ name: "Property Portals & Website Forms" },
 	],
@@ -34,13 +35,14 @@ const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide
 		{ name: "Zoho", logo: "/logos/zoho.svg", wide: true },
 	],
 	"PropTech Partner Integrations": [
-		{ name: "CRE Matrix", logo: "/logos/cre-matrix.svg", wide: true },
+		{ name: "CRE Matrix", logo: "/logos/cre-matrix.png", wide: true },
 		{ name: "FloorTap", logo: "/logos/floortap.png", wide: true },
-		{ name: "PropVR", logo: "https://www.google.com/s2/favicons?domain=propvr.ai&sz=64" },
-		{ name: "HomeCapital", logo: "https://www.google.com/s2/favicons?domain=homecapital.in&sz=64" },
+		{ name: "PropVR", logo: "/logos/propvr.png", wide: true },
+		{ name: "HomeCapital", logo: "/logos/homecapital.png", wide: true },
 		{
 			name: "The Phygital Studio",
-			logo: "https://www.google.com/s2/favicons?domain=thephygitalstudio.com&sz=64",
+			logo: "/logos/the-phygital-studio.png",
+			wide: true,
 		},
 	],
 };
