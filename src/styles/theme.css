@@ -2262,22 +2262,38 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Brand Logo Lockups (Light / Dark) & Center Hub Mark
+   Brand Lockup (Icon Mark + Crisp Wordmark) & Center Hub Mark
    -------------------------------------------------------------------------- */
-.nav .brand-logo-img {
-	height: 60px;
+.brand-lockup {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	white-space: nowrap;
+}
+
+.brand-lockup__mark {
+	height: 36px;
 	width: auto;
-	max-width: 320px;
 	object-fit: contain;
+	flex: none;
 	display: block;
 }
 
-.footer__brand .brand-logo-img {
-	height: 80px;
-	width: auto;
-	max-width: 380px;
-	object-fit: contain;
-	display: block;
+.brand-lockup__text {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--color-text);
+}
+
+.brand-lockup--footer .brand-lockup__mark {
+	height: 44px;
+}
+
+.brand-lockup--footer .brand-lockup__text {
+	font-size: 24px;
 }
 
 .ops-hub__mark {
