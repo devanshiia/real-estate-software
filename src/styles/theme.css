@@ -1489,9 +1489,9 @@ body {
 
 @media (min-width: 1024px) {
 	.ops-stage {
-		--orbit-r: 325px;
-		height: 850px;
-		max-width: 1040px;
+		--orbit-r: 336px;
+		height: 840px;
+		max-width: 1060px;
 		margin-inline: auto;
 		display: block;
 		perspective: 1400px;
@@ -1506,7 +1506,7 @@ body {
 		height: calc(var(--orbit-r) * 2);
 		transform: translate(-50%, -50%) rotateX(20deg);
 		border-radius: 50%;
-		border: 1.5px dashed rgb(59 102 245 / 0.26);
+		border: 1.5px dashed rgb(59 102 245 / 0.28);
 		box-shadow:
 			0 0 0 32px rgb(149 117 248 / 0.04),
 			inset 0 0 40px rgb(59 102 245 / 0.06);
@@ -1518,8 +1518,8 @@ body {
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%) translateZ(40px);
-		width: 186px;
-		height: 186px;
+		width: 184px;
+		height: 184px;
 		padding: 18px;
 		border-radius: 50%;
 		background: linear-gradient(145deg, #ffffff 0%, rgb(232 238 255 / 0.92) 55%, rgb(221 214 254 / 0.88) 100%);
@@ -1528,6 +1528,7 @@ body {
 			inset 0 -8px 18px rgb(59 102 245 / 0.14),
 			0 0 0 10px rgb(59 102 245 / 0.06),
 			0 24px 48px -10px rgb(30 58 138 / 0.32);
+		z-index: 4;
 	}
 
 	.ops-hub__title {
@@ -1560,18 +1561,25 @@ body {
 	.ops-spoke {
 		display: block;
 		position: absolute;
-		left: 0;
+		left: -1.5px;
 		top: 0;
-		width: 1.5px;
+		width: 3px;
 		height: var(--orbit-r);
 		transform-origin: top center;
 		transform: rotate(var(--angle));
-		background: linear-gradient(
+		background-image: repeating-linear-gradient(
 			to bottom,
-			rgb(59 102 245 / 0.32) 0%,
-			rgb(149 117 248 / 0.06) 100%
+			#3b66f5 0 4px,
+			#9575f8 4px 6px,
+			transparent 6px 14px
 		);
+		background-size: 3px 14px;
+		filter:
+			drop-shadow(0 0 5px rgb(59 102 245 / 0.75))
+			drop-shadow(0 0 12px rgb(149 117 248 / 0.55));
+		animation: ops-dots-flow 1.4s linear infinite;
 		pointer-events: none;
+		z-index: 0;
 	}
 
 	.ops-card-pos {
@@ -1580,14 +1588,19 @@ body {
 		top: 0;
 		transform: translate(-50%, -50%);
 		transform-style: preserve-3d;
+		z-index: 2;
 	}
 
 	.ops-card {
 		position: relative;
-		width: 236px;
+		width: 296px;
 		height: auto;
-		padding: 18px 18px 20px;
-		border-radius: 20px;
+		padding: 16px 18px;
+		border-radius: 18px;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 14px;
+		align-items: start;
 		transform: rotateX(-20deg);
 		box-shadow:
 			inset 0 1.5px 0 rgb(255 255 255 / 0.95),
@@ -1607,6 +1620,7 @@ body {
 	}
 
 	.ops-card .icon-tile {
+		grid-row: 1 / span 2;
 		width: 38px;
 		height: 38px;
 		border-radius: 11px;
@@ -1614,14 +1628,30 @@ body {
 	}
 
 	.ops-card .feature__title {
-		margin-block-start: 12px;
+		margin-block-start: 0;
 		font-size: 14.5px;
+		line-height: 1.25;
 	}
 
 	.ops-card .feature__description {
 		margin-block-start: 5px;
-		font-size: 13px;
-		line-height: 1.48;
+		font-size: 12.5px;
+		line-height: 1.42;
+	}
+}
+
+@keyframes ops-dots-flow {
+	from {
+		background-position: 0 0;
+	}
+	to {
+		background-position: 0 28px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ops-spoke {
+		animation: none;
 	}
 }
 
