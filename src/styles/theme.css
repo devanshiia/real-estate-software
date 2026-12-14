@@ -120,21 +120,25 @@ body {
 		scale: 1;
 	}
 
-	/* Primary CTA: 4-shade gradient flow + sheen */
-	.btn-primary {
+	/* All buttons (.btn, .nav__cta, .btn-primary, .btn-secondary, .btn-light, .btn-glass):
+	   4-shade gradient flow + sheen sweep on hover */
+	.btn {
 		position: relative;
 		overflow: hidden;
 		background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-2) 45%, var(--shade-3) 80%, var(--shade-4) 100%);
 		background-size: 200% 200%;
 		background-position: 0% 50%;
-		border: none;
+		color: #ffffff;
+		border: 1px solid transparent;
 		transition:
 			background-position 450ms var(--ease-out),
 			transform 200ms var(--ease-out),
-			box-shadow 250ms var(--ease-out);
+			box-shadow 250ms var(--ease-out),
+			color 200ms var(--ease-out),
+			border-color 200ms var(--ease-out);
 	}
 
-	.btn-primary::after {
+	.btn::after {
 		content: "";
 		position: absolute;
 		inset: 0;
@@ -149,36 +153,36 @@ body {
 		pointer-events: none;
 	}
 
-	.btn-primary:hover {
+	.btn-secondary {
+		background-color: var(--color-surface);
+		background-image: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-2) 45%, var(--shade-3) 80%, var(--shade-4) 100%);
+		background-size: 0% 100%;
+		background-repeat: no-repeat;
+		background-position: 0% 50%;
+		color: var(--color-text);
+		border-color: var(--color-border-strong);
+	}
+
+	.btn:hover {
 		background-position: 100% 50%;
+		color: #ffffff;
 		transform: translateY(-2px);
 		box-shadow:
 			0 10px 28px -6px rgb(59 102 245 / 0.45),
 			0 4px 16px -4px rgb(149 117 248 / 0.35);
 	}
 
-	.btn-primary:hover::after {
+	.btn-secondary:hover {
+		background-size: 200% 200%;
+		border-color: transparent;
+	}
+
+	.btn:hover::after {
 		translate: 120% 0;
 	}
 
-	.btn-primary:active {
+	.btn:active {
 		transform: translateY(0) scale(0.98);
-	}
-
-	/* Secondary & Glass buttons */
-	.btn-secondary,
-	.btn-glass,
-	.btn-light {
-		transition:
-			transform 200ms var(--ease-out),
-			box-shadow 200ms var(--ease-out),
-			border-color 200ms var(--ease-out);
-	}
-
-	.btn-secondary:hover,
-	.btn-glass:hover,
-	.btn-light:hover {
-		transform: translateY(-2px);
 	}
 
 	/* Card hover elevation + 4-shade icon tile cycle */
