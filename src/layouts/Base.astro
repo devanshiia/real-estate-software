@@ -212,6 +212,16 @@ const wordmarkLength = [...siteTitle].length;
 									{item.label}
 								</a>
 							))}
+							{navButtons.map((item) => (
+								<a
+									href={item.url}
+									target={item.target}
+									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+									class="btn nav__panel-cta"
+								>
+									{item.label}
+								</a>
+							))}
 							{isLoggedIn && (
 								<a href="/_emdash/admin" class="nav__panel-admin">
 									Admin

@@ -2384,15 +2384,26 @@ body {
 @media (max-width: 960px) {
 	.site-header .nav {
 		height: 66px;
-		padding-inline: 20px 10px;
+		padding-inline: 18px 12px;
+		gap: 12px;
+	}
+
+	.site-header .nav .nav__cta {
+		display: none;
+	}
+
+	.nav__panel-cta {
+		margin-top: 6px;
+		width: 100%;
+		justify-content: center;
 	}
 
 	.site-header .brand-lockup__mark {
-		height: 40px;
+		height: 36px;
 	}
 
 	.site-header .brand-lockup__text {
-		font-size: 19px;
+		font-size: 18px;
 	}
 
 	.site-header.is-scrolled .nav {
