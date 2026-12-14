@@ -23,6 +23,11 @@ const secondaryCta =
 	value.secondary_cta_label && value.secondary_cta_url
 		? { label: value.secondary_cta_label, url: sanitizeHref(value.secondary_cta_url) }
 		: undefined;
+
+const typedTarget = "Developers, Builders, and Brokers";
+const hasTypedHeadline = headline.includes(typedTarget);
+const headlinePrefix = hasTypedHeadline ? headline.slice(0, headline.indexOf(typedTarget)) : headline;
+const typedWords = ["Developers", "Builders", "Brokers"];
 ---
 
 <section
@@ -39,7 +44,23 @@ const secondaryCta =
 			)
 		}
 		{eyebrow && !eyebrowUrl && <p class="hero__announce rise">{eyebrow}</p>}
-		<h1 class="display hero__headline rise"><RichInline text={headline} /></h1>
+		<h1 class="display hero__headline rise">
+			{
+				hasTypedHeadline ? (
+					<>
+						<RichInline text={headlinePrefix} />
+						<span class="hero-typed-wrap">
+							<span class="hero-typed" data-typed-words={typedWords.join(",")}>
+								{typedWords[0]}
+							</span>
+							<span class="hero-cursor" aria-hidden="true">|</span>
+						</span>
+					</>
+				) : (
+					<RichInline text={headline} />
+				)
+			}
+		</h1>
 		{
 			(subheadline || primaryCta || secondaryCta) && (
 				<div class="hero__row rise">
@@ -175,4 +196,83 @@ const secondaryCta =
 			aspect-ratio: 1;
 		}
 	}
+
+	.hero-typed-wrap {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.hero-cursor {
+		display: inline-block;
+		color: var(--shade-1, #3b66f5);
+		font-weight: 400;
+		margin-inline-start: 2px;
+		animation: hero-cursor-blink 0.85s step-end infinite;
+	}
+
+	@keyframes hero-cursor-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-cursor {
+			display: none;
+		}
+	}
 </style>
+
+<script>
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		document.querySelectorAll<HTMLElement>(".hero-typed[data-typed-words]").forEach((el) => {
+			const words = (el.dataset.typedWords || "")
+				.split(",")
+				.map((w) => w.trim())
+				.filter(Boolean);
+			if (words.length < 2) return;
+
+			let wordIndex = 0;
+			let charIndex = words[0].length;
+			let isDeleting = false;
+
+			const commonPrefix = (a: string, b: string) => {
+				let i = 0;
+				while (i < a.length && i < b.length && a[i] === b[i]) i++;
+				return i;
+			};
+
+			const tick = () => {
+				const currentWord = words[wordIndex];
+				const nextWord = words[(wordIndex + 1) % words.length];
+				const stopAt = commonPrefix(currentWord, nextWord);
+
+				if (!isDeleting) {
+					if (charIndex < currentWord.length) {
+						charIndex++;
+						el.textContent = currentWord.slice(0, charIndex);
+						window.setTimeout(tick, 60);
+					} else {
+						isDeleting = true;
+						window.setTimeout(tick, 1450);
+					}
+				} else {
+					if (charIndex > stopAt) {
+						charIndex--;
+						el.textContent = currentWord.slice(0, charIndex);
+						window.setTimeout(tick, 45);
+					} else {
+						isDeleting = false;
+						wordIndex = (wordIndex + 1) % words.length;
+						window.setTimeout(tick, 280);
+					}
+				}
+			};
+
+			window.setTimeout(() => {
+				isDeleting = true;
+				tick();
+			}, 1450);
+		});
+	}
+</script>
