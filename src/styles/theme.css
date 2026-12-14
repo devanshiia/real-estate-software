@@ -2272,11 +2272,12 @@ body {
 }
 
 .brand-lockup__mark {
-	height: 50px;
+	height: 40px;
 	width: auto;
 	object-fit: contain;
 	flex: none;
 	display: block;
+	transform: translateY(2px);
 }
 
 .brand-lockup__text {
@@ -2289,7 +2290,8 @@ body {
 }
 
 .brand-lockup--footer .brand-lockup__mark {
-	height: 64px;
+	height: 58px;
+	transform: none;
 }
 
 .brand-lockup--footer .brand-lockup__text {
