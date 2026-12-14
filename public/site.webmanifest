@@ -1,0 +1,17 @@
+{
+  "name": "Real Estate Software",
+  "short_name": "Real Estate CRM",
+  "description": "AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6FF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -86,8 +86,31 @@ const wordmarkLength = [...siteTitle].length;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#2563eb" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				name: "Real Estate Software",
+				applicationCategory: "BusinessApplication",
+				operatingSystem: "Web",
+				description:
+					"AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.",
+				url: Astro.url.origin,
+				areaServed: "IN",
+				offers: {
+					"@type": "Offer",
+					price: "0",
+					priceCurrency: "INR",
+					description: "Book a Free Personalized Demo",
+				},
+			})}
+		/>
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
 		<script is:inline>

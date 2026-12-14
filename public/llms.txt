@@ -1,0 +1,19 @@
+# Real Estate Software
+
+> AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.
+
+## Overview
+Real Estate Software unifies lead capture, 24/7 WhatsApp & AI voice pre-sales, site-visit scheduling, live tower & unit inventory, channel partner attribution, and post-sales handover in one platform.
+
+## Key Pages
+- Home: /
+- Contact & Demo: /contact
+- Sitemap: /sitemap.xml
+- Robots: /robots.txt
+
+## Core Capabilities
+- Instant lead capture from 99acres, MagicBricks, Housing.com, Google Ads, Meta Lead Ads, WhatsApp, and walk-ins
+- 24/7 conversational WhatsApp AI & automated AI voice calling
+- Multi-project & tower inventory with zero double-booking
+- Channel partner tagging, attribution, and brokerage payout tracking
+- Post-sales cost sheets, demand letters, documentation, and handover checklists
