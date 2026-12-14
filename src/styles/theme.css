@@ -319,25 +319,6 @@ body {
 		transform: translateY(0) scale(0.98);
 	}
 
-	/* Frosted translucent glass cards (matching Product Trust & Security look) */
-	.card:not(.plan--highlighted) {
-		background: linear-gradient(135deg, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.52) 100%);
-		backdrop-filter: blur(18px);
-		-webkit-backdrop-filter: blur(18px);
-		border: 1px solid rgb(255 255 255 / 0.85);
-		box-shadow:
-			0 8px 32px -8px rgb(59 102 245 / 0.14),
-			0 2px 8px rgb(15 23 42 / 0.04);
-	}
-
-	.card.card--lift:not(.plan--highlighted):hover {
-		background: linear-gradient(135deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.72) 100%);
-		border-color: rgb(255 255 255 / 0.95);
-		box-shadow:
-			0 16px 42px -10px rgb(59 102 245 / 0.22),
-			0 4px 12px rgb(149 117 248 / 0.12);
-	}
-
 	/* Card hover elevation + 4-shade icon tile cycle */
 	.card--lift {
 		transition:
@@ -495,6 +476,35 @@ body {
 	.split__points li:hover {
 		transform: translateX(4px);
 	}
+}
+
+/* Frosted translucent glass cards across all sections */
+.card:not(.plan--highlighted) {
+	background: linear-gradient(
+		135deg,
+		rgb(255 255 255 / 0.94) 0%,
+		rgb(242 245 255 / 0.72) 55%,
+		rgb(232 226 255 / 0.68) 100%
+	);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	border: 1px solid rgb(255 255 255 / 0.9);
+	box-shadow:
+		0 14px 36px -10px rgb(99 102 241 / 0.18),
+		0 2px 8px rgb(15 23 42 / 0.04);
+}
+
+.card.card--lift:not(.plan--highlighted):hover {
+	background: linear-gradient(
+		135deg,
+		rgb(255 255 255 / 0.98) 0%,
+		rgb(244 247 255 / 0.82) 55%,
+		rgb(234 228 255 / 0.78) 100%
+	);
+	border-color: #ffffff;
+	box-shadow:
+		0 18px 44px -10px rgb(59 102 245 / 0.24),
+		0 4px 12px rgb(149 117 248 / 0.14);
 }
 
 /* --------------------------------------------------------------------------
