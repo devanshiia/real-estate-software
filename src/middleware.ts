@@ -23,6 +23,9 @@ export const onRequest = defineMiddleware(async (_context, next) => {
 	if (!headers.has("Content-Security-Policy")) {
 		headers.set("Content-Security-Policy", CSP_DIRECTIVES);
 	}
+	if (!headers.has("X-Frame-Options")) {
+		headers.set("X-Frame-Options", "SAMEORIGIN");
+	}
 
 	return new Response(response.body, {
 		status: response.status,
