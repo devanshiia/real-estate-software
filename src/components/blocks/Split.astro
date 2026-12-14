@@ -4,6 +4,7 @@ import { sanitizeHref } from "emdash";
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import RichInline from "../RichInline.astro";
 
 type SplitBlock = Extract<PageContentBlock, { _type: "marketing_split" }>;
 type Props = BlockComponentProps<SplitBlock>;
@@ -34,7 +35,7 @@ const cta =
 		<div>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline split__headline">{headline}</h2>
-			{paragraphs.map((paragraph) => <p class="split__body">{paragraph}</p>)}
+			{paragraphs.map((paragraph) => <p class="split__body"><RichInline text={paragraph} /></p>)}
 			{points.length > 0 && (
 				<ul class="split__points" role="list">
 					{points.map((point) => (
@@ -42,7 +43,7 @@ const cta =
 							<span class="tick" aria-hidden="true">
 								<Icon name="ph:check" />
 							</span>
-							{point}
+							<span><RichInline text={point} /></span>
 						</li>
 					))}
 				</ul>

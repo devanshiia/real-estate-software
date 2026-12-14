@@ -1,0 +1,11 @@
+---
+import { toInlineSegments } from "../utils/text";
+
+interface Props {
+	text: string | null | undefined;
+}
+
+const segments = toInlineSegments(Astro.props.text);
+---
+
+{segments.map((seg) => (seg.bold ? <strong>{seg.text}</strong> : seg.text))}

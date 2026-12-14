@@ -3,6 +3,7 @@ import { Icon } from "astro-iconset/components";
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import RichInline from "../RichInline.astro";
 
 type FAQBlock = Extract<PageContentBlock, { _type: "marketing_faq" }>;
 type Props = BlockComponentProps<FAQBlock>;
@@ -36,7 +37,7 @@ const hasIntro = Boolean(headline || subheadline);
 					</summary>
 					<div class="faq__answer">
 						{toParagraphs(item.answer).map((paragraph) => (
-							<p>{paragraph}</p>
+							<p><RichInline text={paragraph} /></p>
 						))}
 					</div>
 				</details>

@@ -3,6 +3,7 @@ import { Icon } from "astro-iconset/components";
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import RichInline from "../RichInline.astro";
 
 type FeaturesBlock = Extract<PageContentBlock, { _type: "marketing_features" }>;
 type Props = BlockComponentProps<FeaturesBlock>;
@@ -46,7 +47,7 @@ const iconMap: Record<string, string> = {
 		<header class="section-header">
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
-			{subheadline && <p class="section-subheadline">{subheadline}</p>}
+			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}
 		</header>
 		{
 			intro && (
@@ -78,12 +79,12 @@ const iconMap: Record<string, string> = {
 							{isProblem ? (
 								<ul class="feature__points">
 									{points.map((point) => (
-										<li>{point}</li>
+										<li><RichInline text={point} /></li>
 									))}
 								</ul>
 							) : (
 								toParagraphs(feature.description).map((paragraph) => (
-									<p class="feature__description">{paragraph}</p>
+									<p class="feature__description"><RichInline text={paragraph} /></p>
 								))
 							)}
 						</li>

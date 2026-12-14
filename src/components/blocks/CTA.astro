@@ -3,6 +3,7 @@ import { sanitizeHref } from "emdash";
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
 import { toParagraphs } from "../../utils/text";
+import RichInline from "../RichInline.astro";
 
 type CTABlock = Extract<PageContentBlock, { _type: "marketing_cta" }>;
 type Props = BlockComponentProps<CTABlock>;
@@ -39,7 +40,7 @@ const secondaryCta =
 	)}
 	<div class="container cta__content">
 		<h2 class="display cta__headline">{headline}</h2>
-		{paragraphs.map((paragraph) => <p class="cta__body">{paragraph}</p>)}
+		{paragraphs.map((paragraph) => <p class="cta__body"><RichInline text={paragraph} /></p>)}
 		{(primaryCta || secondaryCta) && (
 			<div class="actions cta__actions">
 				{primaryCta && (

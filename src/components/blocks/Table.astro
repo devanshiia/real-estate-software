@@ -1,6 +1,7 @@
 ---
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
+import RichInline from "../RichInline.astro";
 
 type TableBlock = Extract<PageContentBlock, { _type: "marketing_table" }>;
 type Props = BlockComponentProps<TableBlock>;
@@ -14,7 +15,7 @@ const { anchor_id, eyebrow, headline, subheadline, col1_header, col2_header, row
 		<header class="section-header">
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
-			{subheadline && <p class="section-subheadline">{subheadline}</p>}
+			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}
 		</header>
 
 		<div class="table-wrap card">
