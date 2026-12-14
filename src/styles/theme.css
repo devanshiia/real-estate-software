@@ -1472,14 +1472,112 @@ body {
 	gap: 16px;
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (max-width: 1023px) {
+	.ops-stage {
+		gap: 0;
+	}
+
 	.ops-orbit-ring {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		position: relative;
+		padding-top: 28px;
+		gap: 24px;
+	}
+
+	.ops-orbit-ring::before {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: -10px;
+		bottom: 24px;
+		width: 3px;
+		transform: translateX(-50%);
+		background-image: repeating-linear-gradient(
+			to bottom,
+			var(--shade-1, #3b66f5) 0 4px,
+			transparent 4px 14px
+		);
+		background-size: 3px 14px;
+		opacity: 0.78;
+		filter: drop-shadow(0 0 6px rgb(59 102 245 / 0.75));
+		animation: ops-dots-flow 1.4s linear infinite;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.ops-orbit-item {
+		position: relative;
+		z-index: 2;
+	}
+
+	.ops-spoke {
+		display: block;
+		position: absolute;
+		left: 50%;
+		top: -6px;
+		width: 12px;
+		height: 12px;
+		border-radius: 999px;
+		transform: translateX(-50%);
+		background: linear-gradient(135deg, var(--shade-1, #3b66f5) 0%, #6d4ae6 100%);
+		border: 2px solid #ffffff;
+		box-shadow:
+			0 0 0 4px rgb(59 102 245 / 0.16),
+			0 0 12px rgb(59 102 245 / 0.65);
+		pointer-events: none;
+		z-index: 4;
+	}
+
+	:root.dark .ops-spoke {
+		border-color: rgb(16 24 46);
 	}
 }
 
-.ops-spoke {
-	display: none;
+@media (min-width: 640px) and (max-width: 1023px) {
+	.ops-orbit-ring {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 32px;
+		row-gap: 24px;
+	}
+
+	.ops-orbit-item:nth-child(odd) .ops-spoke {
+		left: auto;
+		right: -22px;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.ops-orbit-item:nth-child(even) .ops-spoke {
+		left: -22px;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.ops-orbit-item:nth-child(odd)::before,
+	.ops-orbit-item:nth-child(even)::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		width: 16px;
+		height: 3px;
+		transform: translateY(-50%);
+		background-image: repeating-linear-gradient(
+			to right,
+			var(--shade-1, #3b66f5) 0 4px,
+			transparent 4px 10px
+		);
+		opacity: 0.78;
+		filter: drop-shadow(0 0 6px rgb(59 102 245 / 0.75));
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.ops-orbit-item:nth-child(odd)::before {
+		right: -16px;
+	}
+
+	.ops-orbit-item:nth-child(even)::before {
+		left: -16px;
+	}
 }
 
 .ops-card {
