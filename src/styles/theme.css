@@ -120,49 +120,25 @@ body {
 		scale: 1;
 	}
 
-	/* Primary CTA: 4-shade gradient flow + sheen */
+	/* Solid, authoritative primary button (anti-AI: no rainbow gradient) */
 	.btn-primary {
 		position: relative;
-		overflow: hidden;
-		background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-2) 45%, var(--shade-3) 80%, var(--shade-4) 100%);
-		background-size: 200% 200%;
-		background-position: 0% 50%;
-		border: none;
+		background: #2563eb;
+		border: 1px solid #1d4ed8;
 		transition:
-			background-position 450ms var(--ease-out),
-			transform 200ms var(--ease-out),
-			box-shadow 250ms var(--ease-out);
-	}
-
-	.btn-primary::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			115deg,
-			transparent 20%,
-			rgb(255 255 255 / 0.28) 50%,
-			transparent 80%
-		);
-		translate: -120% 0;
-		transition: translate 550ms var(--ease-out);
-		pointer-events: none;
+			background-color 180ms var(--ease-out),
+			transform 180ms var(--ease-out),
+			box-shadow 220ms var(--ease-out);
 	}
 
 	.btn-primary:hover {
-		background-position: 100% 50%;
-		transform: translateY(-2px);
-		box-shadow:
-			0 10px 28px -6px rgb(59 102 245 / 0.45),
-			0 4px 16px -4px rgb(149 117 248 / 0.35);
-	}
-
-	.btn-primary:hover::after {
-		translate: 120% 0;
+		background: #1d4ed8;
+		transform: translateY(-1px);
+		box-shadow: 0 8px 20px -6px rgb(37 99 235 / 0.42);
 	}
 
 	.btn-primary:active {
-		transform: translateY(0) scale(0.98);
+		transform: translateY(0) scale(0.99);
 	}
 
 	/* Secondary & Glass buttons */
@@ -225,9 +201,14 @@ body {
 		transform: scale(1.08) rotate(-2deg);
 	}
 
-	/* Hero headline width so longer SaaS headlines wrap into 2-3 balanced lines */
+	/* Hero headline editorial accent & width */
 	.hero__headline {
 		max-width: 24ch;
+	}
+
+	.headline-accent {
+		font-style: italic;
+		color: #2563eb;
 	}
 
 	/* Hero announcement pill: static eyebrow (not a CTA), clean contrast */
@@ -273,7 +254,7 @@ body {
 		width: 6px;
 		height: 6px;
 		border-radius: 999px;
-		background: linear-gradient(135deg, var(--shade-1) 0%, var(--shade-3) 100%);
+		background: #2563eb;
 		flex: none;
 	}
 

@@ -8,4 +8,14 @@ interface Props {
 const segments = toInlineSegments(Astro.props.text);
 ---
 
-{segments.map((seg) => (seg.bold ? <strong>{seg.text}</strong> : seg.text))}
+{
+	segments.map((seg) =>
+		seg.kind === "bold" ? (
+			<strong>{seg.text}</strong>
+		) : seg.kind === "accent" ? (
+			<em class="headline-accent">{seg.text}</em>
+		) : (
+			seg.text
+		),
+	)
+}

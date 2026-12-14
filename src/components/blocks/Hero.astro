@@ -3,6 +3,7 @@ import { Icon } from "astro-iconset/components";
 import { sanitizeHref } from "emdash";
 import { Image, type BlockComponentProps } from "emdash/ui";
 import type { PageContentBlock } from "../../../emdash-env";
+import RichInline from "../RichInline.astro";
 
 type HeroBlock = Extract<PageContentBlock, { _type: "marketing_hero" }>;
 type Props = BlockComponentProps<HeroBlock>;
@@ -38,7 +39,7 @@ const secondaryCta =
 			)
 		}
 		{eyebrow && !eyebrowUrl && <p class="hero__announce rise">{eyebrow}</p>}
-		<h1 class="display hero__headline rise">{headline}</h1>
+		<h1 class="display hero__headline rise"><RichInline text={headline} /></h1>
 		{
 			(subheadline || primaryCta || secondaryCta) && (
 				<div class="hero__row rise">
