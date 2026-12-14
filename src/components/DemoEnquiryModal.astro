@@ -102,7 +102,8 @@ import { Icon } from "astro-iconset/components";
 		width: min(580px, calc(100vw - 24px));
 		max-height: 92dvh;
 		overflow-y: auto;
-		background: #ffffff;
+		background: var(--color-surface, #ffffff);
+		backdrop-filter: blur(16px);
 		color: var(--color-text);
 		box-shadow:
 			0 0 0 1px rgb(59 102 245 / 0.14),
@@ -211,7 +212,7 @@ import { Icon } from "astro-iconset/components";
 		padding: 10px 13px;
 		border-radius: 12px;
 		border: 1px solid rgb(59 102 245 / 0.2);
-		background: #f8faff;
+		background: var(--color-sunken, #f8faff);
 		color: var(--color-text);
 		font: inherit;
 		font-size: 14.5px;
@@ -223,7 +224,7 @@ import { Icon } from "astro-iconset/components";
 	.demo-field textarea:focus {
 		outline: none;
 		border-color: var(--shade-1, #3b66f5);
-		background: #ffffff;
+		background: var(--color-surface, #ffffff);
 		box-shadow: 0 0 0 3px rgb(59 102 245 / 0.16);
 	}
 

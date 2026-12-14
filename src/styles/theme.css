@@ -9,9 +9,8 @@
     4. Rose Pink:   #F075BE
 */
 
-:root,
-:root.dark {
-	color-scheme: light;
+:root {
+	color-scheme: light dark;
 
 	/* 4 Funnel Accent Shades */
 	--shade-1: #3b66f5;
@@ -19,7 +18,7 @@
 	--shade-3: #9575f8;
 	--shade-4: #f075be;
 
-	/* Surfaces & Black Text */
+	/* Surfaces & Text (Light default) */
 	--color-bg: #eef3ff;
 	--color-surface: rgb(255 255 255 / 0.88);
 	--color-sunken: rgb(255 255 255 / 0.56);
@@ -95,6 +94,113 @@ body {
 		radial-gradient(70% 65% at 80% 82%, #e6deff 0%, transparent 62%),
 		radial-gradient(65% 55% at 14% 88%, #e9f1ff 0%, transparent 60%);
 	background-attachment: fixed;
+}
+
+/* Dark Mode tokens (active on :root.dark or System when OS is dark) */
+:root.dark {
+	color-scheme: dark;
+	--color-bg: #090d1a;
+	--color-surface: rgb(18 26 48 / 0.88);
+	--color-sunken: rgb(14 20 38 / 0.72);
+	--color-text: #f8fafc;
+	--color-text-secondary: #cbd5e1;
+	--color-muted: #94a3b8;
+	--color-border: rgb(96 165 250 / 0.16);
+	--color-border-strong: rgb(96 165 250 / 0.32);
+	--glass-bg: rgb(12 18 34 / 0.8);
+	--chip-bg: rgb(15 23 42 / 0.88);
+	--glow-daylight:
+		radial-gradient(60% 70% at 100% 0%, rgb(59 102 245 / 0.18), transparent 68%),
+		radial-gradient(50% 60% at 0% 100%, rgb(149 117 248 / 0.14), transparent 70%);
+	--shadow-card:
+		0 0 0 1px rgb(96 165 250 / 0.14),
+		0 2px 6px rgb(0 0 0 / 0.35),
+		0 14px 32px -12px rgb(0 0 0 / 0.55);
+	--shadow-glass:
+		inset 0 0 0 1px rgb(255 255 255 / 0.08),
+		0 0 0 1px rgb(96 165 250 / 0.16),
+		0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+
+:root.dark body {
+	background-color: #090d1a;
+	background-image:
+		radial-gradient(85% 65% at 10% 8%, rgb(59 102 245 / 0.18) 0%, transparent 60%),
+		radial-gradient(75% 60% at 92% 14%, rgb(86 180 252 / 0.12) 0%, transparent 58%),
+		radial-gradient(70% 65% at 80% 82%, rgb(149 117 248 / 0.14) 0%, transparent 62%),
+		radial-gradient(65% 55% at 14% 88%, rgb(240 117 190 / 0.08) 0%, transparent 60%);
+}
+
+:root.dark .headline-accent {
+	color: #60a5fa;
+}
+
+:root.dark .eyebrow {
+	background: rgb(18 26 48 / 0.9);
+	border-color: rgb(96 165 250 / 0.28);
+	color: #93c5fd;
+}
+
+:root.dark #problem .feature {
+	background: rgb(18 26 48 / 0.92);
+}
+
+:root.dark #problem .icon-tile {
+	background: color-mix(in srgb, var(--card-shade) 18%, #0f172a);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.light) {
+		color-scheme: dark;
+		--color-bg: #090d1a;
+		--color-surface: rgb(18 26 48 / 0.88);
+		--color-sunken: rgb(14 20 38 / 0.72);
+		--color-text: #f8fafc;
+		--color-text-secondary: #cbd5e1;
+		--color-muted: #94a3b8;
+		--color-border: rgb(96 165 250 / 0.16);
+		--color-border-strong: rgb(96 165 250 / 0.32);
+		--glass-bg: rgb(12 18 34 / 0.8);
+		--chip-bg: rgb(15 23 42 / 0.88);
+		--glow-daylight:
+			radial-gradient(60% 70% at 100% 0%, rgb(59 102 245 / 0.18), transparent 68%),
+			radial-gradient(50% 60% at 0% 100%, rgb(149 117 248 / 0.14), transparent 70%);
+		--shadow-card:
+			0 0 0 1px rgb(96 165 250 / 0.14),
+			0 2px 6px rgb(0 0 0 / 0.35),
+			0 14px 32px -12px rgb(0 0 0 / 0.55);
+		--shadow-glass:
+			inset 0 0 0 1px rgb(255 255 255 / 0.08),
+			0 0 0 1px rgb(96 165 250 / 0.16),
+			0 12px 32px -12px rgb(0 0 0 / 0.6);
+	}
+
+	:root:not(.light) body {
+		background-color: #090d1a;
+		background-image:
+			radial-gradient(85% 65% at 10% 8%, rgb(59 102 245 / 0.18) 0%, transparent 60%),
+			radial-gradient(75% 60% at 92% 14%, rgb(86 180 252 / 0.12) 0%, transparent 58%),
+			radial-gradient(70% 65% at 80% 82%, rgb(149 117 248 / 0.14) 0%, transparent 62%),
+			radial-gradient(65% 55% at 14% 88%, rgb(240 117 190 / 0.08) 0%, transparent 60%);
+	}
+
+	:root:not(.light) .headline-accent {
+		color: #60a5fa;
+	}
+
+	:root:not(.light) .eyebrow {
+		background: rgb(18 26 48 / 0.9);
+		border-color: rgb(96 165 250 / 0.28);
+		color: #93c5fd;
+	}
+
+	:root:not(.light) #problem .feature {
+		background: rgb(18 26 48 / 0.92);
+	}
+
+	:root:not(.light) #problem .icon-tile {
+		background: color-mix(in srgb, var(--card-shade) 18%, #0f172a);
+	}
 }
 
 /* --------------------------------------------------------------------------
