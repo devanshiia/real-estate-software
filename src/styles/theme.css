@@ -418,7 +418,7 @@ body {
 		z-index: 2;
 		width: 18px;
 		height: 18px;
-		color: #1e3a8a;
+		color: #3b66f5;
 		transform: translate(3px, 2px) rotate(6deg);
 		transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
@@ -442,20 +442,20 @@ body {
 		left: 3px;
 		z-index: 0;
 		transform: rotate(-6deg);
-		background: linear-gradient(135deg, #3B66F5 0%, #56B4FC 36%, #9575F8 72%, #F075BE 100%);
-		box-shadow: 0 6px 14px -3px rgb(59 102 245 / 0.35);
+		background: linear-gradient(135deg, rgb(59 102 245 / 0.28) 0%, rgb(86 180 252 / 0.34) 36%, rgb(149 117 248 / 0.28) 72%, rgb(240 117 190 / 0.26) 100%);
+		box-shadow: 0 6px 14px -4px rgb(59 102 245 / 0.16);
 	}
 
 	section:not(#problem) .feature:nth-child(4n + 2) .icon-tile::before {
-		background: linear-gradient(135deg, #56B4FC 0%, #3B66F5 38%, #9575F8 74%, #F075BE 100%);
+		background: linear-gradient(135deg, rgb(86 180 252 / 0.34) 0%, rgb(59 102 245 / 0.28) 38%, rgb(149 117 248 / 0.28) 74%, rgb(240 117 190 / 0.26) 100%);
 	}
 
 	section:not(#problem) .feature:nth-child(4n + 3) .icon-tile::before {
-		background: linear-gradient(135deg, #9575F8 0%, #3B66F5 36%, #56B4FC 72%, #F075BE 100%);
+		background: linear-gradient(135deg, rgb(149 117 248 / 0.3) 0%, rgb(59 102 245 / 0.26) 36%, rgb(86 180 252 / 0.32) 72%, rgb(240 117 190 / 0.26) 100%);
 	}
 
 	section:not(#problem) .feature:nth-child(4n + 4) .icon-tile::before {
-		background: linear-gradient(135deg, #F075BE 0%, #9575F8 36%, #3B66F5 72%, #56B4FC 100%);
+		background: linear-gradient(135deg, rgb(240 117 190 / 0.28) 0%, rgb(149 117 248 / 0.28) 36%, rgb(59 102 245 / 0.26) 72%, rgb(86 180 252 / 0.32) 100%);
 	}
 
 	section:not(#problem) .feature .icon-tile::after {
@@ -1307,20 +1307,20 @@ body {
 	left: 4px;
 	z-index: 0;
 	transform: rotate(-6deg);
-	background: linear-gradient(135deg, #3B66F5 0%, #56B4FC 36%, #9575F8 72%, #F075BE 100%);
-	box-shadow: 0 6px 14px -3px rgb(59 102 245 / 0.35);
+	background: linear-gradient(135deg, rgb(59 102 245 / 0.28) 0%, rgb(86 180 252 / 0.34) 36%, rgb(149 117 248 / 0.28) 72%, rgb(240 117 190 / 0.26) 100%);
+	box-shadow: 0 6px 14px -4px rgb(59 102 245 / 0.16);
 }
 
 .hiw-slide:nth-child(2) .hiw-slide__icon::before {
-	background: linear-gradient(135deg, #56B4FC 0%, #3B66F5 38%, #9575F8 74%, #F075BE 100%);
+	background: linear-gradient(135deg, rgb(86 180 252 / 0.34) 0%, rgb(59 102 245 / 0.28) 38%, rgb(149 117 248 / 0.28) 74%, rgb(240 117 190 / 0.26) 100%);
 }
 
 .hiw-slide:nth-child(3) .hiw-slide__icon::before {
-	background: linear-gradient(135deg, #9575F8 0%, #3B66F5 36%, #56B4FC 72%, #F075BE 100%);
+	background: linear-gradient(135deg, rgb(149 117 248 / 0.3) 0%, rgb(59 102 245 / 0.26) 36%, rgb(86 180 252 / 0.32) 72%, rgb(240 117 190 / 0.26) 100%);
 }
 
 .hiw-slide:nth-child(4) .hiw-slide__icon::before {
-	background: linear-gradient(135deg, #F075BE 0%, #9575F8 36%, #3B66F5 72%, #56B4FC 100%);
+	background: linear-gradient(135deg, rgb(240 117 190 / 0.28) 0%, rgb(149 117 248 / 0.28) 36%, rgb(59 102 245 / 0.26) 72%, rgb(86 180 252 / 0.32) 100%);
 }
 
 .hiw-slide__icon::after {
@@ -1351,7 +1351,7 @@ body {
 	z-index: 2;
 	width: 20px;
 	height: 20px;
-	color: #1e3a8a;
+	color: #3b66f5;
 	transform: translate(3px, 2px) rotate(6deg);
 }
 
