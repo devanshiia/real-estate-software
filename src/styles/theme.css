@@ -703,6 +703,21 @@ body {
 	flex: none;
 }
 
+@media (max-width: 767px) {
+	.integration-chips {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 16px 20px;
+	}
+
+	.integration-chip img,
+	.integration-chip--wide img {
+		width: 104px;
+		height: 32px;
+	}
+}
+
 /* --------------------------------------------------------------------------
    Problem Section: Watermark Numbers, Point-Wise List & 4-Card Accordion
    -------------------------------------------------------------------------- */
