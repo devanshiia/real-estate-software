@@ -4,13 +4,18 @@
   "description": "AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F3F6FF",
-  "theme_color": "#2563EB",
+  "background_color": "#EEF3FF",
+  "theme_color": "#3B66F5",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

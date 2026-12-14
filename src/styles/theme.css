@@ -2260,3 +2260,48 @@ body {
 :root.dark .mkt-rev {
 	color: #6ee7b7;
 }
+
+/* --------------------------------------------------------------------------
+   Brand Logo Lockups (Light / Dark) & Center Hub Mark
+   -------------------------------------------------------------------------- */
+.brand-logo-img {
+	height: 36px;
+	width: auto;
+	max-width: 240px;
+	object-fit: contain;
+	display: block;
+}
+
+.footer__logo .brand-logo-img {
+	height: 40px;
+	max-width: 260px;
+}
+
+.brand-logo--dark {
+	display: none;
+}
+
+:root.dark .brand-logo--light {
+	display: none;
+}
+
+:root.dark .brand-logo--dark {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.light) .brand-logo--light {
+		display: none;
+	}
+
+	:root:not(.light) .brand-logo--dark {
+		display: block;
+	}
+}
+
+.ops-hub__mark {
+	width: 38px;
+	height: 38px;
+	object-fit: contain;
+	margin-bottom: 2px;
+}
