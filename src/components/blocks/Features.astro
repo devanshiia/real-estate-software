@@ -16,6 +16,7 @@ const isProblem = anchor_id === "problem";
 const isIntegrations = anchor_id === "integrations";
 const isHowItWorks = anchor_id === "how-it-works";
 const isAiFeatures = anchor_id === "ai-features";
+const isOperations = anchor_id === "operations";
 
 const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
 	"Communication & Telephony": [
@@ -90,7 +91,7 @@ const iconMap: Record<string, string> = {
 		)
 	}
 	<div class="container sheet-body">
-		<header class:list={["section-header", { "section-header--center": isHowItWorks || isAiFeatures, "hiw-header": isHowItWorks }]}>
+		<header class:list={["section-header", { "section-header--center": isHowItWorks || isAiFeatures || isOperations, "hiw-header": isHowItWorks }]}>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
 			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}
@@ -203,6 +204,33 @@ const iconMap: Record<string, string> = {
 							</div>
 						</div>
 					</div>
+				</div>
+			) : isOperations ? (
+				<div class="ops-stage" style={`--orbit-count: ${features.length};`}>
+					<div class="ops-track-circle" aria-hidden="true" />
+					<div class="ops-hub">
+						<span class="ops-hub__badge">One Platform</span>
+						<h3 class="ops-hub__title">Real Estate Software</h3>
+						<span class="ops-hub__sub">All 6 modules connected</span>
+					</div>
+					<ul class="ops-orbit-ring" role="list">
+						{features.map((feature, idx) => (
+							<li class="ops-orbit-item" style={`--i: ${idx};`}>
+								<span class="ops-spoke" aria-hidden="true" />
+								<div class="card card--lift feature ops-card">
+									<span class="icon-tile" aria-hidden="true">
+										<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+									</span>
+									<h3 class="feature__title">{feature.title}</h3>
+									{toParagraphs(feature.description).map((paragraph) => (
+										<p class="feature__description">
+											<RichInline text={paragraph} />
+										</p>
+									))}
+								</div>
+							</li>
+						))}
+					</ul>
 				</div>
 			) : (
 				<ul class="features" role="list">
