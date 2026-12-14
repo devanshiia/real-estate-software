@@ -813,7 +813,7 @@
 							"anchor_id": "ai-features",
 							"eyebrow": "Core AI Features",
 							"headline": "Inbuilt AI That Works Around the Clock",
-							"subheadline": "As a modern **AI CRM for real estate**, our platform doesn't just store contacts—it actively engages, qualifies, and follows up with buyers even when your team is offline.",
+							"subheadline": "As a modern **AI CRM for real estate**, our platform doesn't just store contacts it actively engages, qualifies, and follows up with buyers even when your team is offline.",
 							"features": [
 								{
 									"icon": "zap",
@@ -838,7 +838,7 @@
 								{
 									"icon": "trend",
 									"title": "Always-On Campaign Response",
-									"description": "Leads from portals, Google Ads, and Meta Ads are contacted within seconds—while buyer intent is at its peak."
+									"description": "Leads from portals, Google Ads, and Meta Ads are contacted within seconds while buyer intent is at its peak."
 								}
 							]
 						},
@@ -910,7 +910,7 @@
 								{
 									"icon": "check",
 									"title": "04 | Seamless Post-Sales, Handover & Payouts",
-									"description": "Instead of starting over on spreadsheets, the closed deal transitions directly into post-sales inside the same CRM. Track payment schedules, demand letters, documentation, and key handover—or track developer invoices and brokerage payouts for agency teams."
+									"description": "Instead of starting over on spreadsheets, the closed deal transitions directly into post-sales inside the same CRM. Track payment schedules, demand letters, documentation, and key handover or track developer invoices and brokerage payouts for agency teams."
 								}
 							]
 						},
@@ -922,7 +922,7 @@
 							"eyebrow": "AI Marketing Automation",
 							"headline": "Run Smarter Campaigns. Connect Ad Spend Directly to Site Visits.",
 							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Connect your marketing directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
-							"points": "**Instant Ad & Portal Lead Sync:** Zero-delay capture from Google Ads, Meta Lead Ads (Facebook & Instagram), website forms, and property portals.\n**Multi-Channel AI Nurture Flows:** Automated follow-up sequences across WhatsApp, AI voice calls, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Automatically revive old or unresponsive enquiries when new inventory, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See exactly which campaigns, ad sets, and portals generate site visits and closed deals—not just raw clicks.",
+							"points": "**Instant Ad & Portal Lead Sync:** Zero-delay capture from Google Ads, Meta Lead Ads (Facebook & Instagram), website forms, and property portals.\n**Multi-Channel AI Nurture Flows:** Automated follow-up sequences across WhatsApp, AI voice calls, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Automatically revive old or unresponsive enquiries when new inventory, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See exactly which campaigns, ad sets, and portals generate site visits and closed deals not just raw clicks.",
 							"cta_label": "Explore Marketing & Lead Automation",
 							"cta_url": "#book-demo"
 						},
@@ -991,7 +991,7 @@
 								{
 									"icon": "shield",
 									"title": "Transparent Architecture",
-									"description": "No hidden per-message markups on WhatsApp APIs and no bloated legacy modules you never use—just clean, fast software built for daily real estate sales."
+									"description": "No hidden per-message markups on WhatsApp APIs and no bloated legacy modules you never use just clean, fast software built for daily real estate sales."
 								}
 							]
 						},
