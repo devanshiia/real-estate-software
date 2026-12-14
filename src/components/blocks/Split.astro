@@ -21,6 +21,7 @@ const cta =
 	value.cta_label && value.cta_url
 		? { label: value.cta_label, url: sanitizeHref(value.cta_url) }
 		: undefined;
+const isPreSalesAi = anchor_id === "pre-sales-ai";
 ---
 
 <section
@@ -28,7 +29,11 @@ const cta =
 	class:list={[
 		"split",
 		"section",
-		{ "split--image-first": image_first, "split--text-only": !image },
+		{
+			"split--image-first": image_first,
+			"split--text-only": !image && !isPreSalesAi,
+			"split--presales": isPreSalesAi,
+		},
 	]}
 >
 	<div class="container split__grid">
@@ -38,8 +43,8 @@ const cta =
 			{paragraphs.map((paragraph) => <p class="split__body"><RichInline text={paragraph} /></p>)}
 			{points.length > 0 && (
 				<ul class="split__points" role="list">
-					{points.map((point) => (
-						<li>
+					{points.map((point, idx) => (
+						<li data-presales-point={isPreSalesAi ? idx : undefined}>
 							<span class="tick" aria-hidden="true">
 								<Icon name="ph:check" />
 							</span>
@@ -55,7 +60,7 @@ const cta =
 				</a>
 			)}
 		</div>
-		{image && (
+		{image ? (
 			<figure class="media settle split__media">
 				<div class="media__img">
 					<Image image={image} sizes="(max-width: 960px) 100vw, 600px" />
@@ -66,9 +71,114 @@ const cta =
 					</figcaption>
 				)}
 			</figure>
-		)}
+		) : isPreSalesAi ? (
+			<div class="presales-visual" data-presales-visual data-active-step="0" aria-hidden="true">
+				<div class="pv-connector" />
+
+				{/* Foreground Card: WhatsApp / Chat UI */}
+				<div class="pv-card pv-chat is-highlighted" data-pv-card="0">
+					<div class="pv-chat__head">
+						<span class="pv-badge pv-badge--wa">
+							<span class="pv-dot" />
+							11:42 PM • Instant AI Reply
+						</span>
+						<span class="pv-channel">WhatsApp + Voice AI</span>
+					</div>
+
+					<div class="pv-msg pv-msg--buyer">
+						<span class="pv-msg__who">Buyer</span>
+						<p>
+							"Hi, looking for a 3BHK in Whitefield around ₹1.8 Cr. Can we visit this Sunday?"
+						</p>
+					</div>
+
+					<div class="pv-msg pv-msg--ai">
+						<span class="pv-msg__who">AI Assistant</span>
+						<p>
+							"Sure! Here’s the 3BHK floor plan &amp; brochure. I’ve booked your site visit for
+							Sunday at 11:00 AM with Rahul."
+						</p>
+						<div class="pv-attachment">
+							<Icon name="ph:file-text" />
+							<span>3BHK_Floor_Plan.pdf</span>
+							<span class="pv-attachment__tag">Sent</span>
+						</div>
+					</div>
+				</div>
+
+				{/* Floating Right Cards: CRM Extraction + Site Visit + Agent Handoff */}
+				<div class="pv-float-stack">
+					<div class="pv-card pv-crm" data-pv-card="1">
+						<div class="pv-card__head">
+							<span class="pv-card__title">Lead Requirement</span>
+							<span class="pv-pill pv-pill--blue">Auto-Extracted</span>
+						</div>
+						<div class="pv-tags">
+							<span class="pv-tag"><strong>Budget:</strong> ₹1.8 Cr</span>
+							<span class="pv-tag"><strong>Config:</strong> 3 BHK</span>
+							<span class="pv-tag"><strong>Location:</strong> Whitefield</span>
+							<span class="pv-tag pv-tag--hot"><strong>Intent:</strong> High</span>
+						</div>
+					</div>
+
+					<div class="pv-card pv-visit" data-pv-card="2">
+						<div class="pv-card__head">
+							<span class="pv-card__title">Site Visit Confirmed</span>
+							<span class="pv-pill pv-pill--green">
+								<Icon name="ph:check" />
+								Booked
+							</span>
+						</div>
+						<div class="pv-visit__row">
+							<div class="pv-cal">
+								<span class="pv-cal__day">SUN</span>
+								<span class="pv-cal__time">11:00 AM</span>
+							</div>
+							<div class="pv-visit__meta">
+								<strong>Assigned to Rahul S.</strong>
+								<span>WhatsApp reminder &amp; map pin scheduled</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="pv-card pv-handoff" data-pv-card="3">
+						<div class="pv-card__head">
+							<span class="pv-card__title">Rep Handoff Ready</span>
+							<span class="pv-pill pv-pill--indigo">Synced to CRM</span>
+						</div>
+						<p class="pv-handoff__note">
+							Full chat transcript, AI call summary &amp; buyer requirement card attached before
+							rep picks up.
+						</p>
+					</div>
+				</div>
+			</div>
+		) : null}
 	</div>
 </section>
+
+<script>
+	const preSalesSection = document.getElementById("pre-sales-ai");
+	if (preSalesSection) {
+		const visual = preSalesSection.querySelector<HTMLElement>("[data-presales-visual]");
+		const pointEls = preSalesSection.querySelectorAll<HTMLElement>("[data-presales-point]");
+		const cards = preSalesSection.querySelectorAll<HTMLElement>("[data-pv-card]");
+
+		const setStep = (idx: number) => {
+			if (!visual) return;
+			visual.dataset.activeStep = String(idx);
+			pointEls.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+			cards.forEach((card, i) => card.classList.toggle("is-highlighted", i === idx));
+		};
+
+		setStep(0);
+
+		pointEls.forEach((el, idx) => {
+			el.addEventListener("mouseenter", () => setStep(idx));
+			el.addEventListener("click", () => setStep(idx));
+		});
+	}
+</script>
 
 <style>
 	.split__grid {
