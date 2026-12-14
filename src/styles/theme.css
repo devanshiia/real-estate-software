@@ -958,6 +958,12 @@ body {
 	}
 }
 
+@media (max-width: 959px) {
+	.hiw-left {
+		display: none;
+	}
+}
+
 .hiw-card {
 	border-radius: 30px;
 	padding: 36px;
