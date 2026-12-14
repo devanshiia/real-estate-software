@@ -327,6 +327,57 @@ body {
 		transform: translateY(0) scale(0.98);
 	}
 
+	/* Wavy underline link effect (CSS Link Effects #12) on nav, footer & text links */
+	.nav__links a:not(.btn),
+	.footer__link,
+	.footer__powered a,
+	.text-link {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		width: fit-content;
+		overflow: hidden;
+		padding-bottom: 5px;
+		text-decoration: none;
+	}
+
+	.nav__links a:not(.btn)::after,
+	.footer__link::after,
+	.footer__powered a::after,
+	.text-link::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 300%;
+		height: 6px;
+		pointer-events: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 3 Q 6 0 12 3 T 24 3' fill='none' stroke='%233B66F5' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+		background-repeat: repeat-x;
+		background-size: 24px 6px;
+		transform: translate3d(0, 0, 0);
+		opacity: 0;
+		transition:
+			transform 0.7s cubic-bezier(0, 0.25, 0.5, 1),
+			opacity 0.25s ease;
+	}
+
+	.text-link::after {
+		opacity: 0.55;
+	}
+
+	.nav__links a:not(.btn):hover::after,
+	.nav__links a:not(.btn):focus-visible::after,
+	.footer__link:hover::after,
+	.footer__link:focus-visible::after,
+	.footer__powered a:hover::after,
+	.footer__powered a:focus-visible::after,
+	.text-link:hover::after,
+	.text-link:focus-visible::after {
+		opacity: 1;
+		transform: translate3d(-66.6%, 0, 0);
+	}
+
 	/* Card hover elevation + 4-shade icon tile cycle */
 	.card--lift {
 		transition:
