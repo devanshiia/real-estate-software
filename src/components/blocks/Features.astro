@@ -13,6 +13,37 @@ const { anchor_id, eyebrow, headline, subheadline, features } = value;
 const intro = "intro" in value && typeof value.intro === "string" ? value.intro : undefined;
 const outro = "outro" in value && typeof value.outro === "string" ? value.outro : undefined;
 const isProblem = anchor_id === "problem";
+const isIntegrations = anchor_id === "integrations";
+
+const integrationLogos: Record<string, Array<{ name: string; logo?: string }>> = {
+	"Communication & Telephony": [
+		{ name: "WhatsApp Business API", logo: "https://cdn.simpleicons.org/whatsapp/25D366" },
+		{
+			name: "Exotel (Cloud Telephony & Call Recording)",
+			logo: "https://www.google.com/s2/favicons?domain=exotel.com&sz=64",
+		},
+	],
+	"Marketing & Lead Generation": [
+		{ name: "Google Ads", logo: "https://cdn.simpleicons.org/googleads/4285F4" },
+		{ name: "Facebook & Meta Lead Ads", logo: "https://cdn.simpleicons.org/meta/0081FB" },
+		{ name: "Property Portals & Website Forms" },
+	],
+	"Enterprise & CRM Ecosystem": [
+		{ name: "SAP", logo: "https://cdn.simpleicons.org/sap/0FAAFF" },
+		{ name: "Salesforce", logo: "https://www.google.com/s2/favicons?domain=salesforce.com&sz=64" },
+		{ name: "Zoho", logo: "https://cdn.simpleicons.org/zoho/C8202B" },
+	],
+	"PropTech Partner Integrations": [
+		{ name: "CRE Matrix", logo: "https://www.google.com/s2/favicons?domain=crematrix.com&sz=64" },
+		{ name: "FloorTap", logo: "https://www.google.com/s2/favicons?domain=floortap.in&sz=64" },
+		{ name: "PropVR", logo: "https://www.google.com/s2/favicons?domain=propvr.ai&sz=64" },
+		{ name: "HomeCapital", logo: "https://www.google.com/s2/favicons?domain=homecapital.in&sz=64" },
+		{
+			name: "The Phygital Studio",
+			logo: "https://www.google.com/s2/favicons?domain=thephygitalstudio.com&sz=64",
+		},
+	],
+};
 
 const iconMap: Record<string, string> = {
 	zap: "ph:lightning",
@@ -80,6 +111,26 @@ const iconMap: Record<string, string> = {
 								<ul class="feature__points">
 									{points.map((point) => (
 										<li><RichInline text={point} /></li>
+									))}
+								</ul>
+							) : isIntegrations && integrationLogos[feature.title] ? (
+								<ul class="integration-chips" role="list">
+									{integrationLogos[feature.title].map((partner) => (
+										<li class="integration-chip">
+											{partner.logo ? (
+												<img
+													src={partner.logo}
+													alt=""
+													width="18"
+													height="18"
+													loading="lazy"
+													decoding="async"
+												/>
+											) : (
+												<Icon name="ph:globe" aria-hidden="true" />
+											)}
+											<span>{partner.name}</span>
+										</li>
 									))}
 								</ul>
 							) : (
