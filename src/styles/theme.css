@@ -163,6 +163,10 @@ body {
 	border-color: rgb(96 165 250 / 0.34);
 }
 
+:root.dark .integration-chip img {
+	mix-blend-mode: normal;
+}
+
 @media (prefers-color-scheme: dark) {
 	:root:not(.light) {
 		color-scheme: dark;
@@ -228,6 +232,10 @@ body {
 	:root:not(.light) .card.card--lift:not(.plan--highlighted):hover {
 		background: linear-gradient(135deg, rgb(28 40 72 / 0.92) 0%, rgb(18 28 52 / 0.78) 100%);
 		border-color: rgb(96 165 250 / 0.34);
+	}
+
+	:root:not(.light) .integration-chip img {
+		mix-blend-mode: normal;
 	}
 }
 
@@ -626,20 +634,14 @@ body {
 	transform: translateY(-2px);
 }
 
-.integration-chip img {
-	width: auto;
-	max-width: 150px;
+.integration-chip img,
+.integration-chip--wide img {
+	width: 124px;
 	height: 36px;
 	object-fit: contain;
-	border-radius: 4px;
-	flex: none;
-}
-
-.integration-chip--wide img {
-	width: auto;
-	max-width: 175px;
-	height: 40px;
 	border-radius: 0;
+	mix-blend-mode: multiply;
+	flex: none;
 }
 
 .integration-chip svg {
