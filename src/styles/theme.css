@@ -2313,9 +2313,9 @@ body {
 }
 
 .site-header .nav {
-	width: min(100%, var(--wide-width) + 80px);
-	height: 76px;
-	padding-inline: 28px 14px;
+	width: min(100%, var(--wide-width) + 120px);
+	height: 84px;
+	padding-inline: 32px 16px;
 	transition:
 		width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
 		height 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -2324,26 +2324,26 @@ body {
 }
 
 .site-header .brand-lockup__mark {
-	height: 48px;
+	height: 52px;
 	transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header .brand-lockup__text {
-	font-size: 22.5px;
+	font-size: 24px;
 	transition: font-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header .nav .nav__links {
-	gap: 32px;
-	font-size: 15.5px;
+	gap: 36px;
+	font-size: 16px;
 	transition:
 		gap 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
 		font-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header .nav .nav__actions .btn {
-	padding: 11px 22px;
-	font-size: 14.5px;
+	padding: 12px 24px;
+	font-size: 15px;
 	transition:
 		padding 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
 		font-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -2352,33 +2352,33 @@ body {
 		box-shadow 250ms var(--ease-out);
 }
 
-/* Scrolled compact state */
+/* Scrolled state returns to the original navbar size */
 .site-header.is-scrolled {
-	padding-block-start: 14px;
+	padding-block-start: clamp(16px, 2vw, 24px);
 }
 
 .site-header.is-scrolled .nav {
-	width: min(100%, 1060px);
-	height: 58px;
-	padding-inline: 22px 10px;
+	width: min(100%, var(--wide-width) + 40px);
+	height: 60px;
+	padding-inline: 24px 10px;
 }
 
 .site-header.is-scrolled .brand-lockup__mark {
-	height: 36px;
+	height: 40px;
 }
 
 .site-header.is-scrolled .brand-lockup__text {
-	font-size: 19px;
+	font-size: 20px;
 }
 
 .site-header.is-scrolled .nav .nav__links {
-	gap: 26px;
+	gap: 28px;
 	font-size: 14.5px;
 }
 
 .site-header.is-scrolled .nav .nav__actions .btn {
-	padding: 8px 18px;
-	font-size: 13.5px;
+	padding: 9px 19px;
+	font-size: 14px;
 }
 
 @media (max-width: 960px) {
