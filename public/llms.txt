@@ -2,18 +2,18 @@
 
 > AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.
 
-## Overview
-Real Estate Software unifies lead capture, 24/7 WhatsApp & AI voice pre-sales, site-visit scheduling, live tower & unit inventory, channel partner attribution, and post-sales handover in one platform.
+Real Estate Software unifies lead capture, 24/7 WhatsApp and AI voice pre-sales, site-visit scheduling, live tower and unit inventory, channel partner attribution, and post-sales handover in one connected platform.
 
-## Key Pages
-- Home: /
-- Contact & Demo: /contact
-- Sitemap: /sitemap.xml
-- Robots: /robots.txt
+## Pages
 
-## Core Capabilities
-- Instant lead capture from 99acres, MagicBricks, Housing.com, Google Ads, Meta Lead Ads, WhatsApp, and walk-ins
-- 24/7 conversational WhatsApp AI & automated AI voice calling
-- Multi-project & tower inventory with zero double-booking
-- Channel partner tagging, attribution, and brokerage payout tracking
-- Post-sales cost sheets, demand letters, documentation, and handover checklists
+- [Home](https://real-estate-software.client-ledger.workers.dev/): Overview of Real Estate Software, problem breakdown, developer and broker workflows, AI features, integrations, and FAQs.
+- [Contact and Book a Demo](https://real-estate-software.client-ledger.workers.dev/contact): Schedule a personalized product walkthrough or reach sales and onboarding support.
+
+## Platform Sections
+
+- [Unified Sales Lifecycle](https://real-estate-software.client-ledger.workers.dev/#platform): One lead record, conversation history, and sales pipeline.
+- [Developers and Brokers](https://real-estate-software.client-ledger.workers.dev/#solutions): Dedicated workflows for real estate developers, builders, brokers, agencies, and channel partners.
+- [Inbuilt AI Features](https://real-estate-software.client-ledger.workers.dev/#ai-features): 24/7 WhatsApp AI conversations, automated AI voice calling, instant lead qualification, and site-visit booking.
+- [Connected Workflow](https://real-estate-software.client-ledger.workers.dev/#how-it-works): Four-step workflow from first enquiry to final handover and brokerage payouts.
+- [Integrations and Ecosystem](https://real-estate-software.client-ledger.workers.dev/#integrations): WhatsApp Business API, Exotel, Google Ads, Meta Lead Ads, SAP, Salesforce, Zoho, CRE Matrix, FloorTap, PropVR, HomeCapital, and The Phygital Studio.
+- [Security and FAQs](https://real-estate-software.client-ledger.workers.dev/#faq): Role-based access, data ownership, migration, and common questions.
