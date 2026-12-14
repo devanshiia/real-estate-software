@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none">
+  <rect x="16" y="16" width="52" height="52" rx="10" transform="rotate(-11 42 42)" stroke="#E42527" stroke-width="11"/>
+  <rect x="65" y="12" width="52" height="52" rx="10" transform="rotate(11 91 38)" stroke="#009B4D" stroke-width="11"/>
+  <rect x="114" y="16" width="52" height="52" rx="10" transform="rotate(-7 140 42)" stroke="#1976D2" stroke-width="11"/>
+  <rect x="164" y="18" width="52" height="52" rx="10" transform="rotate(2 190 44)" stroke="#F7B500" stroke-width="11"/>
+  <text x="120" y="108" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" letter-spacing="10" fill="#111827">ZOHO</text>
+</svg>

@@ -15,7 +15,7 @@ const outro = "outro" in value && typeof value.outro === "string" ? value.outro 
 const isProblem = anchor_id === "problem";
 const isIntegrations = anchor_id === "integrations";
 
-const integrationLogos: Record<string, Array<{ name: string; logo?: string }>> = {
+const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
 	"Communication & Telephony": [
 		{ name: "WhatsApp Business API", logo: "https://cdn.simpleicons.org/whatsapp/25D366" },
 		{
@@ -24,18 +24,18 @@ const integrationLogos: Record<string, Array<{ name: string; logo?: string }>> =
 		},
 	],
 	"Marketing & Lead Generation": [
-		{ name: "Google Ads", logo: "https://cdn.simpleicons.org/googleads/4285F4" },
+		{ name: "Google Ads", logo: "/logos/google-ads.svg" },
 		{ name: "Facebook & Meta Lead Ads", logo: "https://cdn.simpleicons.org/meta/0081FB" },
 		{ name: "Property Portals & Website Forms" },
 	],
 	"Enterprise & CRM Ecosystem": [
 		{ name: "SAP", logo: "https://cdn.simpleicons.org/sap/0FAAFF" },
 		{ name: "Salesforce", logo: "https://www.google.com/s2/favicons?domain=salesforce.com&sz=64" },
-		{ name: "Zoho", logo: "https://cdn.simpleicons.org/zoho/C8202B" },
+		{ name: "Zoho", logo: "/logos/zoho.svg", wide: true },
 	],
 	"PropTech Partner Integrations": [
-		{ name: "CRE Matrix", logo: "https://www.google.com/s2/favicons?domain=crematrix.com&sz=64" },
-		{ name: "FloorTap", logo: "https://www.google.com/s2/favicons?domain=floortap.in&sz=64" },
+		{ name: "CRE Matrix", logo: "/logos/cre-matrix.svg", wide: true },
+		{ name: "FloorTap", logo: "/logos/floortap.png", wide: true },
 		{ name: "PropVR", logo: "https://www.google.com/s2/favicons?domain=propvr.ai&sz=64" },
 		{ name: "HomeCapital", logo: "https://www.google.com/s2/favicons?domain=homecapital.in&sz=64" },
 		{
@@ -119,7 +119,10 @@ const iconMap: Record<string, string> = {
 										<li
 											class:list={[
 												"integration-chip",
-												{ "integration-chip--logo-only": Boolean(partner.logo) },
+												{
+													"integration-chip--logo-only": Boolean(partner.logo),
+													"integration-chip--wide": Boolean(partner.wide),
+												},
 											]}
 											title={partner.name}
 										>

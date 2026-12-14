@@ -500,6 +500,12 @@ body {
 	background: var(--color-surface);
 }
 
+.integration-chip--logo-only.integration-chip--wide {
+	width: auto;
+	min-width: 50px;
+	padding-inline: 12px;
+}
+
 .integration-chip:hover {
 	transform: translateY(-2px);
 	border-color: var(--color-border-strong);
@@ -511,6 +517,13 @@ body {
 	object-fit: contain;
 	border-radius: 6px;
 	flex: none;
+}
+
+.integration-chip--wide img {
+	width: auto;
+	max-width: 112px;
+	height: 28px;
+	border-radius: 0;
 }
 
 .integration-chip svg {
