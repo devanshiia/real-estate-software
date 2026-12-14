@@ -212,8 +212,9 @@ import { Icon } from "astro-iconset/components";
 		padding: 10px 13px;
 		border-radius: 12px;
 		border: 1px solid rgb(59 102 245 / 0.2);
-		background: var(--color-sunken, #f8faff);
-		color: var(--color-text);
+		background: #f5f7ff;
+		color: #0b0f19;
+		color-scheme: light;
 		font: inherit;
 		font-size: 14.5px;
 		transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
@@ -224,8 +225,29 @@ import { Icon } from "astro-iconset/components";
 	.demo-field textarea:focus {
 		outline: none;
 		border-color: var(--shade-1, #3b66f5);
-		background: var(--color-surface, #ffffff);
+		background: #ffffff;
 		box-shadow: 0 0 0 3px rgb(59 102 245 / 0.16);
+	}
+
+	.demo-field input:-webkit-autofill,
+	.demo-field input:-webkit-autofill:hover,
+	.demo-field input:-webkit-autofill:focus,
+	.demo-field input:autofill {
+		-webkit-text-fill-color: #0b0f19;
+		-webkit-box-shadow: 0 0 0 1000px #f5f7ff inset;
+		box-shadow: 0 0 0 1000px #f5f7ff inset;
+		border-color: rgb(59 102 245 / 0.35);
+		caret-color: #0b0f19;
+		transition: background-color 5000s ease-in-out 0s;
+	}
+
+	.demo-field input:-webkit-autofill:focus {
+		-webkit-box-shadow:
+			0 0 0 1000px #ffffff inset,
+			0 0 0 3px rgb(59 102 245 / 0.16);
+		box-shadow:
+			0 0 0 1000px #ffffff inset,
+			0 0 0 3px rgb(59 102 245 / 0.16);
 	}
 
 	.demo-form__error {
