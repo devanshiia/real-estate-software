@@ -125,20 +125,10 @@ const iconMap: Record<string, string> = {
 											class:list={["hiw-step", { "is-active": idx === 0 }]}
 											data-hiw-step={idx}
 											aria-selected={idx === 0 ? "true" : "false"}
-											aria-expanded={idx === 0 ? "true" : "false"}
 										>
 											<span class="hiw-step__row">
 												<span class="hiw-step__num">{stepNum}.</span>
 												<span class="hiw-step__label">{cleanTitle}</span>
-											</span>
-											<span class="hiw-step__desc">
-												<span class="hiw-step__desc-inner">
-													{toParagraphs(feature.description).map((paragraph) => (
-														<span class="hiw-step__p">
-															<RichInline text={paragraph} />
-														</span>
-													))}
-												</span>
 											</span>
 										</button>
 									);
