@@ -219,9 +219,11 @@ const iconMap: Record<string, string> = {
 									{idx + 1}
 								</span>
 							)}
-							<span class="icon-tile" aria-hidden="true">
-								<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
-							</span>
+							{!isIntegrations && (
+								<span class="icon-tile" aria-hidden="true">
+									<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+								</span>
+							)}
 							<h3 class="feature__title">{title}</h3>
 							{isProblem ? (
 								<ul class="feature__points">

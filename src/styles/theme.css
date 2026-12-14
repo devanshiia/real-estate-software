@@ -593,6 +593,7 @@ body {
 }
 
 #integrations .feature__title {
+	margin-block-start: 0;
 	padding-bottom: 16px;
 	margin-bottom: 18px;
 	border-bottom: 1px solid var(--color-border);
