@@ -63,7 +63,7 @@ const secondaryCta =
 	.cta {
 		display: grid;
 		align-items: center;
-		min-height: clamp(480px, 42vw, 640px);
+		min-height: clamp(340px, 30vw, 440px);
 	}
 
 	.cta--photo {
@@ -115,19 +115,19 @@ const secondaryCta =
 	}
 
 	.cta__content {
-		padding-block: 72px;
+		padding-block: 48px;
 	}
 
 	.cta__headline {
 		max-width: 560px;
-		font-size: clamp(44px, 5.2vw, 76px);
-		line-height: 0.98;
+		font-size: clamp(32px, 3.6vw, 52px);
+		line-height: 1.06;
 	}
 
 	.cta__body {
-		max-width: 42ch;
-		margin-block-start: 20px;
-		font-size: 18px;
+		max-width: 50ch;
+		margin-block-start: 16px;
+		font-size: 16px;
 		color: var(--color-on-night-muted);
 	}
 
@@ -137,7 +137,7 @@ const secondaryCta =
 
 	.cta__actions {
 		max-width: 560px;
-		margin-block-start: 36px;
+		margin-block-start: 26px;
 	}
 
 	.cta--night {
@@ -146,7 +146,7 @@ const secondaryCta =
 	}
 
 	.cta--night .cta__content {
-		padding-block: clamp(72px, 8vw, 112px);
+		padding-block: clamp(48px, 5vw, 72px);
 	}
 
 	.cta--night .cta__headline,
@@ -155,7 +155,7 @@ const secondaryCta =
 	}
 
 	.cta--night .cta__headline {
-		max-width: 16ch;
+		max-width: 20ch;
 	}
 
 	.cta--night .cta__actions {
@@ -182,8 +182,13 @@ const secondaryCta =
 			);
 		}
 
-		.cta__content {
+		.cta__content,
+		.cta--night .cta__content {
 			padding-block: 40px;
+		}
+
+		.cta__headline {
+			font-size: clamp(28px, 6.5vw, 38px);
 		}
 	}
 </style>
