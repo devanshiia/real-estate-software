@@ -15,6 +15,7 @@ const outro = "outro" in value && typeof value.outro === "string" ? value.outro 
 const isProblem = anchor_id === "problem";
 const isIntegrations = anchor_id === "integrations";
 const isHowItWorks = anchor_id === "how-it-works";
+const isAiFeatures = anchor_id === "ai-features";
 
 const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
 	"Communication & Telephony": [
@@ -77,8 +78,19 @@ const iconMap: Record<string, string> = {
 	id={anchor_id || undefined}
 	class="sheet sheet--sunken sheet-section"
 >
+	{
+		isAiFeatures && (
+			<div class="ai-circles" aria-hidden="true">
+				<span class="ai-circle ai-circle--1" />
+				<span class="ai-circle ai-circle--2" />
+				<span class="ai-circle ai-circle--3" />
+				<span class="ai-circle ai-circle--4" />
+				<span class="ai-circle ai-circle--5" />
+			</div>
+		)
+	}
 	<div class="container sheet-body">
-		<header class:list={["section-header", { "section-header--center hiw-header": isHowItWorks }]}>
+		<header class:list={["section-header", { "section-header--center": isHowItWorks || isAiFeatures, "hiw-header": isHowItWorks }]}>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
 			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}

@@ -1245,3 +1245,124 @@ body {
 		transition: none;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.hiw-left__title,
+	.hiw-step__desc,
+	.hiw-stage__track {
+		transition: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Core AI Features (#ai-features): Concentric Circles Appearing Effect
+   -------------------------------------------------------------------------- */
+#ai-features {
+	position: relative;
+	overflow: hidden;
+}
+
+#ai-features .sheet-body {
+	position: relative;
+	z-index: 1;
+}
+
+.ai-circles {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 0;
+	mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.ai-circle {
+	position: absolute;
+	left: 50%;
+	top: 28px;
+	border-radius: 50%;
+	transform: translateX(-50%) scale(0.92);
+	opacity: 0;
+	background: radial-gradient(
+		circle at 50% 0%,
+		rgb(149 117 248 / 0.16) 0%,
+		rgb(86 180 252 / 0.08) 38%,
+		transparent 70%
+	);
+	box-shadow:
+		inset 0 18px 46px -10px rgb(59 102 245 / 0.18),
+		0 0 0 1px rgb(149 117 248 / 0.14);
+	animation: ai-circle-appear 6.4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.ai-circle--1 {
+	width: 240px;
+	height: 240px;
+	top: 32px;
+	background: radial-gradient(
+		circle at 50% 20%,
+		rgb(59 102 245 / 0.22) 0%,
+		rgb(149 117 248 / 0.14) 55%,
+		transparent 78%
+	);
+	animation-delay: 0s;
+}
+
+.ai-circle--2 {
+	width: 480px;
+	height: 480px;
+	top: 16px;
+	animation-delay: 0.35s;
+}
+
+.ai-circle--3 {
+	width: 740px;
+	height: 740px;
+	top: 0px;
+	animation-delay: 0.7s;
+}
+
+.ai-circle--4 {
+	width: 1020px;
+	height: 1020px;
+	top: -18px;
+	animation-delay: 1.05s;
+}
+
+.ai-circle--5 {
+	width: 1320px;
+	height: 1320px;
+	top: -36px;
+	animation-delay: 1.4s;
+}
+
+@keyframes ai-circle-appear {
+	0% {
+		opacity: 0;
+		transform: translateX(-50%) scale(0.86);
+	}
+	25%,
+	65% {
+		opacity: 1;
+		transform: translateX(-50%) scale(1);
+	}
+	100% {
+		opacity: 0.25;
+		transform: translateX(-50%) scale(1.04);
+	}
+}
+
+:root.dark .ai-circle {
+	box-shadow:
+		inset 0 18px 48px -10px rgb(86 180 252 / 0.22),
+		0 0 0 1px rgb(149 117 248 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ai-circle {
+		animation: none;
+		opacity: 0.85;
+		transform: translateX(-50%) scale(1);
+	}
+}
