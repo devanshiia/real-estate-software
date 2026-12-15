@@ -32,41 +32,41 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 
 <section
 	id={anchor_id || undefined}
-	class:list={["hero", { "hero--centered": centered }]}
+	class:list={["hero", { "hero--centered": centered, "hero--split": !centered && !image }]}
 >
 	<div class="container">
-		{
-			eyebrow && eyebrowUrl && (
-				<a href={eyebrowUrl} class="hero__announce rise">
-					{eyebrow}
-					<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
-				</a>
-			)
-		}
-		{eyebrow && !eyebrowUrl && <p class="hero__announce rise">{eyebrow}</p>}
-		<h1 class="display hero__headline rise">
-			{
-				hasTypedHeadline ? (
-					<>
-						<RichInline text={headlinePrefix} />
-						<span class="hero-typed-wrap">
-							<span class="hero-typed" data-typed-words={typedWords.join(",")}>
-								{typedWords[0]}
-							</span>
-							<span class="hero-cursor" aria-hidden="true">|</span>
-						</span>
-					</>
-				) : (
-					<RichInline text={headline} />
-				)
-			}
-		</h1>
-		{
-			(subheadline || primaryCta || secondaryCta) && (
-				<div class="hero__row rise">
-					{subheadline && <p class="lead hero__lead">{subheadline}</p>}
-					{(primaryCta || secondaryCta) && (
-						<div class="hero__cta-group">
+		<div class:list={["hero__layout", { "hero__layout--split": !centered && !image }]}>
+			<div class="hero__copy">
+				{
+					eyebrow && eyebrowUrl && (
+						<a href={eyebrowUrl} class="hero__announce rise">
+							{eyebrow}
+							<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+						</a>
+					)
+				}
+				{eyebrow && !eyebrowUrl && <p class="hero__announce rise">{eyebrow}</p>}
+				<h1 class="display hero__headline rise">
+					{
+						hasTypedHeadline ? (
+							<>
+								<RichInline text={headlinePrefix} />
+								<span class="hero-typed-wrap">
+									<span class="hero-typed" data-typed-words={typedWords.join(",")}>
+										{typedWords[0]}
+									</span>
+									<span class="hero-cursor" aria-hidden="true">|</span>
+								</span>
+							</>
+						) : (
+							<RichInline text={headline} />
+						)
+					}
+				</h1>
+				{subheadline && <p class="lead hero__lead rise">{subheadline}</p>}
+				{
+					(primaryCta || secondaryCta) && (
+						<div class="hero__cta-group rise">
 							<div class="actions">
 								{primaryCta && (
 									<a href={primaryCta.url} class="btn btn-primary btn-lg">
@@ -82,10 +82,91 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 							</div>
 							{microCopy && <p class="hero__micro">{microCopy}</p>}
 						</div>
-					)}
-				</div>
-			)
-		}
+					)
+				}
+			</div>
+
+			{
+				!centered && !image && (
+					<div class="hero__dashboard rise" aria-label="Real Estate CRM Dashboard Preview">
+						<div class="card hero-dash">
+							<div class="hero-dash__top">
+								<div class="hero-dash__dots" aria-hidden="true">
+									<span></span><span></span><span></span>
+								</div>
+								<span class="hero-dash__title">Sales &amp; Inventory Overview</span>
+								<span class="hero-dash__badge">Live</span>
+							</div>
+
+							<div class="hero-dash__kpis">
+								<div class="hero-dash__kpi">
+									<span class="hero-dash__kpi-label">Qualified Leads</span>
+									<strong class="hero-dash__kpi-val">1,284</strong>
+									<span class="hero-dash__kpi-delta">+24% this month</span>
+								</div>
+								<div class="hero-dash__kpi">
+									<span class="hero-dash__kpi-label">Site Visits</span>
+									<strong class="hero-dash__kpi-val">94</strong>
+									<span class="hero-dash__kpi-delta">18 scheduled today</span>
+								</div>
+								<div class="hero-dash__kpi">
+									<span class="hero-dash__kpi-label">Units Booked</span>
+									<strong class="hero-dash__kpi-val">78%</strong>
+									<span class="hero-dash__kpi-delta">412 / 528 sold</span>
+								</div>
+							</div>
+
+							<div class="hero-dash__funnel">
+								<div class="hero-dash__funnel-head">
+									<span>Conversion Pipeline</span>
+									<span>Ad &rarr; Booking</span>
+								</div>
+								<div class="hero-dash__bars">
+									<div class="hero-dash__bar-row">
+										<span>Leads</span>
+										<div class="hero-dash__track"><div class="hero-dash__fill hero-dash__fill--1" style="width: 100%"></div></div>
+										<strong>1,284</strong>
+									</div>
+									<div class="hero-dash__bar-row">
+										<span>AI Qualified</span>
+										<div class="hero-dash__track"><div class="hero-dash__fill hero-dash__fill--2" style="width: 72%"></div></div>
+										<strong>924</strong>
+									</div>
+									<div class="hero-dash__bar-row">
+										<span>Site Visits</span>
+										<div class="hero-dash__track"><div class="hero-dash__fill hero-dash__fill--3" style="width: 44%"></div></div>
+										<strong>562</strong>
+									</div>
+									<div class="hero-dash__bar-row">
+										<span>Bookings</span>
+										<div class="hero-dash__track"><div class="hero-dash__fill hero-dash__fill--4" style="width: 24%"></div></div>
+										<strong>186</strong>
+									</div>
+								</div>
+							</div>
+
+							<div class="hero-dash__feed">
+								<div class="hero-dash__feed-item">
+									<span class="hero-dash__dot hero-dash__dot--blue"></span>
+									<span class="hero-dash__feed-text"><strong>WhatsApp AI</strong> qualified 3 BHK buyer (₹1.8 Cr)</span>
+									<span class="hero-dash__feed-time">Just now</span>
+								</div>
+								<div class="hero-dash__feed-item">
+									<span class="hero-dash__dot hero-dash__dot--violet"></span>
+									<span class="hero-dash__feed-text"><strong>Unit T2-1402</strong> blocked for 24h via Cost Sheet</span>
+									<span class="hero-dash__feed-time">4m ago</span>
+								</div>
+								<div class="hero-dash__feed-item">
+									<span class="hero-dash__dot hero-dash__dot--pink"></span>
+									<span class="hero-dash__feed-text"><strong>Channel Partner</strong> source locked (90 days)</span>
+									<span class="hero-dash__feed-time">12m ago</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				)
+			}
+		</div>
 	</div>
 	{
 		image && (
@@ -149,17 +230,199 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		margin-block-start: 28px;
 	}
 
-	.hero__row {
-		--rise-index: 2;
+	.hero__layout--split {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: end;
-		gap: 32px;
-		margin-block-start: 36px;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: center;
+		gap: clamp(32px, 4.5vw, 56px);
 	}
 
 	.hero__lead {
+		--rise-index: 2;
+		margin-block-start: 22px;
 		max-width: 50ch;
+	}
+
+	.hero__cta-group {
+		--rise-index: 3;
+		margin-block-start: 28px;
+	}
+
+	.hero__dashboard {
+		--rise-index: 2;
+		min-width: 0;
+	}
+
+	.hero-dash {
+		padding: 20px;
+		display: grid;
+		gap: 16px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border-strong);
+		box-shadow: var(--shadow-card);
+	}
+
+	.hero-dash__top {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.hero-dash__dots {
+		display: flex;
+		gap: 5px;
+	}
+
+	.hero-dash__dots span {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--color-border-strong);
+	}
+
+	.hero-dash__title {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.hero-dash__badge {
+		margin-inline-start: auto;
+		padding: 3px 9px;
+		border-radius: 999px;
+		font-size: 11px;
+		font-weight: 600;
+		color: #16a34a;
+		background: rgb(22 163 74 / 0.12);
+	}
+
+	.hero-dash__kpis {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.hero-dash__kpi {
+		padding: 12px;
+		border-radius: 14px;
+		background: var(--color-sunken);
+		display: grid;
+		gap: 4px;
+	}
+
+	.hero-dash__kpi-label {
+		font-size: 11.5px;
+		color: var(--color-muted);
+	}
+
+	.hero-dash__kpi-val {
+		font-family: var(--font-display);
+		font-size: 24px;
+		line-height: 1.1;
+		color: var(--color-text);
+	}
+
+	.hero-dash__kpi-delta {
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--shade-1, #3b66f5);
+	}
+
+	.hero-dash__funnel {
+		padding: 14px;
+		border-radius: 14px;
+		background: var(--color-sunken);
+		display: grid;
+		gap: 10px;
+	}
+
+	.hero-dash__funnel-head {
+		display: flex;
+		justify-content: space-between;
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+	}
+
+	.hero-dash__bars {
+		display: grid;
+		gap: 8px;
+	}
+
+	.hero-dash__bar-row {
+		display: grid;
+		grid-template-columns: 74px minmax(0, 1fr) 40px;
+		align-items: center;
+		gap: 10px;
+		font-size: 12px;
+		color: var(--color-text-secondary);
+	}
+
+	.hero-dash__bar-row strong {
+		text-align: right;
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.hero-dash__track {
+		height: 8px;
+		border-radius: 999px;
+		background: var(--color-border);
+		overflow: hidden;
+	}
+
+	.hero-dash__fill {
+		height: 100%;
+		border-radius: 999px;
+	}
+
+	.hero-dash__fill--1 { background: var(--shade-1, #3b66f5); }
+	.hero-dash__fill--2 { background: var(--shade-2, #56b4fc); }
+	.hero-dash__fill--3 { background: var(--shade-3, #9575f8); }
+	.hero-dash__fill--4 { background: var(--shade-4, #f075be); }
+
+	.hero-dash__feed {
+		display: grid;
+		gap: 8px;
+	}
+
+	.hero-dash__feed-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 12.5px;
+		color: var(--color-text-secondary);
+	}
+
+	.hero-dash__dot {
+		flex: none;
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+	}
+
+	.hero-dash__dot--blue { background: var(--shade-1, #3b66f5); }
+	.hero-dash__dot--violet { background: var(--shade-3, #9575f8); }
+	.hero-dash__dot--pink { background: var(--shade-4, #f075be); }
+
+	.hero-dash__feed-text {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.hero-dash__feed-text strong {
+		color: var(--color-text);
+	}
+
+	.hero-dash__feed-time {
+		margin-inline-start: auto;
+		flex: none;
+		font-size: 11px;
+		color: var(--color-muted);
 	}
 
 	.hero__media {
@@ -178,9 +441,8 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		font-size: clamp(44px, 6.2vw, 88px);
 	}
 
-	.hero--centered .hero__row {
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: center;
+	.hero--centered .hero__lead {
+		margin-inline: auto;
 	}
 
 	.hero--centered .actions {
@@ -188,12 +450,18 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 	}
 
 	@media (max-width: 960px) {
-		.hero__row {
+		.hero__layout--split {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.hero__media {
 			aspect-ratio: 1;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.hero-dash__kpis {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
