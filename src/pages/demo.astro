@@ -1,0 +1,363 @@
+---
+import { Icon } from "astro-iconset/components";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Book a Free Demo"
+	description="Request a personalized 30-minute walkthrough of Real Estate Software tailored to your projects, WhatsApp & AI voice follow-ups, and sales workflow."
+>
+	<section class="section demo-page">
+		<div class="container demo-page__grid">
+			<div class="demo-page__intro">
+				<h1 class="demo-page__title">Request a Demo</h1>
+
+				<ul class="demo-page__points">
+					<li>
+						<span class="tick" aria-hidden="true">
+							<Icon name="ph:check" />
+						</span>
+						<span>A walkthrough tailored to your projects, inventory, and team structure</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true">
+							<Icon name="ph:check" />
+						</span>
+						<span>See WhatsApp Business &amp; AI voice follow-ups qualify leads automatically</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true">
+							<Icon name="ph:check" />
+						</span>
+						<span>Live site-visit scheduling, channel partner tracking, and post-sales handover</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true">
+							<Icon name="ph:check" />
+						</span>
+						<span>Smooth migration path from Excel spreadsheets, portals, or your current CRM</span>
+					</li>
+				</ul>
+			</div>
+
+			<div class="card demo-page__card">
+				<h2 class="demo-page__card-title">Get your tailored walkthrough</h2>
+
+				<form id="demo-enquiry-form" class="demo-form" novalidate>
+					<div class="demo-form__grid">
+						<label class="demo-field">
+							<span class="demo-field__label">Full Name <abbr title="required">*</abbr></span>
+							<input
+								type="text"
+								name="name"
+								required
+								autocomplete="name"
+								placeholder="e.g. Rohan Sharma"
+							/>
+						</label>
+
+						<label class="demo-field">
+							<span class="demo-field__label">Company Name <abbr title="required">*</abbr></span>
+							<input
+								type="text"
+								name="company"
+								required
+								autocomplete="organization"
+								placeholder="e.g. Horizon Realty"
+							/>
+						</label>
+
+						<label class="demo-field">
+							<span class="demo-field__label">Work Email <abbr title="required">*</abbr></span>
+							<input
+								type="email"
+								name="email"
+								required
+								autocomplete="email"
+								placeholder="e.g. rohan@company.in"
+							/>
+						</label>
+
+						<label class="demo-field">
+							<span class="demo-field__label">Mobile Number <abbr title="required">*</abbr></span>
+							<input
+								type="tel"
+								name="phone"
+								required
+								autocomplete="tel"
+								placeholder="e.g. +91 98765 43210"
+							/>
+						</label>
+					</div>
+
+					<p id="demo-form-error" class="demo-form__error" role="alert" hidden></p>
+
+					<div class="demo-form__actions">
+						<button type="submit" class="btn btn-primary btn-lg demo-form__submit">
+							<span class="demo-form__submit-text">Request Free Demo</span>
+							<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+						</button>
+						<p class="demo-form__note">
+							Live product walkthrough tailored to your workflow &bull; No commitment required
+						</p>
+					</div>
+				</form>
+
+				<div id="demo-enquiry-success" class="demo-success" hidden>
+					<span class="demo-success__icon" aria-hidden="true">
+						<Icon name="ph:check-circle" />
+					</span>
+					<h3 class="demo-success__title">Demo Request Received</h3>
+					<p id="demo-success-msg" class="demo-success__body">
+						Thank you! Your demo request has been saved. Our team will reach out shortly.
+					</p>
+					<a href="/" class="btn btn-secondary">Back to Home</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.demo-page {
+		padding-block: clamp(48px, 6vw, 88px);
+	}
+
+	.demo-page__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: clamp(32px, 5vw, 64px);
+		align-items: start;
+	}
+
+	.demo-page__intro {
+		padding-block-start: clamp(8px, 2vw, 24px);
+	}
+
+	.demo-page__title {
+		margin-top: 0;
+		font-family: var(--font-display);
+		font-size: clamp(36px, 4.4vw, 54px);
+		font-weight: var(--font-weight-display, 400);
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+	}
+
+	.demo-page__points {
+		margin-top: 28px;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 14px;
+	}
+
+	.demo-page__points li {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		font-size: 15.5px;
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+	}
+
+	.demo-page__points .tick {
+		margin-top: 2px;
+	}
+
+	.demo-page__card {
+		padding: clamp(24px, 3vw, 36px);
+	}
+
+	.demo-page__card-title {
+		margin: 0 0 22px;
+		font-family: var(--font-heading);
+		font-size: 22px;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		color: var(--color-text);
+	}
+
+	.demo-form__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.demo-field {
+		display: grid;
+		gap: 7px;
+	}
+
+	.demo-field__label {
+		font-size: 13.5px;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.demo-field__label abbr {
+		text-decoration: none;
+		color: #e11d48;
+	}
+
+	.demo-field input {
+		width: 100%;
+		padding: 11px 14px;
+		border-radius: 12px;
+		border: 1px solid var(--color-border-strong);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font: inherit;
+		font-size: 15px;
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.demo-field input::placeholder {
+		color: var(--color-muted);
+	}
+
+	.demo-field input:focus {
+		outline: none;
+		border-color: var(--color-brand);
+		box-shadow: 0 0 0 3px var(--color-brand-ring);
+	}
+
+	.demo-form__error {
+		margin-top: 14px;
+		padding: 10px 14px;
+		border-radius: 10px;
+		background: rgb(225 29 72 / 0.1);
+		color: #be123c;
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	:global(:root.dark) .demo-form__error {
+		color: #fda4af;
+	}
+
+	.demo-form__actions {
+		margin-top: 22px;
+		display: grid;
+		gap: 12px;
+	}
+
+	.demo-form__submit {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.demo-form__note {
+		margin: 0;
+		text-align: center;
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	.demo-success {
+		padding-block: 12px 4px;
+		text-align: center;
+		display: grid;
+		justify-items: center;
+		gap: 12px;
+	}
+
+	.demo-success[hidden] {
+		display: none;
+	}
+
+	.demo-success__icon {
+		width: 52px;
+		height: 52px;
+		border-radius: 999px;
+		display: grid;
+		place-items: center;
+		font-size: 28px;
+		color: #16a34a;
+		background: rgb(22 163 74 / 0.12);
+	}
+
+	.demo-success__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 21px;
+		font-weight: 600;
+	}
+
+	.demo-success__body {
+		margin: 0 0 8px;
+		max-width: 40ch;
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 900px) {
+		.demo-page__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("#demo-enquiry-form");
+	const errorEl = document.querySelector<HTMLElement>("#demo-form-error");
+	const successEl = document.querySelector<HTMLElement>("#demo-enquiry-success");
+	const successMsgEl = document.querySelector<HTMLElement>("#demo-success-msg");
+
+	form?.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		if (!form || !errorEl || !successEl) return;
+
+		errorEl.hidden = true;
+		const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const submitText = form.querySelector<HTMLElement>(".demo-form__submit-text");
+		const data = new FormData(form);
+
+		const payload = {
+			company: String(data.get("company") || ""),
+			name: String(data.get("name") || ""),
+			email: String(data.get("email") || ""),
+			phone: String(data.get("phone") || ""),
+			sourcePage: window.location.pathname,
+		};
+
+		if (submitBtn) submitBtn.disabled = true;
+		if (submitText) submitText.textContent = "Submitting...";
+
+		try {
+			const res = await fetch("/api/enquiries", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload),
+			});
+			let json: { ok?: boolean; id?: number; message?: string; error?: string } = {};
+			try {
+				json = (await res.json()) as typeof json;
+			} catch {
+				json = {};
+			}
+
+			if (!res.ok || !json.ok) {
+				errorEl.textContent = json.error || "Please check your details and try again.";
+				errorEl.hidden = false;
+				return;
+			}
+
+			form.reset();
+			form.hidden = true;
+			if (successMsgEl && json.message) {
+				successMsgEl.textContent = `${json.message} (Reference #${json.id})`;
+			}
+			successEl.hidden = false;
+		} catch {
+			errorEl.textContent = "Network error while submitting. Please try again.";
+			errorEl.hidden = false;
+		} finally {
+			if (submitBtn) submitBtn.disabled = false;
+			if (submitText) submitText.textContent = "Request Free Demo";
+		}
+	});
+</script>

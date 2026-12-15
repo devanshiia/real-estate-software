@@ -5,7 +5,6 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveSiteIdentity } from "../utils/site";
-import DemoEnquiryModal from "../components/DemoEnquiryModal.astro";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -383,35 +382,6 @@ const wordmarkLength = [...siteTitle].length;
           <p>
             &copy; {year} {siteTitle}. All rights reserved.
           </p>
-          <div class="theme-switcher" role="group" aria-label="Theme">
-            <button
-              type="button"
-              class="theme-btn"
-              data-theme="light"
-              aria-pressed="false"
-              aria-label="Light mode"
-            >
-              Light
-            </button>
-            <button
-              type="button"
-              class="theme-btn"
-              data-theme="dark"
-              aria-pressed="false"
-              aria-label="Dark mode"
-            >
-              Dark
-            </button>
-            <button
-              type="button"
-              class="theme-btn"
-              data-theme="system"
-              aria-pressed="false"
-              aria-label="System theme"
-            >
-              System
-            </button>
-          </div>
         </div>
       </div>
       <div
@@ -423,15 +393,11 @@ const wordmarkLength = [...siteTitle].length;
       </div>
     </footer>
 
-    <DemoEnquiryModal />
-
     <EmDashBodyEnd page={pageCtx} />
 
     <script>
       // Theme switcher
       const THEME_REGEX = /theme=([^;]+)/;
-      const themeBtns =
-        document.querySelectorAll<HTMLButtonElement>(".theme-btn");
       const navThemeToggle =
         document.querySelector<HTMLButtonElement>(".nav__theme-toggle");
       const root = document.documentElement;
@@ -457,11 +423,6 @@ const wordmarkLength = [...siteTitle].length;
       }
 
       function updateActiveBtn(theme: string) {
-        themeBtns.forEach((btn) => {
-          const active = btn.dataset.theme === theme;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-pressed", String(active));
-        });
         if (navThemeToggle) {
           const effective = getEffectiveTheme(theme);
           navThemeToggle.setAttribute(
@@ -485,12 +446,6 @@ const wordmarkLength = [...siteTitle].length;
       // Initialize - apply stored theme on load
       const storedTheme = getStoredTheme();
       setTheme(storedTheme);
-
-      themeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setTheme(btn.dataset.theme || "system");
-        });
-      });
 
       navThemeToggle?.addEventListener("click", () => {
         const current = getEffectiveTheme(getStoredTheme());
@@ -1543,40 +1498,6 @@ const wordmarkLength = [...siteTitle].length;
         text-decoration-color: currentColor;
       }
 
-      .theme-switcher {
-        display: inline-flex;
-        padding: 3px;
-        border-radius: var(--radius-full);
-        background: var(--color-sunken);
-      }
-
-      .theme-btn {
-        height: 28px;
-        padding-block: 0;
-        padding-inline: 12px;
-        border: 0;
-        border-radius: var(--radius-full);
-        background: transparent;
-        color: var(--color-text-secondary);
-        font-family: inherit;
-        font-size: 12.5px;
-        cursor: pointer;
-        transition:
-          background-color var(--transition-fast),
-          color var(--transition-fast),
-          box-shadow var(--transition-fast);
-      }
-
-      .theme-btn:hover {
-        color: var(--color-text);
-      }
-
-      .theme-btn[aria-pressed="true"] {
-        background: var(--color-surface);
-        color: var(--color-text);
-        box-shadow: var(--shadow-card);
-      }
-
       .footer__wordmark {
         margin-top: 40px;
         margin-bottom: -0.2em;
@@ -1634,10 +1555,6 @@ const wordmarkLength = [...siteTitle].length;
       }
 
       @media (forced-colors: active) {
-        .theme-btn[aria-pressed="true"] {
-          outline: 1px solid CanvasText;
-        }
-
         .footer__wordmark {
           display: none;
         }
