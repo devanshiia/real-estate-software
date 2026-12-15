@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-iconset/components";
 import { decodeSlug, getEmDashEntry, getSeoMeta, sanitizeHref } from "emdash";
+import FAQ from "../../components/blocks/FAQ.astro";
 import Base from "../../layouts/Base.astro";
 import { heroSeoDefaults } from "../../utils/page";
 
@@ -88,7 +89,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 >
 	{
-		blocks.map((block) => {
+		blocks.map((block, idx) => {
 			if (block._type === "marketing_hero") {
 				const primaryHref = sanitizeHref(block.primary_cta_url);
 				const secondaryHref = sanitizeHref(block.secondary_cta_url);
@@ -293,34 +294,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 			}
 
 			if (block._type === "marketing_faq") {
-				const raw = block as Record<string, any>;
-				const items = block.items ?? [];
-				const groupName = `feature-faq-${slug}`;
-				return (
-					<section class="section">
-						<div class="container">
-							<div class="section-header section-header--center">
-								{raw.eyebrow && <span class="eyebrow">{raw.eyebrow}</span>}
-								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
-							</div>
-							<div class="feature-faq-list">
-								{items.map((item) => (
-									<details class="feature-faq-item" name={groupName}>
-										<summary class="feature-faq-q">
-											<span>{item.question}</span>
-											<span class="feature-faq-plus" aria-hidden="true">
-												<Icon name="ph:plus" />
-											</span>
-										</summary>
-										<div class="feature-faq-a">
-											<p>{item.answer}</p>
-										</div>
-									</details>
-								))}
-							</div>
-						</div>
-					</section>
-				);
+				return <FAQ value={block} index={idx} blockKey={block._key || `faq-${idx}`} />;
 			}
 
 			if (block._type === "marketing_cta") {
@@ -492,64 +466,6 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 
 	.feature-table td strong {
 		color: var(--color-text);
-	}
-
-	.feature-faq-list {
-		max-width: 780px;
-		margin-inline: auto;
-		display: grid;
-		gap: 12px;
-	}
-
-	.feature-faq-item {
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-		overflow: hidden;
-	}
-
-	.feature-faq-q {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 20px 24px;
-		font-family: var(--font-heading);
-		font-size: 17px;
-		font-weight: 500;
-		color: var(--color-text);
-		cursor: pointer;
-		list-style: none;
-	}
-
-	.feature-faq-q::-webkit-details-marker {
-		display: none;
-	}
-
-	.feature-faq-plus {
-		flex: none;
-		display: grid;
-		place-items: center;
-		width: 28px;
-		height: 28px;
-		border-radius: 50%;
-		background: var(--color-sunken);
-		transition: transform var(--transition-fast);
-	}
-
-	.feature-faq-item[open] .feature-faq-plus {
-		transform: rotate(45deg);
-	}
-
-	.feature-faq-a {
-		padding: 0 24px 20px;
-	}
-
-	.feature-faq-a p {
-		margin: 0;
-		font-size: 15px;
-		line-height: 1.65;
-		color: var(--color-text-secondary);
 	}
 
 	.feature-cta-body {

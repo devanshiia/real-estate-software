@@ -10,7 +10,8 @@ type Props = BlockComponentProps<FAQBlock>;
 
 const { value, blockKey } = Astro.props;
 const { anchor_id, headline, subheadline, items } = value;
-const hasIntro = Boolean(headline || subheadline);
+const eyebrow = "eyebrow" in value && typeof value.eyebrow === "string" ? value.eyebrow : undefined;
+const hasIntro = Boolean(eyebrow || headline || subheadline);
 ---
 
 <section
@@ -20,6 +21,7 @@ const hasIntro = Boolean(headline || subheadline);
 	{
 		hasIntro && (
 			<div class="faq__intro">
+				{eyebrow && <span class="eyebrow faq__eyebrow">{eyebrow}</span>}
 				{headline && <h2 class="section-headline">{headline}</h2>}
 				{subheadline && <p class="faq__subheadline">{subheadline}</p>}
 			</div>
@@ -60,6 +62,10 @@ const hasIntro = Boolean(headline || subheadline);
 	.faq__intro {
 		position: sticky;
 		inset-block-start: 104px;
+	}
+
+	.faq__eyebrow {
+		margin-block-end: 14px;
 	}
 
 	.faq__subheadline {
