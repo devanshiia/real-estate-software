@@ -1,42 +1,45 @@
 ---
 import { Icon } from "astro-iconset/components";
+import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "demo");
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+
+const blocks = Array.isArray(page?.data?.content) ? page.data.content : [];
+const featuresBlock = blocks.find((b) => b._type === "marketing_features");
+const demoHeading = featuresBlock?.headline || "Request a Demo";
+const defaultPoints = [
+	"A walkthrough tailored to your projects, inventory, and team structure",
+	"See WhatsApp Business & AI voice follow-ups qualify leads automatically",
+	"Live site-visit scheduling, channel partner tracking, and post-sales handover",
+	"Smooth migration path from Excel spreadsheets, portals, or your current CRM",
+];
+const demoPoints =
+	featuresBlock?.features && featuresBlock.features.length > 0
+		? featuresBlock.features.map((f) => f.title || f.description || "").filter(Boolean)
+		: defaultPoints;
 ---
 
 <Base
-	title="Book a Free Demo"
+	title={page?.data?.title || "Book a Free Demo"}
 	description="Request a personalized 30-minute walkthrough of Real Estate Software tailored to your projects, WhatsApp & AI voice follow-ups, and sales workflow."
+	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
 >
 	<section class="section demo-page">
 		<div class="container demo-page__grid">
 			<div class="demo-page__intro">
-				<h1 class="demo-page__title">Request a Demo</h1>
+				<h1 class="demo-page__title">{demoHeading}</h1>
 
 				<ul class="demo-page__points">
-					<li>
-						<span class="tick" aria-hidden="true">
-							<Icon name="ph:check" />
-						</span>
-						<span>A walkthrough tailored to your projects, inventory, and team structure</span>
-					</li>
-					<li>
-						<span class="tick" aria-hidden="true">
-							<Icon name="ph:check" />
-						</span>
-						<span>See WhatsApp Business &amp; AI voice follow-ups qualify leads automatically</span>
-					</li>
-					<li>
-						<span class="tick" aria-hidden="true">
-							<Icon name="ph:check" />
-						</span>
-						<span>Live site-visit scheduling, channel partner tracking, and post-sales handover</span>
-					</li>
-					<li>
-						<span class="tick" aria-hidden="true">
-							<Icon name="ph:check" />
-						</span>
-						<span>Smooth migration path from Excel spreadsheets, portals, or your current CRM</span>
-					</li>
+					{demoPoints.map((point) => (
+						<li>
+							<span class="tick" aria-hidden="true">
+								<Icon name="ph:check" />
+							</span>
+							<span>{point}</span>
+						</li>
+					))}
 				</ul>
 			</div>
 

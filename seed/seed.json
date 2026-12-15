@@ -9,7 +9,9 @@
 	"settings": {
 		"title": "Real Estate Software",
 		"tagline": "AI-Powered Real Estate CRM India for Developers, Builders, and Brokers",
-		"seo": { "titleSeparator": "—" }
+		"seo": {
+			"titleSeparator": "—"
+		}
 	},
 	"blockTypes": [
 		{
@@ -23,24 +25,53 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
-						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
-						{ "slug": "primary_cta_label", "label": "Primary button text", "type": "string" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
 						{
 							"slug": "primary_cta_url",
 							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
 						},
-						{ "slug": "secondary_cta_label", "label": "Secondary button text", "type": "string" },
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
 						{
 							"slug": "secondary_cta_url",
 							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+							}
 						},
-						{ "slug": "micro_copy", "label": "Micro-copy (shown below buttons)", "type": "string" },
-						{ "slug": "image", "label": "Image", "type": "image" },
+						{
+							"slug": "micro_copy",
+							"label": "Micro-copy (shown below buttons)",
+							"type": "string"
+						},
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
 						{
 							"slug": "image_caption",
 							"label": "Image caption (shown on the photo)",
@@ -55,7 +86,9 @@
 							"slug": "eyebrow_url",
 							"label": "Announcement link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
 						},
 						{
 							"slug": "centered",
@@ -67,7 +100,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -84,15 +119,32 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
 						{
 							"slug": "subheadline",
 							"label": "Second sentence (shown muted after the headline)",
 							"type": "text"
 						},
-						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
-						{ "slug": "intro", "label": "Intro paragraph(s) before cards", "type": "text" },
-						{ "slug": "outro", "label": "Closing paragraph(s) after cards", "type": "text" },
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "intro",
+							"label": "Intro paragraph(s) before cards",
+							"type": "text"
+						},
+						{
+							"slug": "outro",
+							"label": "Closing paragraph(s) after cards",
+							"type": "text"
+						},
 						{
 							"slug": "features",
 							"label": "Features",
@@ -131,7 +183,12 @@
 											"trend"
 										]
 									},
-									{ "slug": "title", "label": "Title", "type": "string", "required": true },
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
 									{
 										"slug": "description",
 										"label": "Description (leave a blank line between paragraphs)",
@@ -145,7 +202,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -182,9 +241,22 @@
 										"type": "text",
 										"required": true
 									},
-									{ "slug": "author", "label": "Author name", "type": "string", "required": true },
-									{ "slug": "role", "label": "Role or title", "type": "string" },
-									{ "slug": "company", "label": "Company", "type": "string" },
+									{
+										"slug": "author",
+										"label": "Author name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "role",
+										"label": "Role or title",
+										"type": "string"
+									},
+									{
+										"slug": "company",
+										"label": "Company",
+										"type": "string"
+									},
 									{
 										"slug": "avatar",
 										"label": "Avatar (initials show when empty)",
@@ -197,7 +269,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -214,7 +288,11 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
 						{
 							"slug": "plans",
 							"label": "Plans",
@@ -224,15 +302,33 @@
 								"minItems": 1,
 								"maxItems": 3,
 								"subFields": [
-									{ "slug": "name", "label": "Plan name", "type": "string", "required": true },
-									{ "slug": "price", "label": "Price", "type": "string", "required": true },
-									{ "slug": "period", "label": "Period", "type": "string" },
+									{
+										"slug": "name",
+										"label": "Plan name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "price",
+										"label": "Price",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "period",
+										"label": "Period",
+										"type": "string"
+									},
 									{
 										"slug": "description",
 										"label": "Description (leave a blank line between paragraphs)",
 										"type": "text"
 									},
-									{ "slug": "features", "label": "Features (one per line)", "type": "text" },
+									{
+										"slug": "features",
+										"label": "Features (one per line)",
+										"type": "text"
+									},
 									{
 										"slug": "cta_label",
 										"label": "Button text",
@@ -245,7 +341,11 @@
 										"type": "string",
 										"required": true
 									},
-									{ "slug": "highlighted", "label": "Highlight this plan", "type": "boolean" },
+									{
+										"slug": "highlighted",
+										"label": "Highlight this plan",
+										"type": "boolean"
+									},
 									{
 										"slug": "badge",
 										"label": "Badge text, for example Most popular",
@@ -258,7 +358,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -275,8 +377,16 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string" },
-						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
 						{
 							"slug": "items",
 							"label": "Questions",
@@ -286,7 +396,12 @@
 								"minItems": 1,
 								"maxItems": 12,
 								"subFields": [
-									{ "slug": "question", "label": "Question", "type": "string", "required": true },
+									{
+										"slug": "question",
+										"label": "Question",
+										"type": "string",
+										"required": true
+									},
 									{
 										"slug": "answer",
 										"label": "Answer (leave a blank line between paragraphs)",
@@ -300,7 +415,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -331,8 +448,17 @@
 								"minItems": 1,
 								"maxItems": 24,
 								"subFields": [
-									{ "slug": "name", "label": "Company name", "type": "string", "required": true },
-									{ "slug": "logo", "label": "Logo", "type": "image" }
+									{
+										"slug": "name",
+										"label": "Company name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "logo",
+										"label": "Logo",
+										"type": "image"
+									}
 								]
 							}
 						},
@@ -340,7 +466,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -357,22 +485,45 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
-						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
 						{
 							"slug": "body",
 							"label": "Body (leave a blank line between paragraphs)",
 							"type": "text"
 						},
-						{ "slug": "points", "label": "Checklist (one item per line)", "type": "text" },
-						{ "slug": "cta_label", "label": "Link text", "type": "string" },
+						{
+							"slug": "points",
+							"label": "Checklist (one item per line)",
+							"type": "text"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Link text",
+							"type": "string"
+						},
 						{
 							"slug": "cta_url",
 							"label": "Link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
 						},
-						{ "slug": "image", "label": "Image", "type": "image" },
+						{
+							"slug": "image",
+							"label": "Image",
+							"type": "image"
+						},
 						{
 							"slug": "image_caption",
 							"label": "Image caption (shown on the photo)",
@@ -388,7 +539,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -405,7 +558,11 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
 						{
 							"slug": "subheadline",
 							"label": "Second sentence (shown muted after the headline)",
@@ -420,8 +577,18 @@
 								"minItems": 1,
 								"maxItems": 6,
 								"subFields": [
-									{ "slug": "value", "label": "Value", "type": "string", "required": true },
-									{ "slug": "label", "label": "Label", "type": "string", "required": true }
+									{
+										"slug": "value",
+										"label": "Value",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									}
 								]
 							}
 						},
@@ -429,7 +596,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -446,33 +615,60 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
 						{
 							"slug": "body",
 							"label": "Body (leave a blank line between paragraphs)",
 							"type": "text"
 						},
-						{ "slug": "primary_cta_label", "label": "Primary button text", "type": "string" },
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button text",
+							"type": "string"
+						},
 						{
 							"slug": "primary_cta_url",
 							"label": "Primary button link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
 						},
-						{ "slug": "secondary_cta_label", "label": "Secondary button text", "type": "string" },
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary button text",
+							"type": "string"
+						},
 						{
 							"slug": "secondary_cta_url",
 							"label": "Secondary button link (starts with /, https://, mailto:, tel: or #)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$" }
+							"validation": {
+								"pattern": "^(?:$|/(?!/|\\\\).*|(?:https?://|mailto:|tel:|#).+)$"
+							}
 						},
-						{ "slug": "micro_copy", "label": "Micro-copy (shown below buttons)", "type": "string" },
-						{ "slug": "image", "label": "Background image", "type": "image" },
+						{
+							"slug": "micro_copy",
+							"label": "Micro-copy (shown below buttons)",
+							"type": "string"
+						},
+						{
+							"slug": "image",
+							"label": "Background image",
+							"type": "image"
+						},
 						{
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -489,9 +685,21 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string" },
-						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
-						{ "slug": "subheadline", "label": "Subheadline", "type": "text" },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
 						{
 							"slug": "options",
 							"label": "Contact options",
@@ -506,9 +714,21 @@
 										"label": "Icon",
 										"type": "select",
 										"required": true,
-										"options": ["email", "support", "sales", "phone", "chat", "location"]
+										"options": [
+											"email",
+											"support",
+											"sales",
+											"phone",
+											"chat",
+											"location"
+										]
 									},
-									{ "slug": "title", "label": "Title", "type": "string", "required": true },
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
 									{
 										"slug": "description",
 										"label": "Description (leave a blank line between paragraphs)",
@@ -533,7 +753,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -550,13 +772,24 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string" },
-						{ "slug": "body", "label": "Body", "type": "portableText", "required": true },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Body",
+							"type": "portableText",
+							"required": true
+						},
 						{
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#pricing)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -573,11 +806,34 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "headline", "label": "Headline", "type": "string", "required": true },
-						{ "slug": "subheadline", "label": "Second sentence (muted)", "type": "text" },
-						{ "slug": "eyebrow", "label": "Label above headline", "type": "string" },
-						{ "slug": "col1_header", "label": "Column 1 heading", "type": "string", "required": true },
-						{ "slug": "col2_header", "label": "Column 2 heading", "type": "string", "required": true },
+						{
+							"slug": "headline",
+							"label": "Headline",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "subheadline",
+							"label": "Second sentence (muted)",
+							"type": "text"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Label above headline",
+							"type": "string"
+						},
+						{
+							"slug": "col1_header",
+							"label": "Column 1 heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "col2_header",
+							"label": "Column 2 heading",
+							"type": "string",
+							"required": true
+						},
 						{
 							"slug": "rows",
 							"label": "Rows",
@@ -587,10 +843,30 @@
 								"minItems": 1,
 								"maxItems": 10,
 								"subFields": [
-									{ "slug": "col1_title", "label": "Column 1 item title", "type": "string", "required": true },
-									{ "slug": "col1_desc", "label": "Column 1 item description", "type": "text", "required": true },
-									{ "slug": "col2_title", "label": "Column 2 item title", "type": "string", "required": true },
-									{ "slug": "col2_desc", "label": "Column 2 item description", "type": "text", "required": true }
+									{
+										"slug": "col1_title",
+										"label": "Column 1 item title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "col1_desc",
+										"label": "Column 1 item description",
+										"type": "text",
+										"required": true
+									},
+									{
+										"slug": "col2_title",
+										"label": "Column 2 item title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "col2_desc",
+										"label": "Column 2 item description",
+										"type": "text",
+										"required": true
+									}
 								]
 							}
 						},
@@ -598,7 +874,9 @@
 							"slug": "anchor_id",
 							"label": "Section ID (lowercase, for links like /#solutions)",
 							"type": "string",
-							"validation": { "pattern": "^(?:$|[a-z][a-z0-9_-]*)$" }
+							"validation": {
+								"pattern": "^(?:$|[a-z][a-z0-9_-]*)$"
+							}
 						}
 					]
 				}
@@ -611,7 +889,12 @@
 			"label": "Pages",
 			"labelSingular": "Page",
 			"urlPattern": "/{slug}",
-			"supports": ["drafts", "revisions", "preview", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo"
+			],
 			"fields": [
 				{
 					"slug": "title",
@@ -684,7 +967,7 @@
 				{
 					"type": "custom",
 					"label": "Integration",
-					"url": "/#integrations"
+					"url": "/integrations"
 				},
 				{
 					"type": "custom",
@@ -725,27 +1008,63 @@
 			"name": "footer_product",
 			"label": "Product",
 			"items": [
-				{ "type": "custom", "label": "Features", "url": "/#ai-features" },
-				{ "type": "custom", "label": "Integration", "url": "/#integrations" },
-				{ "type": "custom", "label": "Real Estate CRM vs Generic CRM", "url": "/compare/real-estate-crm-vs-generic-crm" },
-				{ "type": "custom", "label": "Real Estate Software vs Excel & WhatsApp", "url": "/compare/real-estate-software-vs-excel-whatsapp" }
+				{
+					"type": "custom",
+					"label": "Features",
+					"url": "/#ai-features"
+				},
+				{
+					"type": "custom",
+					"label": "Integration",
+					"url": "/#integrations"
+				},
+				{
+					"type": "custom",
+					"label": "Real Estate CRM vs Generic CRM",
+					"url": "/compare/real-estate-crm-vs-generic-crm"
+				},
+				{
+					"type": "custom",
+					"label": "Real Estate Software vs Excel & WhatsApp",
+					"url": "/compare/real-estate-software-vs-excel-whatsapp"
+				}
 			]
 		},
 		{
 			"name": "footer_company",
 			"label": "Company",
 			"items": [
-				{ "type": "custom", "label": "About", "url": "/about" },
-				{ "type": "custom", "label": "Blogs", "url": "/blogs" },
-				{ "type": "custom", "label": "FAQ", "url": "/#faq" },
-				{ "type": "custom", "label": "Contact", "url": "/contact" }
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Blogs",
+					"url": "/blogs"
+				},
+				{
+					"type": "custom",
+					"label": "FAQ",
+					"url": "/#faq"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
 			]
 		},
 		{
 			"name": "footer_support",
 			"label": "Support",
 			"items": [
-				{ "type": "custom", "label": "Book a Free Demo", "url": "/demo" }
+				{
+					"type": "custom",
+					"label": "Book a Free Demo",
+					"url": "/demo"
+				}
 			]
 		}
 	],
@@ -768,8 +1087,7 @@
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/demo",
 							"secondary_cta_label": "See How It Works",
-							"secondary_cta_url": "/#how-it-works",
-							"micro_copy": "Built for Indian Builders, Developers, Channel Partners & Real Estate Agencies • Fast Setup"
+							"secondary_cta_url": "/#how-it-works"
 						},
 						{
 							"_type": "marketing_features",
@@ -1117,6 +1435,737 @@
 									"link_url": "mailto:hello@realestatesoftware.co.in"
 								}
 							]
+						}
+					]
+				}
+			},
+			{
+				"id": "demo",
+				"slug": "demo",
+				"status": "published",
+				"data": {
+					"title": "Book a Free Demo",
+					"content": [
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "demo-points",
+							"headline": "Request a Demo",
+							"features": [
+								{
+									"icon": "check",
+									"title": "A walkthrough tailored to your projects, inventory, and team structure",
+									"description": ""
+								},
+								{
+									"icon": "check",
+									"title": "See WhatsApp Business & AI voice follow-ups qualify leads automatically",
+									"description": ""
+								},
+								{
+									"icon": "check",
+									"title": "Live site-visit scheduling, channel partner tracking, and post-sales handover",
+									"description": ""
+								},
+								{
+									"icon": "check",
+									"title": "Smooth migration path from Excel spreadsheets, portals, or your current CRM",
+									"description": ""
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "features-marketing-automation",
+				"slug": "features-marketing-automation",
+				"status": "published",
+				"data": {
+					"title": "Features: Marketing Automation",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Marketing Automation",
+							"headline": "Real Estate Marketing Automation",
+							"subheadline": "Stop optimizing for cheap clicks. Connect Meta Ads, Google Ads, and property portals directly to site visits and bookings supercharged by Beat AI.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "/demo",
+							"secondary_cta_label": "Explore AI Pre-Sales",
+							"secondary_cta_url": "/features/ai-pre-sales"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"layout": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Why Real Estate Marketing Attribution Fails",
+							"features": [
+								{
+									"icon": "chart",
+									"title": "Vanity Lead Metrics",
+									"description": "Agencies celebrate low Cost-Per-Lead (CPL) while sales teams complain that 70% of leads are junk or unreachable."
+								},
+								{
+									"icon": "clock",
+									"title": "Long Buying Cycles (60–180 Days)",
+									"description": "Traditional \"last-click\" analytics miss the multiple ad touches, WhatsApp conversations, and portal visits that actually drove a booking."
+								},
+								{
+									"icon": "plug",
+									"title": "Slow Portal & Ad Sync",
+									"description": "Manually downloading CSVs from Facebook Lead Ads, 99acres, MagicBricks, and Housing.com wastes critical minutes."
+								},
+								{
+									"icon": "bell",
+									"title": "Zero Re-Engagement of Dormant Leads",
+									"description": "Thousands of past inquiries sit untouched in the CRM while marketing keeps paying to acquire the same buyers again."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "beat-ai",
+							"layout": "cards-3",
+							"eyebrow": "Beat AI",
+							"headline": "Powered by Beat AI: Your Real-Time Marketing & Decision Intelligence",
+							"subheadline": "Alongside core CRM automation, Real Estate Software integrates Beat AI our specialized intelligence layer built specifically for long-cycle Indian real estate marketing:",
+							"features": [
+								{
+									"icon": "gauge",
+									"title": "1. Real-Time Decision Hub & Buyer Propensity Index",
+									"description": "Beat AI analyzes live buyer behavior configuration interest, budget verification, response speed, and campaign touchpoints to compute a dynamic Buyer Propensity Index. High-intent prospects are automatically prioritized and routed to your top closers in real time."
+								},
+								{
+									"icon": "trend",
+									"title": "2. Marketing Mix Modeling (MMM) & Multi-Touch Attribution",
+									"description": "Move beyond flawed last-click reporting. Beat AI tracks complex 60–180 day buyer journeys across Google Search, Meta, YouTube, property portals, and offline walk-ins showing which channels and creatives actually generate site visits and closed revenue, not just raw inquiries."
+								},
+								{
+									"icon": "sparkle",
+									"title": "3. Predictive Lead Scoring",
+									"description": "Instead of static form-fill rules, Beat AI continuously scores leads using live engagement signals (WhatsApp replies, brochure opens, floor-plan views, and call sentiment) so marketing and sales align on true lead quality."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "capabilities",
+							"layout": "capabilities",
+							"eyebrow": "Core Capabilities",
+							"headline": "Core Marketing Automation Capabilities",
+							"features": [
+								{
+									"icon": "check",
+									"title": "1. Instant Ad & Property Portal Lead Sync",
+									"description": "Zero CSV downloads. Capture and deduplicate leads in real time from:\n- **Paid Ads:** Google Ads, Facebook & Instagram Lead Ads.\n- **Property Portals:** 99acres, MagicBricks, Housing.com, and custom website forms.\n- **Offline & Walk-Ins:** QR check-ins and event/expo captures."
+								},
+								{
+									"icon": "check",
+									"title": "2. Multi-Channel AI Nurture Flows",
+									"description": "Keep every buyer warm from first click to site visit:\n- Trigger personalized WhatsApp, SMS, and email sequences based on project interest (e.g., 2 BHK vs. 3 BHK, investor vs. end-user).\n- Share construction updates, RERA milestones, and limited-period payment offers automatically."
+								},
+								{
+									"icon": "check",
+									"title": "3. Smart Dormant Lead Re-Engagement",
+									"description": "Unlock hidden pipeline already sitting in your database:\n- Beat AI identifies warming intent signals among cold/dormant leads and launches automated WhatsApp check-ins when new phases, price revisions, or ready-to-move units open."
+								},
+								{
+									"icon": "check",
+									"title": "4. Campaign-to-Booking ROI Leaderboard",
+									"description": "Give marketing heads and developers complete budget clarity:\n- Track Cost Per Qualified Lead (CPQL), Cost Per Site Visit (CPSV), and Cost Per Booking (CPB) by channel, campaign, ad set, and keyword.\n- Pause underperforming ad sets early and double down on campaigns driving actual inventory absorption."
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Frequently Asked Questions",
+							"items": [
+								{
+									"question": "How is Beat AI different from standard Google Analytics or Meta Pixel tracking?",
+									"answer": "Standard pixels stop at form submission. Beat AI connects ad-level spend to downstream CRM outcomes qualification, site visits, unit blocks, and final bookings across 60–180 day real estate cycles."
+								},
+								{
+									"question": "Do we need to replace our existing ad agency?",
+									"answer": "No. Agencies love Beat AI and campaign ROI dashboards because they can optimize creatives based on actual site-visit and booking quality rather than guesswork."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Turn Ad Spend Into Confirmed Site Visits",
+							"body": "See how Real Estate Software and Beat AI connect every marketing rupee to real estate revenue.",
+							"primary_cta_label": "Book Your Free Demo",
+							"primary_cta_url": "/demo"
+						}
+					]
+				}
+			},
+			{
+				"id": "features-channel-partner-crm",
+				"slug": "features-channel-partner-crm",
+				"status": "published",
+				"data": {
+					"title": "Features: Channel Partner CRM",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Channel Partner CRM",
+							"headline": "Channel Partner & Broker Management CRM",
+							"subheadline": "Scale indirect sales without attribution chaos. Onboard RERA-verified partners, enforce ironclad source-locking, and automate brokerage payouts.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "/demo",
+							"secondary_cta_label": "Explore Solutions",
+							"secondary_cta_url": "/#solutions"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"layout": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Why Channel Partner Operations Stall",
+							"features": [
+								{
+									"icon": "users",
+									"title": "Lead Conflict & Attribution Disputes",
+									"description": "Both an internal rep and a broker claim the same walk-in buyer, delaying closure and damaging partner trust."
+								},
+								{
+									"icon": "chat",
+									"title": "Manual Lead Registration",
+									"description": "Brokers send buyer details over WhatsApp texts or Excel sheets with no timestamped proof."
+								},
+								{
+									"icon": "shield",
+									"title": "RERA & Compliance Gaps",
+									"description": "Missing or expired RERA registration certificates create audit headaches during payout release."
+								},
+								{
+									"icon": "currency",
+									"title": "Opaque Brokerage Tracking",
+									"description": "Partners constantly call finance teams asking for invoice status, TDS deductions, and milestone-based payout dates."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "capabilities",
+							"layout": "capabilities",
+							"eyebrow": "Capabilities",
+							"headline": "Core Capabilities",
+							"features": [
+								{
+									"icon": "check",
+									"title": "1. Digital Partner Onboarding & RERA Tagging",
+									"description": "Get new channel partners selling faster with structured compliance:\n- Self-serve or admin-assisted onboarding with PAN, GST, bank details, and RERA registration certificate upload.\n- Automatic RERA expiry alerts and partner tiering (Silver, Gold, Platinum) tied to slab-based commission rules."
+								},
+								{
+									"icon": "check",
+									"title": "2. Automated Source-Locking & Conflict Resolution",
+									"description": "End \"who brought the lead first?\" arguments forever:\n- Timestamped lead registration via Partner Portal, WhatsApp bot, or QR walk-in check-in.\n- Automated duplicate detection checks against existing CRM leads and lock-in windows (e.g., 30/60/90-day protection).\n- Clear audit trail showing exact first-touch source, site-visit OTP verification, and expiry rules."
+								},
+								{
+									"icon": "check",
+									"title": "3. Dedicated Channel Partner Portal & App Experience",
+									"description": "Empower brokers without exposing your internal CRM:\n- Partners register leads, check live permitted inventory, download approved marketing kits, and schedule client site visits.\n- Real-time visibility into lead progression (Registered → Site Visit Done → Booked → Agreement Registered)."
+								},
+								{
+									"icon": "check",
+									"title": "4. Transparent Brokerage & Payout Tracking",
+									"description": "Turn channel partners into loyal advocates:\n- Auto-calculates eligible brokerage based on unit value, partner slab, and developer payout milestones (e.g., on 10% collection or agreement registration).\n- Tracks invoice submission, approval status, TDS, and disbursement history in one ledger."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "who-its-for",
+							"layout": "cards-2",
+							"eyebrow": "Who It’s For",
+							"headline": "Built for Developers & Master Brokers",
+							"features": [
+								{
+									"icon": "building",
+									"title": "For Developers & Builders",
+									"description": "Manage hundreds of external agencies with zero manual spreadsheet reconciliation and strict data masking."
+								},
+								{
+									"icon": "globe",
+									"title": "For Master Brokers & Agencies",
+									"description": "Manage your own sub-brokers, track multi-developer commissions, and keep every client relationship organized."
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Frequently Asked Questions",
+							"items": [
+								{
+									"question": "How does source-locking handle a buyer who first clicked an ad and later visited with a broker?",
+									"answer": "You define the exact attribution policy (e.g., active engagement window vs. dormant lead re-activation). The system enforces your rule automatically using timestamped touchpoints."
+								},
+								{
+									"question": "Can we mask customer phone numbers from internal teams or partners?",
+									"answer": "Yes. Role-based privacy and phone masking ensure lead data stays protected at every step."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Build a High-Trust Channel Partner Ecosystem",
+							"body": "See how automated source-locking and transparent payouts accelerate broker-led bookings.",
+							"primary_cta_label": "Book Your Free Demo",
+							"primary_cta_url": "/demo"
+						}
+					]
+				}
+			},
+			{
+				"id": "features-inventory-management",
+				"slug": "features-inventory-management",
+				"status": "published",
+				"data": {
+					"title": "Features: Inventory Management",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Inventory Management",
+							"headline": "Live Real Estate Inventory Management",
+							"subheadline": "One real-time source of truth across towers, floors, and units: eliminating double-bookings, outdated Excel sheets, and manual cost-sheet errors.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "/demo",
+							"secondary_cta_label": "Explore Platform",
+							"secondary_cta_url": "/#platform"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"layout": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Why Spreadsheets Break at Scale",
+							"features": [
+								{
+									"icon": "lock",
+									"title": "Double-Booking Risk",
+									"description": "Two sales reps or channel partners promise the same corner unit during a busy weekend launch."
+								},
+								{
+									"icon": "file",
+									"title": "Stale Price Lists",
+									"description": "Revised floor-rise, PLC (Preferential Location Charges), or GST calculations take hours to update across PDFs and WhatsApp groups."
+								},
+								{
+									"icon": "pin",
+									"title": "Disconnected Site Visits",
+									"description": "Sales teams walk clients through availability without knowing which units are temporarily blocked or under payment hold."
+								},
+								{
+									"icon": "building",
+									"title": "Zero Visibility Across Projects",
+									"description": "Management lacks a live, consolidated view of sold, blocked, available, and mortgaged inventory."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "capabilities",
+							"layout": "capabilities",
+							"eyebrow": "Capabilities",
+							"headline": "Core Capabilities",
+							"features": [
+								{
+									"icon": "check",
+									"title": "1. Live Tower, Floor & Unit Stacking Matrix",
+									"description": "Visualize your entire project inventory in an interactive, color-coded grid:\n- View Available, Blocked/On-Hold, Booked, Allotted, and Developer/Landowner Share units at a glance.\n- Filter instantly by tower, floor range, facing, carpet/super built-up area, and BHK configuration.\n- Sync availability across internal sales teams and authorized channel partners in real time."
+								},
+								{
+									"icon": "check",
+									"title": "2. Dynamic Cost Sheet & Quotation Generator",
+									"description": "Generate accurate, branded cost sheets in seconds right from the unit card:\n- Auto-calculates base price, floor-rise, PLC, club/amenity charges, car parking, GST, and stamp duty estimates.\n- Supports custom payment plans (CLP - Construction Linked Plan, Time-Linked, Possession-Linked, or Subvention).\n- Export and share locked PDF quotations directly over WhatsApp or email."
+								},
+								{
+									"icon": "check",
+									"title": "3. Controlled Unit Blocking & Approval Workflows",
+									"description": "Keep negotiations fast without losing governance:\n- Sales reps can request a temporary Unit Block with an automatic expiry timer (e.g., 24 or 48 hours).\n- Configurable manager approval for special discounts, price overrides, or extended holds.\n- Automatic release back to Available if booking token/KYC is not completed before expiry."
+								},
+								{
+									"icon": "check",
+									"title": "4. Multi-Project & Multi-Phase Master",
+									"description": "Built for growing developers and multi-project agencies:\n- Manage residential apartments, plotted developments, villas, and commercial spaces in one workspace.\n- Track RERA registration numbers, phase-wise release controls, and unit-level audit logs."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "integration",
+							"layout": "cards-3",
+							"eyebrow": "End-to-End Sync",
+							"headline": "Seamless Integration with Sales & Post-Sales",
+							"features": [
+								{
+									"icon": "zap",
+									"title": "From Pre-Sales",
+									"description": "Match qualified buyer budgets directly to available units during site-visit check-in."
+								},
+								{
+									"icon": "check",
+									"title": "To Booking & Post-Sales",
+									"description": "Convert a blocked unit into a confirmed booking with one click carrying over the exact approved cost sheet, applicant KYC, and payment schedule into post-sales."
+								},
+								{
+									"icon": "plug",
+									"title": "ERP & Accounting Sync",
+									"description": "Connect unit statuses and booking milestones with SAP, Zoho, or Salesforce."
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Frequently Asked Questions",
+							"items": [
+								{
+									"question": "Can we restrict which units channel partners can see?",
+									"answer": "Yes. Role-based access controls let you expose specific towers or availability statuses to external brokers while keeping internal holds private."
+								},
+								{
+									"question": "Can we import our existing Excel inventory master?",
+									"answer": "Yes. Our onboarding team migrates your tower, floor, unit, and pricing matrices within a few days."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Eliminate Double-Bookings Today",
+							"body": "See how live inventory sync keeps your sales floor, management, and channel partners aligned.",
+							"primary_cta_label": "Book Your Free Demo",
+							"primary_cta_url": "/demo"
+						}
+					]
+				}
+			},
+			{
+				"id": "features-ai-pre-sales",
+				"slug": "features-ai-pre-sales",
+				"status": "published",
+				"data": {
+					"title": "Features: AI in Pre-Sales",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "AI in Pre-Sales",
+							"headline": "AI Pre-Sales Software Built for Indian Real Estate",
+							"subheadline": "Respond in under 10 seconds, qualify buyers 24/7 on WhatsApp and Voice, and book confirmed site visits directly into your sales team's calendar.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "/demo",
+							"secondary_cta_label": "See How It Works",
+							"secondary_cta_url": "/#how-it-works"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"layout": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Why Pre-Sales Teams Lose High-Intent Buyers",
+							"features": [
+								{
+									"icon": "moon",
+									"title": "After-Hours Drop-Off",
+									"description": "40%+ of property inquiries arrive evenings and weekends on 99acres, MagicBricks, Housing.com, and Meta Ads when calling floors are offline."
+								},
+								{
+									"icon": "clock",
+									"title": "Slow First Response",
+									"description": "Waiting hours or days to call a lead back drops contact rates dramatically and hands buyers to competing projects."
+								},
+								{
+									"icon": "phone",
+									"title": "Repetitive Manual Screening",
+									"description": "Pre-sales executives spend hours asking basic budget, BHK, and possession questions instead of closing ready-to-visit buyers."
+								},
+								{
+									"icon": "chat",
+									"title": "Broken Context on Handoff",
+									"description": "Sales managers walk into site visits blind because WhatsApp chats and call recordings live on personal phones."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "capabilities",
+							"layout": "capabilities",
+							"eyebrow": "Capabilities",
+							"headline": "Core Capabilities",
+							"features": [
+								{
+									"icon": "check",
+									"title": "1. 24/7 WhatsApp Business AI Conversations",
+									"description": "Engage every new lead on WhatsApp within seconds without hidden per-message API markups.\n- Answers project, pricing, carpet area, and RERA questions using verified project data (zero hallucination).\n- Automatically shares approved brochures, 2/3/4 BHK floor plans, and location pins.\n- Handles natural, multi-turn conversations in English and regional preferences."
+								},
+								{
+									"icon": "check",
+									"title": "2. Automated AI Voice Calling",
+									"description": "Never miss a hot inquiry during launch weekends or peak campaign hours.\n- Places instant outbound AI qualification calls or handles inbound missed calls via cloud telephony (Exotel integration).\n- Confirms buyer intent, budget band, and preferred visit slot in a natural conversational flow.\n- Logs full call recordings, transcripts, and structured summaries directly to the lead timeline."
+								},
+								{
+									"icon": "check",
+									"title": "3. Instant Structured Qualification",
+									"description": "Turn messy chats into clean CRM data automatically:\n- Captures Configuration (1/2/3/4 BHK, Plot, Commercial), Budget, Preferred Location, Purchase Purpose (End-use vs. Investment), and Timeline.\n- Scores and prioritizes high-intent buyers so senior closers focus on site-visit-ready prospects."
+								},
+								{
+									"icon": "check",
+									"title": "4. Automated Site-Visit Booking & Calendar Sync",
+									"description": "Move buyers from inquiry to showroom without back-and-forth calls.\n- Offers live available slots and confirms site visits inside WhatsApp or on call.\n- Sends automated WhatsApp/SMS reminders, Google Maps directions, and digital lounge check-in OTPs.\n- Routes confirmed visits to the assigned relationship manager with round-robin or territory rules."
+								},
+								{
+									"icon": "check",
+									"title": "5. Context-Rich Agent Handoff",
+									"description": "When a human steps in, they see the complete picture in one unified record:\n- Full WhatsApp conversation history + AI voice transcript.\n- Verified buyer requirements and brochures already viewed.\n- One-click takeover from AI to live agent at any stage."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "workflow",
+							"layout": "steps-4",
+							"eyebrow": "Workflow",
+							"headline": "How It Works",
+							"features": [
+								{
+									"icon": "zap",
+									"title": "Capture",
+									"description": "A buyer submits a form on Meta Ads, Google Ads, 99acres, MagicBricks, or your website."
+								},
+								{
+									"icon": "chat",
+									"title": "Engage",
+									"description": "WhatsApp AI & AI Voice reach out within seconds even at 11:45 PM."
+								},
+								{
+									"icon": "gauge",
+									"title": "Qualify",
+									"description": "Budget, configuration, and timeline are captured and synced to the CRM."
+								},
+								{
+									"icon": "check",
+									"title": "Book & Handoff",
+									"description": "Site visit is locked on the calendar and handed off to your sales closer with full context."
+								}
+							]
+						},
+						{
+							"_type": "marketing_table",
+							"_version": 1,
+							"_key": "comparison",
+							"eyebrow": "Comparison",
+							"headline": "Built for Builders & Brokers Alike",
+							"first_column_label": "Capability",
+							"columns": "For Developers & Builders\nFor Brokers & Channel Partners",
+							"rows": [
+								{
+									"label": "Scale",
+									"values": "Handle 10,000+ launch-weekend leads without expanding calling floors\nRespond to every portal & ad inquiry instantly as a lean team"
+								},
+								{
+									"label": "Inventory Matching",
+									"values": "Share live project towers, floor plans, and RERA details\nMatch buyers across multiple developer projects in your portfolio"
+								},
+								{
+									"label": "Attribution",
+									"values": "Track AI-booked visits back to exact ad campaigns\nProtect client relationships with centralized chat & call logs"
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Frequently Asked Questions",
+							"items": [
+								{
+									"question": "Does the AI invent prices or availability?",
+									"answer": "No. Responses are grounded strictly in your verified project master, price sheets, and approved PDFs."
+								},
+								{
+									"question": "Can my team take over a WhatsApp chat anytime?",
+									"answer": "Yes. Sales reps can jump into any live conversation from the CRM with one click, pausing AI automation for that lead."
+								},
+								{
+									"question": "Are there hidden WhatsApp API markups?",
+									"answer": "No. Real Estate Software uses a transparent architecture you connect your official WhatsApp Business API without inflated per-message surcharges."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Ready to Automate Your Pre-Sales?",
+							"body": "Book a personalized walkthrough of our AI Pre-Sales engine.",
+							"primary_cta_label": "Book Your Free Demo",
+							"primary_cta_url": "/demo"
+						}
+					]
+				}
+			},
+			{
+				"id": "features-post-sales-handover",
+				"slug": "features-post-sales-handover",
+				"status": "published",
+				"data": {
+					"title": "Features: Post-Sales & Handover",
+					"content": [
+						{
+							"_type": "marketing_hero",
+							"_version": 1,
+							"_key": "hero",
+							"eyebrow": "Post-Sales & Handover",
+							"headline": "Post-Sales, Payment Milestones & Handover Software",
+							"subheadline": "Deliver a 5-star buyer experience after the booking. Automate demand letters, track payment milestones, manage documentation, and close snag lists before key handover.",
+							"primary_cta_label": "Book a Free Demo",
+							"primary_cta_url": "/demo",
+							"secondary_cta_label": "See How It Works",
+							"secondary_cta_url": "/#how-it-works"
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "problem",
+							"layout": "problem",
+							"eyebrow": "The Problem",
+							"headline": "Why Post-Sales Operations Break Down",
+							"features": [
+								{
+									"icon": "plug",
+									"title": "Booking-to-Operations Gap",
+									"description": "Sales closes the deal, but post-sales teams re-enter applicant details, cost sheets, and payment plans into separate spreadsheets."
+								},
+								{
+									"icon": "clock",
+									"title": "Delayed Collections",
+									"description": "Manual tracking of construction-linked milestones slows down demand letters and interest/reminder follow-ups."
+								},
+								{
+									"icon": "file",
+									"title": "Document Chaos",
+									"description": "Allotment letters, KYC proofs, loan NOCs, and registered agreements get scattered across email threads and shared drives."
+								},
+								{
+									"icon": "shield",
+									"title": "Frustrating Possession Experience",
+									"description": "Unresolved snagging defects and unclear handover checklists lead to escalation calls and delayed possession."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "capabilities",
+							"layout": "capabilities",
+							"eyebrow": "Capabilities",
+							"headline": "Core Capabilities",
+							"features": [
+								{
+									"icon": "check",
+									"title": "1. Digital Booking, Multi-Applicant KYC & Documentation",
+									"description": "Transition seamlessly from unit block to confirmed allotment:\n- Capture primary and co-applicant KYC (PAN, Aadhaar, address proofs, photographs) digitally.\n- Auto-generate branded Booking Forms, Allotment Letters, Welcome Kits, and Bank Loan NOCs using locked cost-sheet data.\n- Maintain a centralized, unit-wise document vault with status tracking (Pending → Verified → Registered)."
+								},
+								{
+									"icon": "check",
+									"title": "2. Automated Demand Letters & Payment Milestone Tracking",
+									"description": "Accelerate collections without manual follow-up spreadsheets:\n- Supports Construction-Linked Plans (CLP), Time-Linked, and custom milestone schedules.\n- Automatically triggers itemized Demand Letters and Payment Receipts via WhatsApp and email when construction stages complete.\n- Real-time ledger per unit showing total consideration, received amounts, overdue balances, and GST/TDS breakdowns."
+								},
+								{
+									"icon": "check",
+									"title": "3. Snagging & Defect Management",
+									"description": "Ensure every unit meets quality standards before possession:\n- Engineers and buyers can log room-by-room snags with photos, severity tags, and contractor assignments.\n- Track resolution SLAs (Open → In Progress → Fixed → Buyer Verified) with full audit history."
+								},
+								{
+									"icon": "check",
+									"title": "4. Structured Handover & Possession Workflows",
+									"description": "Make key handover effortless and documented:\n- Pre-possession readiness checklist (final dues cleared, registration complete, utility meters, society corpus).\n- Digital Possession Letter and Key Handover Sign-Off with timestamped buyer acknowledgement."
+								}
+							]
+						},
+						{
+							"_type": "marketing_features",
+							"_version": 1,
+							"_key": "stack",
+							"layout": "cards-2",
+							"eyebrow": "Integrations",
+							"headline": "Connected End-to-End with Your Stack",
+							"features": [
+								{
+									"icon": "check",
+									"title": "Sales → Post-Sales Continuity",
+									"description": "Zero re-typing. Every booking inherits the approved unit, cost sheet, and channel partner record automatically."
+								},
+								{
+									"icon": "plug",
+									"title": "ERP & Accounting Sync",
+									"description": "Push receipts, demand schedules, and customer ledgers cleanly to SAP, Zoho, or Salesforce."
+								}
+							]
+						},
+						{
+							"_type": "marketing_faq",
+							"_version": 1,
+							"_key": "faq",
+							"eyebrow": "FAQ",
+							"headline": "Frequently Asked Questions",
+							"items": [
+								{
+									"question": "Can buyers receive payment reminders and demand letters on WhatsApp?",
+									"answer": "Yes. Demand notes, receipts, and construction progress updates can be sent automatically via WhatsApp Business API and email."
+								},
+								{
+									"question": "Does it handle multi-applicant and NRI bookings?",
+									"answer": "Yes. You can configure multiple co-applicants, power-of-attorney contacts, and custom documentation checklists per buyer type."
+								}
+							]
+						},
+						{
+							"_type": "marketing_cta",
+							"_version": 1,
+							"_key": "cta",
+							"headline": "Modernize Your Post-Sales & Handover Experience",
+							"body": "Turn post-sales from a back-office bottleneck into your strongest referral engine.",
+							"primary_cta_label": "Book Your Free Demo",
+							"primary_cta_url": "/demo"
 						}
 					]
 				}

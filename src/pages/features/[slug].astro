@@ -1,0 +1,594 @@
+---
+import { Icon } from "astro-iconset/components";
+import { decodeSlug, getEmDashEntry, getSeoMeta, sanitizeHref } from "emdash";
+import Base from "../../layouts/Base.astro";
+import { heroSeoDefaults } from "../../utils/page";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", `features-${slug}`);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!page) return Astro.rewrite("/404");
+
+const blocks = Array.isArray(page.data.content) ? page.data.content : [];
+const seo = getSeoMeta(page, {
+	siteUrl: Astro.url.origin,
+	path: `/features/${slug}`,
+	...heroSeoDefaults(page.data.content, Astro.url.origin),
+});
+
+const ICON_MAP: Record<string, string> = {
+	zap: "ph:lightning",
+	shield: "ph:shield-check",
+	users: "ph:users-three",
+	chart: "ph:chart-bar",
+	code: "ph:code",
+	globe: "ph:globe",
+	heart: "ph:heart",
+	star: "ph:star",
+	check: "ph:check-circle",
+	lock: "ph:lock",
+	clock: "ph:clock",
+	cloud: "ph:cloud",
+	building: "ph:buildings",
+	leaf: "ph:leaf",
+	gauge: "ph:gauge",
+	thermometer: "ph:thermometer-simple",
+	plug: "ph:plug",
+	bell: "ph:bell-simple",
+	file: "ph:file-text",
+	sun: "ph:sun",
+	trend: "ph:trend-up",
+	phone: "ph:phone",
+	chat: "ph:chat-circle",
+	pin: "ph:map-pin",
+	moon: "ph:moon",
+	sparkle: "ph:sparkle",
+	currency: "ph:currency-dollar",
+};
+
+function iconName(key?: string | null): string {
+	return (key && ICON_MAP[key]) || "ph:sparkle";
+}
+
+function splitCapability(desc?: string | null): { intro: string; bullets: string[] } {
+	const lines = (desc ?? "")
+		.split(/\r?\n/)
+		.map((l) => l.trim())
+		.filter(Boolean);
+	const bullets: string[] = [];
+	const introLines: string[] = [];
+	for (const line of lines) {
+		if (line.startsWith("- ")) {
+			bullets.push(line.slice(2).trim());
+		} else {
+			introLines.push(line);
+		}
+	}
+	return { intro: introLines.join(" "), bullets };
+}
+
+function splitBoldPrefix(text: string): { prefix: string | null; rest: string } {
+	const match = text.match(/^\*\*([^*]+)\*\*\s*(.*)$/);
+	if (match) return { prefix: match[1], rest: match[2] };
+	return { prefix: null, rest: text };
+}
+---
+
+<Base
+	title={seo.title}
+	pageTitle={page.data.title}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	{
+		blocks.map((block) => {
+			if (block._type === "marketing_hero") {
+				const primaryHref = sanitizeHref(block.primary_cta_url);
+				const secondaryHref = sanitizeHref(block.secondary_cta_url);
+				return (
+					<section class="section feature-hero">
+						<div class="container feature-hero__inner">
+							{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+							<h1 class="display feature-hero__title">{block.headline}</h1>
+							{block.subheadline && <p class="lead feature-hero__lead">{block.subheadline}</p>}
+							{(block.primary_cta_label || block.secondary_cta_label) && (
+								<div class="actions feature-hero__actions">
+									{block.primary_cta_label && primaryHref && (
+										<a href={primaryHref} class="btn btn-primary btn-lg">
+											{block.primary_cta_label}
+											<Icon name="ph:arrow-right" class="arrow" aria-hidden="true" />
+										</a>
+									)}
+									{block.secondary_cta_label && secondaryHref && (
+										<a href={secondaryHref} class="btn btn-secondary btn-lg">
+											{block.secondary_cta_label}
+										</a>
+									)}
+								</div>
+							)}
+						</div>
+					</section>
+				);
+			}
+
+			if (block._type === "marketing_features") {
+				const raw = block as Record<string, any>;
+				const layout = (raw.layout as string | undefined) || "cards-2";
+				const items = block.features ?? [];
+
+				if (layout === "problem") {
+					return (
+						<section class="sheet-section">
+							<div class="sheet sheet--sunken">
+								<div class="container sheet-body">
+									<div class="section-header">
+										{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+										{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+										{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
+									</div>
+									<div class="feature-grid-2">
+										{items.map((item) => (
+											<article class="card feature-card">
+												<span class="icon-tile" aria-hidden="true">
+													<Icon name={iconName(item.icon)} />
+												</span>
+												<h3>{item.title}</h3>
+												<p>{item.description}</p>
+											</article>
+										))}
+									</div>
+								</div>
+							</div>
+						</section>
+					);
+				}
+
+				if (layout === "capabilities") {
+					const hasOddWide = items.length % 2 === 1;
+					return (
+						<section class="section">
+							<div class="container">
+								<div class="section-header">
+									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+									{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+									{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
+								</div>
+								<div class="feature-grid-2">
+									{items.map((item, idx) => {
+										const { intro, bullets } = splitCapability(item.description);
+										const isWide = hasOddWide && idx === items.length - 1;
+										return (
+											<article class={`card feature-cap-card${isWide ? " feature-cap-card--wide" : ""}`}>
+												<h3>{item.title}</h3>
+												{intro && <p class="feature-cap-card__intro">{intro}</p>}
+												{bullets.length > 0 && (
+													<ul class="feature-cap-list">
+														{bullets.map((bullet) => {
+															const { prefix, rest } = splitBoldPrefix(bullet);
+															return (
+																<li>
+																	<span class="tick" aria-hidden="true">
+																		<Icon name="ph:check" />
+																	</span>
+																	<span>
+																		{prefix ? (
+																			<>
+																				<strong>{prefix}</strong> {rest}
+																			</>
+																		) : (
+																			rest
+																		)}
+																	</span>
+																</li>
+															);
+														})}
+													</ul>
+												)}
+											</article>
+										);
+									})}
+								</div>
+							</div>
+						</section>
+					);
+				}
+
+				if (layout === "steps-4") {
+					return (
+						<section class="section">
+							<div class="container">
+								<div class="section-header">
+									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+									{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+								</div>
+								<div class="feature-grid-4">
+									{items.map((item, idx) => (
+										<article class="card card--lift feature-card">
+											<span class="feature-step-num">{String(idx + 1).padStart(2, "0")}</span>
+											<h3>{item.title}</h3>
+											<p>{item.description}</p>
+										</article>
+									))}
+								</div>
+							</div>
+						</section>
+					);
+				}
+
+				const gridClass = layout === "cards-3" ? "feature-grid-3" : "feature-grid-2";
+				return (
+					<section class="section">
+						<div class="container">
+							<div class="section-header">
+								{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+								{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
+							</div>
+							<div class={gridClass}>
+								{items.map((item) => (
+									<article class="card card--lift feature-card">
+										<span class="icon-tile" aria-hidden="true">
+											<Icon name={iconName(item.icon)} />
+										</span>
+										<h3>{item.title}</h3>
+										<p>{item.description}</p>
+									</article>
+								))}
+							</div>
+						</div>
+					</section>
+				);
+			}
+
+			if (block._type === "marketing_table") {
+				const raw = block as Record<string, any>;
+				const columns = String(raw.columns ?? "")
+					.split("\n")
+					.map((c: string) => c.trim())
+					.filter(Boolean);
+				const rows = (raw.rows ?? []) as Array<{ label?: string; values?: string }>;
+				return (
+					<section class="section">
+						<div class="container">
+							<div class="section-header">
+								{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
+								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+							</div>
+							<div class="card feature-table-wrap">
+								<table class="feature-table">
+									<thead>
+										<tr>
+											<th>{raw.first_column_label || "Capability"}</th>
+											{columns.map((col: string) => (
+												<th>{col}</th>
+											))}
+										</tr>
+									</thead>
+									<tbody>
+										{rows.map((row) => (
+											<tr>
+												<td>
+													<strong>{row.label}</strong>
+												</td>
+												{String(row.values ?? "")
+													.split("\n")
+													.map((val: string) => (
+														<td>{val.trim()}</td>
+													))}
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</section>
+				);
+			}
+
+			if (block._type === "marketing_faq") {
+				const raw = block as Record<string, any>;
+				const items = block.items ?? [];
+				const groupName = `feature-faq-${slug}`;
+				return (
+					<section class="section">
+						<div class="container">
+							<div class="section-header section-header--center">
+								{raw.eyebrow && <span class="eyebrow">{raw.eyebrow}</span>}
+								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+							</div>
+							<div class="feature-faq-list">
+								{items.map((item) => (
+									<details class="feature-faq-item" name={groupName}>
+										<summary class="feature-faq-q">
+											<span>{item.question}</span>
+											<span class="feature-faq-plus" aria-hidden="true">
+												<Icon name="ph:plus" />
+											</span>
+										</summary>
+										<div class="feature-faq-a">
+											<p>{item.answer}</p>
+										</div>
+									</details>
+								))}
+							</div>
+						</div>
+					</section>
+				);
+			}
+
+			if (block._type === "marketing_cta") {
+				const primaryHref = sanitizeHref(block.primary_cta_url);
+				return (
+					<section class="sheet-section">
+						<div class="sheet sheet--night feature-cta-sheet">
+							<div class="container sheet-body feature-cta-body">
+								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
+								{block.body && <p class="lead feature-cta-lead">{block.body}</p>}
+								{block.primary_cta_label && primaryHref && (
+									<div class="actions feature-cta-actions">
+										<a href={primaryHref} class="btn btn-light btn-lg">
+											{block.primary_cta_label}
+											<Icon name="ph:arrow-right" class="arrow" aria-hidden="true" />
+										</a>
+									</div>
+								)}
+							</div>
+						</div>
+					</section>
+				);
+			}
+
+			return null;
+		})
+	}
+</Base>
+
+<style>
+	.feature-hero__inner {
+		max-width: 780px;
+		text-align: center;
+	}
+
+	.feature-hero__title {
+		margin-top: 18px;
+	}
+
+	.feature-hero__lead {
+		margin-top: 20px;
+		margin-inline: auto;
+		max-width: 62ch;
+	}
+
+	.feature-hero__actions {
+		margin-top: 28px;
+		justify-content: center;
+	}
+
+	.feature-grid-2 {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.feature-grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.feature-grid-4 {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.feature-cap-card--wide {
+		grid-column: 1 / -1;
+	}
+
+	.feature-card {
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.feature-step-num {
+		font-family: var(--font-display);
+		font-size: 32px;
+		line-height: 1;
+		color: var(--color-brand);
+	}
+
+	.feature-card h3,
+	.feature-cap-card h3 {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 19px;
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--color-text);
+	}
+
+	.feature-card p {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-cap-card {
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.feature-cap-card__intro {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-cap-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 12px;
+	}
+
+	.feature-cap-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-cap-list .tick {
+		margin-top: 3px;
+	}
+
+	.feature-table-wrap {
+		overflow-x: auto;
+		padding: 8px;
+	}
+
+	.feature-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+		font-size: 15px;
+	}
+
+	.feature-table th,
+	.feature-table td {
+		padding: 18px 20px;
+		vertical-align: top;
+		line-height: 1.55;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-table th {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-text);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.feature-table tbody tr + tr td {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.feature-table td strong {
+		color: var(--color-text);
+	}
+
+	.feature-faq-list {
+		max-width: 780px;
+		margin-inline: auto;
+		display: grid;
+		gap: 12px;
+	}
+
+	.feature-faq-item {
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+		overflow: hidden;
+	}
+
+	.feature-faq-q {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 20px 24px;
+		font-family: var(--font-heading);
+		font-size: 17px;
+		font-weight: 500;
+		color: var(--color-text);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.feature-faq-q::-webkit-details-marker {
+		display: none;
+	}
+
+	.feature-faq-plus {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--color-sunken);
+		transition: transform var(--transition-fast);
+	}
+
+	.feature-faq-item[open] .feature-faq-plus {
+		transform: rotate(45deg);
+	}
+
+	.feature-faq-a {
+		padding: 0 24px 20px;
+	}
+
+	.feature-faq-a p {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-cta-body {
+		text-align: center;
+		max-width: 720px;
+		margin-inline: auto;
+	}
+
+	.feature-cta-sheet .section-headline {
+		color: var(--color-on-night);
+	}
+
+	.feature-cta-lead {
+		margin-top: 16px;
+		margin-inline: auto;
+		color: var(--color-on-night-muted);
+	}
+
+	.feature-cta-actions {
+		margin-top: 28px;
+		justify-content: center;
+	}
+
+	@media (max-width: 1024px) {
+		.feature-grid-4 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 960px) {
+		.feature-grid-3 {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 760px) {
+		.feature-grid-2,
+		.feature-grid-4 {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
