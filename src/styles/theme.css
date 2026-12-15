@@ -718,7 +718,6 @@ body {
 	height: 36px;
 	object-fit: contain;
 	border-radius: 0;
-	mix-blend-mode: multiply;
 	flex: none;
 }
 
