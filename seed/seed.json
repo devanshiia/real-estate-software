@@ -652,7 +652,34 @@
 				{
 					"type": "custom",
 					"label": "Features",
-					"url": "/#ai-features"
+					"url": "/#ai-features",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Marketing Automation",
+							"url": "/features/marketing-automation"
+						},
+						{
+							"type": "custom",
+							"label": "Channel Partner CRM",
+							"url": "/features/channel-partner-crm"
+						},
+						{
+							"type": "custom",
+							"label": "Inventory Management",
+							"url": "/features/inventory-management"
+						},
+						{
+							"type": "custom",
+							"label": "AI in Pre-Sales",
+							"url": "/features/ai-pre-sales"
+						},
+						{
+							"type": "custom",
+							"label": "Post-Sales & Handover",
+							"url": "/features/post-sales-handover"
+						}
+					]
 				},
 				{
 					"type": "custom",

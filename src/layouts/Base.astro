@@ -275,21 +275,26 @@ const wordmarkLength = [...siteTitle].length;
           <nav id="mobile-menu" class="nav__panel" aria-label="Primary" hidden>
             {[...navLinks, ...panelButtons].map((item) =>
               item.children?.length > 0 ? (
-                <div class="nav__panel-group">
-                  <span class="nav__panel-group-label">{item.label}</span>
-                  {item.children.map((child) => (
-                    <a
-                      href={child.url}
-                      target={child.target}
-                      rel={
-                        child.target === "_blank" ? "noopener noreferrer" : undefined
-                      }
-                      class="nav__panel-sublink"
-                    >
-                      {child.label}
-                    </a>
-                  ))}
-                </div>
+                <details class="nav__panel-group" name="mobile-nav-group">
+                  <summary class="nav__panel-group-trigger">
+                    <span>{item.label}</span>
+                    <Icon name="ph:caret-down" class="nav__panel-caret" aria-hidden="true" />
+                  </summary>
+                  <div class="nav__panel-sublinks">
+                    {item.children.map((child) => (
+                      <a
+                        href={child.url}
+                        target={child.target}
+                        rel={
+                          child.target === "_blank" ? "noopener noreferrer" : undefined
+                        }
+                        class="nav__panel-sublink"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                </details>
               ) : (
                 <a
                   href={item.url}
@@ -509,6 +514,13 @@ const wordmarkLength = [...siteTitle].length;
 
       // Desktop nav dropdown toggle
       const dropdowns = document.querySelectorAll<HTMLElement>(".nav__dropdown");
+      const closeAllDropdowns = () => {
+        dropdowns.forEach((d) => {
+          d.classList.remove("is-open");
+          d.querySelector(".nav__dropdown-trigger")?.setAttribute("aria-expanded", "false");
+        });
+      };
+
       dropdowns.forEach((dropdown) => {
         const trigger = dropdown.querySelector<HTMLButtonElement>(".nav__dropdown-trigger");
         if (!trigger) return;
@@ -516,31 +528,36 @@ const wordmarkLength = [...siteTitle].length;
         trigger.addEventListener("click", (event) => {
           event.stopPropagation();
           const isOpen = dropdown.classList.contains("is-open");
-          dropdowns.forEach((d) => {
-            d.classList.remove("is-open");
-            d.querySelector(".nav__dropdown-trigger")?.setAttribute("aria-expanded", "false");
-          });
+          closeAllDropdowns();
           if (!isOpen) {
             dropdown.classList.add("is-open");
             trigger.setAttribute("aria-expanded", "true");
           }
         });
+
+        dropdown.addEventListener("mouseleave", () => {
+          dropdown.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        });
+
+        dropdown.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            closeAllDropdowns();
+            if (document.activeElement instanceof HTMLElement) {
+              document.activeElement.blur();
+            }
+          });
+        });
       });
 
       document.addEventListener("click", (event) => {
         if (event.target instanceof Element && event.target.closest(".nav__dropdown")) return;
-        dropdowns.forEach((d) => {
-          d.classList.remove("is-open");
-          d.querySelector(".nav__dropdown-trigger")?.setAttribute("aria-expanded", "false");
-        });
+        closeAllDropdowns();
       });
 
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
-        dropdowns.forEach((d) => {
-          d.classList.remove("is-open");
-          d.querySelector(".nav__dropdown-trigger")?.setAttribute("aria-expanded", "false");
-        });
+        closeAllDropdowns();
       });
     </script>
 
@@ -1248,7 +1265,7 @@ const wordmarkLength = [...siteTitle].length;
       }
 
       .nav__dropdown:hover .nav__dropdown-menu,
-      .nav__dropdown:focus-within .nav__dropdown-menu,
+      .nav__dropdown:has(:focus-visible) .nav__dropdown-menu,
       .nav__dropdown.is-open .nav__dropdown-menu {
         display: flex;
       }
@@ -1274,20 +1291,48 @@ const wordmarkLength = [...siteTitle].length;
         display: grid;
       }
 
-      .nav__panel-group-label {
+      .nav__panel-group-trigger {
         display: flex;
         align-items: center;
-        min-height: 40px;
+        justify-content: space-between;
+        min-height: 48px;
         padding-inline: 18px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
+        border-radius: 18px;
+        font-size: 16px;
+        color: var(--color-text);
+        cursor: pointer;
+        list-style: none;
+        transition: background-color var(--transition-fast);
+      }
+
+      .nav__panel-group-trigger::-webkit-details-marker {
+        display: none;
+      }
+
+      .nav__panel-group-trigger:hover {
+        background: var(--color-sunken);
+      }
+
+      .nav__panel-caret {
+        font-size: 15px;
         color: var(--color-muted);
+        transition: transform var(--transition-fast);
+      }
+
+      .nav__panel-group[open] .nav__panel-caret {
+        transform: rotate(180deg);
+      }
+
+      .nav__panel-sublinks {
+        display: grid;
+        padding-block: 2px 6px;
       }
 
       .nav__panel .nav__panel-sublink {
-        padding-inline-start: 28px;
-        font-size: 15px;
+        min-height: 42px;
+        padding-inline-start: 30px;
+        font-size: 14.5px;
+        color: var(--color-text-secondary);
       }
 
       .nav__actions {
@@ -1393,7 +1438,7 @@ const wordmarkLength = [...siteTitle].length;
         padding: 8px;
         border: 1px solid var(--color-border);
         border-radius: 20px;
-        background: var(--color-surface);
+        background: var(--color-header-bg, #ffffff);
         box-shadow: var(--shadow-glass);
       }
 
