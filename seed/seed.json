@@ -651,28 +651,40 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Platform",
-					"url": "/#platform"
-				},
-				{
-					"type": "custom",
-					"label": "AI Features",
+					"label": "Features",
 					"url": "/#ai-features"
 				},
 				{
 					"type": "custom",
-					"label": "How It Works",
-					"url": "/#how-it-works"
-				},
-				{
-					"type": "custom",
-					"label": "Integrations",
+					"label": "Integration",
 					"url": "/#integrations"
 				},
 				{
 					"type": "custom",
-					"label": "FAQ",
-					"url": "/#faq"
+					"label": "Blogs",
+					"url": "/blogs"
+				},
+				{
+					"type": "custom",
+					"label": "Compare",
+					"url": "#",
+					"children": [
+						{
+							"type": "custom",
+							"label": "Real Estate CRM vs Generic CRM",
+							"url": "/compare/real-estate-crm-vs-generic-crm"
+						},
+						{
+							"type": "custom",
+							"label": "Real Estate Software vs Excel & WhatsApp",
+							"url": "/compare/real-estate-software-vs-excel-whatsapp"
+						}
+					]
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
 				},
 				{
 					"type": "custom",
@@ -706,9 +718,7 @@
 			"name": "footer_support",
 			"label": "Support",
 			"items": [
-				{ "type": "custom", "label": "Book a Free Demo", "url": "/contact" },
-				{ "type": "custom", "label": "Talk to Sales", "url": "mailto:sales@realestatesoftware.co.in" },
-				{ "type": "custom", "label": "Support", "url": "mailto:support@realestatesoftware.co.in" }
+				{ "type": "custom", "label": "Book a Free Demo", "url": "/contact" }
 			]
 		}
 	],
