@@ -1538,17 +1538,17 @@
 								{
 									"icon": "gauge",
 									"title": "1. Real-Time Decision Hub & Buyer Propensity Index",
-									"description": "Beat AI analyzes live buyer behavior configuration interest, budget verification, response speed, and campaign touchpoints to compute a dynamic Buyer Propensity Index. High-intent prospects are automatically prioritized and routed to your top closers in real time."
+									"description": "- Analyzes live buyer behavior: configuration interest, budget verification, response speed, and campaign touchpoints.\n- Computes a dynamic Buyer Propensity Index for every lead.\n- Automatically prioritizes and routes high-intent prospects to your top closers in real time."
 								},
 								{
 									"icon": "trend",
 									"title": "2. Marketing Mix Modeling (MMM) & Multi-Touch Attribution",
-									"description": "Move beyond flawed last-click reporting. Beat AI tracks complex 60–180 day buyer journeys across Google Search, Meta, YouTube, property portals, and offline walk-ins showing which channels and creatives actually generate site visits and closed revenue, not just raw inquiries."
+									"description": "- Moves beyond flawed last-click reporting across 60–180 day buyer journeys.\n- Tracks Google Search, Meta, YouTube, property portals, and offline walk-ins.\n- Shows which channels and creatives actually generate site visits and closed revenue, not just raw inquiries."
 								},
 								{
 									"icon": "sparkle",
 									"title": "3. Predictive Lead Scoring",
-									"description": "Instead of static form-fill rules, Beat AI continuously scores leads using live engagement signals (WhatsApp replies, brochure opens, floor-plan views, and call sentiment) so marketing and sales align on true lead quality."
+									"description": "- Replaces static form-fill rules with continuous scoring.\n- Uses live engagement signals: WhatsApp replies, brochure opens, floor-plan views, and call sentiment.\n- Aligns marketing and sales on true lead quality."
 								}
 							]
 						},
@@ -1702,12 +1702,12 @@
 								{
 									"icon": "building",
 									"title": "For Developers & Builders",
-									"description": "Manage hundreds of external agencies with zero manual spreadsheet reconciliation and strict data masking."
+									"description": "- Manage hundreds of external agencies in one place.\n- Eliminate manual spreadsheet reconciliation.\n- Enforce strict data masking across partner teams."
 								},
 								{
 									"icon": "globe",
 									"title": "For Brokers & Agencies",
-									"description": "Manage your own sub-brokers, track multi-developer commissions, and keep every client relationship organized."
+									"description": "- Manage your own sub-brokers seamlessly.\n- Track multi-developer commissions in one view.\n- Keep every client relationship organized."
 								}
 							]
 						},
@@ -1831,17 +1831,17 @@
 								{
 									"icon": "zap",
 									"title": "From Pre-Sales",
-									"description": "Match qualified buyer budgets directly to available units during site-visit check-in."
+									"description": "- Match qualified buyer budgets directly to available units.\n- Check live unit status during site-visit check-in."
 								},
 								{
 									"icon": "check",
 									"title": "To Booking & Post-Sales",
-									"description": "Convert a blocked unit into a confirmed booking with one click carrying over the exact approved cost sheet, applicant KYC, and payment schedule into post-sales."
+									"description": "- Convert a blocked unit into a confirmed booking with one click.\n- Carry over the exact approved cost sheet, applicant KYC, and payment schedule into post-sales."
 								},
 								{
 									"icon": "plug",
 									"title": "ERP & Accounting Sync",
-									"description": "Connect unit statuses and booking milestones with SAP, Zoho, or Salesforce."
+									"description": "- Sync unit statuses and booking milestones automatically.\n- Connect cleanly with SAP, Zoho, or Salesforce."
 								}
 							]
 						},
@@ -2136,12 +2136,12 @@
 								{
 									"icon": "check",
 									"title": "Sales → Post-Sales Continuity",
-									"description": "Zero re-typing. Every booking inherits the approved unit, cost sheet, and channel partner record automatically."
+									"description": "- Zero re-typing from sales to post-sales.\n- Every booking inherits the approved unit, cost sheet, and channel partner record automatically."
 								},
 								{
 									"icon": "plug",
 									"title": "ERP & Accounting Sync",
-									"description": "Push receipts, demand schedules, and customer ledgers cleanly to SAP, Zoho, or Salesforce."
+									"description": "- Push receipts, demand schedules, and customer ledgers cleanly.\n- Integrate directly with SAP, Zoho, or Salesforce."
 								}
 							]
 						},

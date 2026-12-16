@@ -1077,16 +1077,58 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 								{block.headline && <h2 class="section-headline">{block.headline}</h2>}
 								{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
 							</div>
-							<div class={gridClass}>
-								{items.map((item) => (
-									<article class="card card--lift feature-card">
-										<span class="icon-tile" aria-hidden="true">
-											<Icon name={iconName(item.icon)} />
-										</span>
-										<h3>{item.title}</h3>
-										<p>{item.description}</p>
-									</article>
-								))}
+							<div class={`${gridClass} feature-cards-spotlight`}>
+								{items.map((item, cardIdx) => {
+									const { intro, bullets } = splitCapability(item.description);
+									const points =
+										bullets.length > 0
+											? bullets
+											: intro
+													.split(/(?<=[.!?])\s+/)
+													.map((s) => s.trim())
+													.filter(Boolean);
+									return (
+										<article class={`card card--lift feature-card feature-card--${cardIdx % 3}`}>
+											<div class="feature-dots" aria-hidden="true">
+												<span class="feature-dot feature-dot--tl"></span>
+												<span class="feature-dot feature-dot--tr"></span>
+												<span class="feature-dot feature-dot--bl"></span>
+												<span class="feature-dot feature-dot--br"></span>
+											</div>
+											<span class="feature-card__num" aria-hidden="true">{cardIdx + 1}</span>
+											<div class="feature-card__top">
+												<span class={`icon-tile feature-tile--${cardIdx % 3}`} aria-hidden="true">
+													<Icon name={iconName(item.icon)} />
+												</span>
+											</div>
+											<h3>{item.title}</h3>
+											{bullets.length > 0 && intro && <p class="feature-card__intro">{intro}</p>}
+											{points.length > 0 && (
+												<ul class="feature-cap-list feature-card__list">
+													{points.map((point) => {
+														const { prefix, rest } = splitBoldPrefix(point);
+														return (
+															<li>
+																<span class="tick" aria-hidden="true">
+																	<Icon name="ph:check" />
+																</span>
+																<span>
+																	{prefix ? (
+																		<>
+																			<strong>{prefix}</strong> {rest}
+																		</>
+																	) : (
+																		rest
+																	)}
+																</span>
+															</li>
+														);
+													})}
+												</ul>
+											)}
+										</article>
+									);
+								})}
 							</div>
 						</div>
 					</section>
@@ -1213,10 +1255,177 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 	}
 
 	.feature-card {
+		position: relative;
 		padding: 28px;
 		display: flex;
 		flex-direction: column;
+		gap: 14px;
+		--card-accent: #3b66f5;
+		--card-hover-bg: light-dark(rgb(59 102 245 / 0.06), rgb(59 102 245 / 0.14));
+		--card-hover-border: light-dark(rgb(59 102 245 / 0.34), rgb(96 165 250 / 0.42));
+		transition:
+			opacity 240ms ease,
+			transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.feature-card--1 {
+		--card-accent: light-dark(#7c3aed, #c4b5fd);
+		--card-hover-bg: light-dark(rgb(124 58 237 / 0.06), rgb(167 139 250 / 0.14));
+		--card-hover-border: light-dark(rgb(124 58 237 / 0.34), rgb(196 181 253 / 0.42));
+	}
+
+	.feature-card--2 {
+		--card-accent: light-dark(#0284c7, #7dd3fc);
+		--card-hover-bg: light-dark(rgb(2 132 199 / 0.06), rgb(56 189 248 / 0.14));
+		--card-hover-border: light-dark(rgb(2 132 199 / 0.34), rgb(125 211 252 / 0.42));
+	}
+
+	.feature-dots {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.feature-dot {
+		position: absolute;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--card-accent);
+		opacity: 0;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%) scale(0.35);
+		transition:
+			top 340ms cubic-bezier(0.22, 1, 0.36, 1),
+			left 340ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 200ms ease;
+	}
+
+	.feature-card__top {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
 		gap: 12px;
+	}
+
+	.feature-card h3,
+	.feature-card__intro,
+	.feature-card__list {
+		position: relative;
+		z-index: 1;
+	}
+
+	.feature-card h3 {
+		padding-inline-end: 48px;
+	}
+
+	.feature-card__intro {
+		margin: 0;
+		font-size: 14.5px;
+		line-height: 1.55;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-card__list {
+		margin-top: 2px;
+		gap: 10px;
+	}
+
+	.feature-card__num {
+		position: absolute;
+		top: 18px;
+		inset-inline-end: 26px;
+		font-family: var(--font-display);
+		font-size: clamp(3.5rem, 5vw, 4.75rem);
+		font-weight: 400;
+		line-height: 0.85;
+		letter-spacing: -0.04em;
+		color: light-dark(rgb(17 17 17 / 0.08), rgb(255 255 255 / 0.09));
+		pointer-events: none;
+		user-select: none;
+		transition:
+			color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.feature-tile--0 {
+		background: rgb(59 102 245 / 0.12);
+		color: #3b66f5;
+	}
+
+	.feature-tile--1 {
+		background: rgb(149 117 248 / 0.14);
+		color: #7c3aed;
+	}
+
+	.feature-tile--2 {
+		background: rgb(86 180 252 / 0.16);
+		color: #0284c7;
+	}
+
+	:global(:root.dark) .feature-tile--1 {
+		color: #c4b5fd;
+	}
+
+	:global(:root.dark) .feature-tile--2 {
+		color: #7dd3fc;
+	}
+
+	@media (hover: hover) {
+		.feature-cards-spotlight:has(.feature-card:hover) .feature-card:not(:hover) {
+			opacity: 0.78;
+		}
+
+		.feature-card:hover {
+			background-color: var(--card-hover-bg);
+			border-color: var(--card-hover-border);
+		}
+
+		.feature-card:hover .feature-card__num {
+			color: var(--card-accent);
+			opacity: 0.24;
+			transform: translateY(-2px);
+		}
+
+		.feature-card:hover .feature-dot {
+			opacity: 0.9;
+			transform: translate(0, 0) scale(1);
+		}
+
+		.feature-card:hover .feature-dot--tl {
+			top: 14px;
+			left: 14px;
+		}
+
+		.feature-card:hover .feature-dot--tr {
+			top: 14px;
+			left: calc(100% - 19px);
+		}
+
+		.feature-card:hover .feature-dot--bl {
+			top: calc(100% - 19px);
+			left: 14px;
+		}
+
+		.feature-card:hover .feature-dot--br {
+			top: calc(100% - 19px);
+			left: calc(100% - 19px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.feature-card,
+		.feature-dot,
+		.feature-card__num {
+			transition: none;
+		}
 	}
 
 	.feature-step-num {
@@ -1230,8 +1439,9 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 	.feature-cap-card h3 {
 		margin: 0;
 		font-family: var(--font-heading);
-		font-size: 19px;
+		font-size: 18.5px;
 		font-weight: 600;
+		letter-spacing: -0.01em;
 		line-height: 1.35;
 		color: var(--color-text);
 	}
