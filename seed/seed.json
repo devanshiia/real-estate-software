@@ -960,7 +960,7 @@
 						{
 							"type": "custom",
 							"label": "Post Sales",
-							"url": "/features/post-sales-handover"
+							"url": "/features/post-sales"
 						}
 					]
 				},
@@ -1889,7 +1889,7 @@
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/demo",
 							"secondary_cta_label": "See How It Works",
-							"secondary_cta_url": "/#how-it-works"
+							"secondary_cta_url": "#how-it-works"
 						},
 						{
 							"_type": "marketing_features",
@@ -1960,6 +1960,7 @@
 							"_type": "marketing_features",
 							"_version": 1,
 							"_key": "workflow",
+							"anchor_id": "how-it-works",
 							"layout": "steps-4",
 							"eyebrow": "Workflow",
 							"headline": "How It Works",
@@ -2043,17 +2044,17 @@
 				}
 			},
 			{
-				"id": "features-post-sales-handover",
-				"slug": "features-post-sales-handover",
+				"id": "features-post-sales",
+				"slug": "features-post-sales",
 				"status": "published",
 				"data": {
-					"title": "Features: Post-Sales & Handover",
+					"title": "Features: Post Sales",
 					"content": [
 						{
 							"_type": "marketing_hero",
 							"_version": 1,
 							"_key": "hero",
-							"eyebrow": "Post-Sales & Handover",
+							"eyebrow": "Post Sales",
 							"headline": "Post-Sales, Payment Milestones & Handover Software",
 							"subheadline": "Deliver a 5-star buyer experience after the booking. Automate demand letters, track payment milestones, manage documentation, and close snag lists before key handover.",
 							"primary_cta_label": "Book a Free Demo",

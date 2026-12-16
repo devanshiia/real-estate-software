@@ -126,7 +126,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 
 				if (layout === "problem") {
 					return (
-						<section class="sheet-section">
+						<section id={block.anchor_id || undefined} class="sheet-section">
 							<div class="sheet sheet--sunken">
 								<div class="container sheet-body">
 									<div class="section-header">
@@ -154,7 +154,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 				if (layout === "capabilities") {
 					const hasOddWide = items.length % 2 === 1;
 					return (
-						<section class="section">
+						<section id={block.anchor_id || undefined} class="section">
 							<div class="container">
 								<div class="section-header">
 									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
@@ -203,7 +203,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 
 				if (layout === "steps-4") {
 					return (
-						<section class="section">
+						<section id={block.anchor_id || undefined} class="section">
 							<div class="container">
 								<div class="section-header">
 									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
@@ -225,7 +225,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 
 				const gridClass = layout === "cards-3" ? "feature-grid-3" : "feature-grid-2";
 				return (
-					<section class="section">
+					<section id={block.anchor_id || undefined} class="section">
 						<div class="container">
 							<div class="section-header">
 								{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
