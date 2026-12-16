@@ -1628,7 +1628,7 @@
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/demo",
 							"secondary_cta_label": "Explore Solutions",
-							"secondary_cta_url": "/#solutions"
+							"secondary_cta_url": "#capabilities"
 						},
 						{
 							"_type": "marketing_features",
@@ -1664,6 +1664,7 @@
 							"_type": "marketing_features",
 							"_version": 1,
 							"_key": "capabilities",
+							"anchor_id": "capabilities",
 							"layout": "capabilities",
 							"eyebrow": "Capabilities",
 							"headline": "Core Capabilities",
@@ -1696,7 +1697,7 @@
 							"_key": "who-its-for",
 							"layout": "cards-2",
 							"eyebrow": "Who It’s For",
-							"headline": "Built for Developers & Master Brokers",
+							"headline": "Built for Developers &  Brokers",
 							"features": [
 								{
 									"icon": "building",
@@ -1705,7 +1706,7 @@
 								},
 								{
 									"icon": "globe",
-									"title": "For Master Brokers & Agencies",
+									"title": "For Brokers & Agencies",
 									"description": "Manage your own sub-brokers, track multi-developer commissions, and keep every client relationship organized."
 								}
 							]
@@ -1756,7 +1757,7 @@
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/demo",
 							"secondary_cta_label": "Explore Platform",
-							"secondary_cta_url": "/#platform"
+							"secondary_cta_url": "#capabilities"
 						},
 						{
 							"_type": "marketing_features",
@@ -1792,6 +1793,7 @@
 							"_type": "marketing_features",
 							"_version": 1,
 							"_key": "capabilities",
+							"anchor_id": "capabilities",
 							"layout": "capabilities",
 							"eyebrow": "Capabilities",
 							"headline": "Core Capabilities",
@@ -2059,8 +2061,8 @@
 							"subheadline": "Deliver a 5-star buyer experience after the booking. Automate demand letters, track payment milestones, manage documentation, and close snag lists before key handover.",
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/demo",
-							"secondary_cta_label": "See How It Works",
-							"secondary_cta_url": "/#how-it-works"
+							"secondary_cta_label": "Explore Solutions",
+							"secondary_cta_url": "#capabilities"
 						},
 						{
 							"_type": "marketing_features",
@@ -2096,6 +2098,7 @@
 							"_type": "marketing_features",
 							"_version": 1,
 							"_key": "capabilities",
+							"anchor_id": "capabilities",
 							"layout": "capabilities",
 							"eyebrow": "Capabilities",
 							"headline": "Core Capabilities",

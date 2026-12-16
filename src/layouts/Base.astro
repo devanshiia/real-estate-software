@@ -1545,10 +1545,10 @@ const wordmarkLength = [...siteTitle].length;
         margin-top: 40px;
         margin-bottom: -0.2em;
         font-family: var(--font-display);
-        /* About 0.35em per letter, so 250vw / letters keeps a long title within the page */
+        /* Keeps long titles spanning nearly full viewport width without clipping the last letter */
         font-size: min(
-          clamp(128px, 27vw, 440px),
-          250vw / var(--wordmark-length, 6)
+          clamp(48px, 27vw, 440px),
+          232vw / var(--wordmark-length, 6)
         );
         line-height: 0.8;
         letter-spacing: -0.045em;
