@@ -125,6 +125,14 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 				const items = block.features ?? [];
 
 				if (layout === "problem") {
+					const stageTitleMap: Record<string, string> = {
+						"marketing-automation": "Attribution Bottleneck",
+						"channel-partner-crm": "Channel Partner Bottleneck",
+						"inventory-management": "Inventory Bottleneck",
+						"ai-pre-sales": "Pre-Sales Bottleneck",
+						"post-sales": "Post-Sales Bottleneck",
+					};
+					const stageTitle = stageTitleMap[slug] || "Workflow Bottleneck";
 					return (
 						<section id={block.anchor_id || undefined} class="sheet-section">
 							<div class="sheet sheet--sunken">
@@ -134,16 +142,545 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 										{block.headline && <h2 class="section-headline">{block.headline}</h2>}
 										{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
 									</div>
-									<div class="feature-grid-2">
-										{items.map((item) => (
-											<article class="card feature-card">
-												<span class="icon-tile" aria-hidden="true">
-													<Icon name={iconName(item.icon)} />
-												</span>
-												<h3>{item.title}</h3>
-												<p>{item.description}</p>
-											</article>
-										))}
+									<div class="ma-problem" data-ma-problem>
+										<div class="ma-problem__list" role="tablist" aria-label={block.headline || "Problems"}>
+											{items.map((item, idx) => {
+												const active = idx === 0;
+												return (
+													<button
+														type="button"
+														class:list={["ma-problem__row", { "is-active": active }]}
+														data-problem-idx={idx}
+														aria-expanded={active ? "true" : "false"}
+													>
+														<div class="ma-problem__head">
+															<span class="ma-problem__num">{String(idx + 1).padStart(2, "0")}</span>
+															<span class="ma-problem__title">{item.title}</span>
+														</div>
+														<p class="ma-problem__desc">{item.description}</p>
+													</button>
+												);
+											})}
+										</div>
+
+										<div class="ma-problem__stage">
+											<div class="card ma-stage-card">
+												<div class="ma-stage-chrome">
+													<div class="ma-stage-dots" aria-hidden="true">
+														<span></span><span></span><span></span>
+													</div>
+													<span class="ma-stage-chrome-title">{stageTitle}</span>
+													<div class="ma-stage-pips" aria-hidden="true">
+														{items.map((_, idx) => (
+															<span class:list={["ma-stage-pip", { "is-active": idx === 0 }]} data-pip-idx={idx}></span>
+														))}
+													</div>
+												</div>
+
+												{slug === "marketing-automation" && (
+													<>
+														<div class="ma-stage-panel is-active" data-stage-idx="0">
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">01</span>
+																<span class="ma-stage-label">Vanity Lead Metrics</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Agency Report</span>
+																		<strong class="ma-metric-val">Low CPL</strong>
+																	</div>
+																	<span class="ma-metric-pill ma-metric-pill--ok">Looks Good</span>
+																</div>
+																<div class="ma-metric-bar-wrap">
+																	<div class="ma-metric-bar-head">
+																		<span>Junk / Unreachable</span>
+																		<strong>70%</strong>
+																	</div>
+																	<div class="ma-metric-track">
+																		<div class="ma-metric-fill" style="width: 70%"></div>
+																	</div>
+																	<div class="ma-metric-foot">
+																		<span>Sales Team Reality</span>
+																		<span>30% Reachable</span>
+																	</div>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="1" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">02</span>
+																<span class="ma-stage-label">Long Buying Cycles</span>
+																<span class="ma-stage-chip">60–180 Days</span>
+															</div>
+															<div class="ma-timeline">
+																<div class="ma-timeline-node">
+																	<span class="ma-timeline-dot"></span>
+																	<span>Ad Touches</span>
+																</div>
+																<div class="ma-timeline-gap" aria-hidden="true">
+																	<span class="ma-gap-line"></span>
+																	<span class="ma-gap-mark">?</span>
+																	<span class="ma-gap-line"></span>
+																</div>
+																<div class="ma-timeline-node">
+																	<span class="ma-timeline-dot"></span>
+																	<span>WhatsApp Conversations</span>
+																</div>
+																<div class="ma-timeline-gap" aria-hidden="true">
+																	<span class="ma-gap-line"></span>
+																	<span class="ma-gap-mark">?</span>
+																	<span class="ma-gap-line"></span>
+																</div>
+																<div class="ma-timeline-node">
+																	<span class="ma-timeline-dot"></span>
+																	<span>Portal Visits</span>
+																</div>
+															</div>
+															<div class="ma-timeline-footer">
+																<span>Last-Click Analytics</span>
+																<span class="ma-timeline-miss">Misses multi-touch journey</span>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="2" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">03</span>
+																<span class="ma-stage-label">Slow Portal &amp; Ad Sync</span>
+															</div>
+															<div class="ma-stalled-tag">
+																<span class="ma-stalled-dot" aria-hidden="true"></span>
+																Manual CSV Download
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Facebook Lead Ads</span>
+																	<span class="ma-source-status">CSV</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>99acres</span>
+																	<span class="ma-source-status">CSV</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>MagicBricks</span>
+																	<span class="ma-source-status">CSV</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Housing.com</span>
+																	<span class="ma-source-status">CSV</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="3" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">04</span>
+																<span class="ma-stage-label">Zero Re-Engagement</span>
+															</div>
+															<div class="ma-reengage">
+																<div class="ma-crm-stack">
+																	<div class="ma-crm-layer ma-crm-layer--back2"></div>
+																	<div class="ma-crm-layer ma-crm-layer--back"></div>
+																	<div class="ma-crm-layer ma-crm-layer--front">
+																		<span class="ma-crm-kicker">CRM Database</span>
+																		<strong>Past Inquiries (Untouched)</strong>
+																	</div>
+																</div>
+																<div class="ma-loop-arrow" aria-hidden="true">
+																	<Icon name="ph:arrow-right" />
+																</div>
+																<div class="ma-ad-spend">
+																	<span class="ma-ad-kicker">Repeat Spend</span>
+																	<strong>New Ad Spend</strong>
+																</div>
+															</div>
+														</div>
+													</>
+												)}
+
+												{slug === "channel-partner-crm" && (
+													<>
+														<div class="ma-stage-panel is-active" data-stage-idx="0">
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">01</span>
+																<span class="ma-stage-label">Lead Conflict &amp; Attribution</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-source-grid">
+																	<div class="ma-source-pill">
+																		<span>Internal Rep</span>
+																		<span class="ma-source-status">Claim</span>
+																	</div>
+																	<div class="ma-source-pill">
+																		<span>Channel Partner</span>
+																		<span class="ma-source-status">Claim</span>
+																	</div>
+																</div>
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Same Walk-In Buyer</span>
+																		<strong class="ma-metric-val">Attribution Dispute</strong>
+																	</div>
+																	<span class="ma-warn-pill">Delayed Closure</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="1" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">02</span>
+																<span class="ma-stage-label">Manual Lead Registration</span>
+															</div>
+															<div class="ma-stalled-tag">
+																<span class="ma-stalled-dot" aria-hidden="true"></span>
+																No Timestamped Proof
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>WhatsApp Texts</span>
+																	<span class="ma-source-status">Manual</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Excel Sheets</span>
+																	<span class="ma-source-status">Manual</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="2" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">03</span>
+																<span class="ma-stage-label">RERA &amp; Compliance Gaps</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Partner Compliance</span>
+																		<strong class="ma-metric-val">RERA Certificate</strong>
+																	</div>
+																	<span class="ma-warn-pill">Missing / Expired</span>
+																</div>
+																<div class="ma-timeline-footer">
+																	<span>Payout Release</span>
+																	<span class="ma-timeline-miss">Audit Headache</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="3" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">04</span>
+																<span class="ma-stage-label">Opaque Brokerage Tracking</span>
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Invoice Status</span>
+																	<span class="ma-source-status">Unclear</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>TDS Deductions</span>
+																	<span class="ma-source-status">Unclear</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Milestone Dates</span>
+																	<span class="ma-source-status">Unclear</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Finance Calls</span>
+																	<span class="ma-source-status">Repeated</span>
+																</div>
+															</div>
+														</div>
+													</>
+												)}
+
+												{slug === "inventory-management" && (
+													<>
+														<div class="ma-stage-panel is-active" data-stage-idx="0">
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">01</span>
+																<span class="ma-stage-label">Double-Booking Risk</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Weekend Launch</span>
+																		<strong class="ma-metric-val">Same Corner Unit</strong>
+																	</div>
+																	<span class="ma-warn-pill">Conflict</span>
+																</div>
+																<div class="ma-source-grid">
+																	<div class="ma-source-pill">
+																		<span>Sales Rep</span>
+																		<span class="ma-source-status">Promised</span>
+																	</div>
+																	<div class="ma-source-pill">
+																		<span>Channel Partner</span>
+																		<span class="ma-source-status">Promised</span>
+																	</div>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="1" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">02</span>
+																<span class="ma-stage-label">Stale Price Lists</span>
+															</div>
+															<div class="ma-stalled-tag">
+																<span class="ma-stalled-dot" aria-hidden="true"></span>
+																Hours to Update
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Floor-Rise &amp; PLC</span>
+																	<span class="ma-source-status">PDFs</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>GST Calculations</span>
+																	<span class="ma-source-status">WhatsApp</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="2" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">03</span>
+																<span class="ma-stage-label">Disconnected Site Visits</span>
+															</div>
+															<div class="ma-reengage">
+																<div class="ma-crm-stack">
+																	<div class="ma-crm-layer ma-crm-layer--front">
+																		<span class="ma-crm-kicker">Site Visit</span>
+																		<strong>Walkthrough Availability</strong>
+																	</div>
+																</div>
+																<div class="ma-loop-arrow" aria-hidden="true">
+																	<Icon name="ph:arrow-right" />
+																</div>
+																<div class="ma-ad-spend">
+																	<span class="ma-ad-kicker">Unknown Status</span>
+																	<strong>Blocked / Payment Hold</strong>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="3" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">04</span>
+																<span class="ma-stage-label">Zero Visibility Across Projects</span>
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Available</span>
+																	<span class="ma-source-status">?</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Blocked</span>
+																	<span class="ma-source-status">?</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Sold</span>
+																	<span class="ma-source-status">?</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Mortgaged</span>
+																	<span class="ma-source-status">?</span>
+																</div>
+															</div>
+														</div>
+													</>
+												)}
+
+												{slug === "ai-pre-sales" && (
+													<>
+														<div class="ma-stage-panel is-active" data-stage-idx="0">
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">01</span>
+																<span class="ma-stage-label">After-Hours Drop-Off</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Evenings &amp; Weekends</span>
+																		<strong class="ma-metric-val">40%+ Inquiries</strong>
+																	</div>
+																	<span class="ma-warn-pill">Floors Offline</span>
+																</div>
+																<div class="ma-source-grid">
+																	<div class="ma-source-pill">
+																		<span>99acres &amp; MagicBricks</span>
+																		<span class="ma-source-status">Unanswered</span>
+																	</div>
+																	<div class="ma-source-pill">
+																		<span>Housing.com &amp; Meta</span>
+																		<span class="ma-source-status">Unanswered</span>
+																	</div>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="1" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">02</span>
+																<span class="ma-stage-label">Slow First Response</span>
+															</div>
+															<div class="ma-metric-bar-wrap">
+																<div class="ma-metric-bar-head">
+																	<span>Waiting Hours or Days</span>
+																	<strong>Contact Rate Drops</strong>
+																</div>
+																<div class="ma-metric-track">
+																	<div class="ma-metric-fill" style="width: 78%"></div>
+																</div>
+																<div class="ma-metric-foot">
+																	<span>Delayed Callback</span>
+																	<span>Lost to Competing Projects</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="2" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">03</span>
+																<span class="ma-stage-label">Repetitive Manual Screening</span>
+															</div>
+															<div class="ma-stalled-tag">
+																<span class="ma-stalled-dot" aria-hidden="true"></span>
+																Hours Spent Calling
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Basic Budget</span>
+																	<span class="ma-source-status">Manual</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>BHK &amp; Possession</span>
+																	<span class="ma-source-status">Manual</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="3" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">04</span>
+																<span class="ma-stage-label">Broken Context on Handoff</span>
+															</div>
+															<div class="ma-reengage">
+																<div class="ma-crm-stack">
+																	<div class="ma-crm-layer ma-crm-layer--front">
+																		<span class="ma-crm-kicker">Personal Phones</span>
+																		<strong>WhatsApp &amp; Call Logs</strong>
+																	</div>
+																</div>
+																<div class="ma-loop-arrow" aria-hidden="true">
+																	<Icon name="ph:arrow-right" />
+																</div>
+																<div class="ma-ad-spend">
+																	<span class="ma-ad-kicker">Site Visit</span>
+																	<strong>Sales Manager Blind</strong>
+																</div>
+															</div>
+														</div>
+													</>
+												)}
+
+												{slug === "post-sales" && (
+													<>
+														<div class="ma-stage-panel is-active" data-stage-idx="0">
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">01</span>
+																<span class="ma-stage-label">Booking-to-Operations Gap</span>
+															</div>
+															<div class="ma-reengage">
+																<div class="ma-crm-stack">
+																	<div class="ma-crm-layer ma-crm-layer--front">
+																		<span class="ma-crm-kicker">Sales Team</span>
+																		<strong>Deal Closed</strong>
+																	</div>
+																</div>
+																<div class="ma-loop-arrow" aria-hidden="true">
+																	<Icon name="ph:arrow-right" />
+																</div>
+																<div class="ma-ad-spend">
+																	<span class="ma-ad-kicker">Re-Entered Manually</span>
+																	<strong>Separate Spreadsheets</strong>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="1" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">02</span>
+																<span class="ma-stage-label">Delayed Collections</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-metric-top">
+																	<div>
+																		<span class="ma-metric-kicker">Construction Milestones</span>
+																		<strong class="ma-metric-val">Manual Tracking</strong>
+																	</div>
+																	<span class="ma-warn-pill">Slows Demand Letters</span>
+																</div>
+																<div class="ma-timeline-footer">
+																	<span>Payment Reminders</span>
+																	<span class="ma-timeline-miss">Delayed Follow-Ups</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="2" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">03</span>
+																<span class="ma-stage-label">Document Chaos</span>
+															</div>
+															<div class="ma-source-grid">
+																<div class="ma-source-pill">
+																	<span>Allotment Letters</span>
+																	<span class="ma-source-status">Email</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>KYC Proofs</span>
+																	<span class="ma-source-status">Drives</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Loan NOCs</span>
+																	<span class="ma-source-status">Email</span>
+																</div>
+																<div class="ma-source-pill">
+																	<span>Agreements</span>
+																	<span class="ma-source-status">Drives</span>
+																</div>
+															</div>
+														</div>
+
+														<div class="ma-stage-panel" data-stage-idx="3" hidden>
+															<div class="ma-stage-head">
+																<span class="ma-stage-badge">04</span>
+																<span class="ma-stage-label">Frustrating Possession</span>
+															</div>
+															<div class="ma-split-metric">
+																<div class="ma-source-grid">
+																	<div class="ma-source-pill">
+																		<span>Snagging Defects</span>
+																		<span class="ma-source-status">Unresolved</span>
+																	</div>
+																	<div class="ma-source-pill">
+																		<span>Handover Checklists</span>
+																		<span class="ma-source-status">Unclear</span>
+																	</div>
+																</div>
+																<div class="ma-timeline-footer">
+																	<span>Escalation Calls</span>
+																	<span class="ma-timeline-miss">Delayed Possession</span>
+																</div>
+															</div>
+														</div>
+													</>
+												)}
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -152,46 +689,354 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 				}
 
 				if (layout === "capabilities") {
-					const hasOddWide = items.length % 2 === 1;
 					return (
 						<section id={block.anchor_id || undefined} class="section">
 							<div class="container">
-								<div class="section-header">
+								<div class="section-header section-header--center">
 									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
 									{block.headline && <h2 class="section-headline">{block.headline}</h2>}
 									{block.subheadline && <p class="section-subheadline">{block.subheadline}</p>}
 								</div>
-								<div class="feature-grid-2">
+								<div class="cap-zigzag">
 									{items.map((item, idx) => {
 										const { intro, bullets } = splitCapability(item.description);
-										const isWide = hasOddWide && idx === items.length - 1;
+										const isFlipped = idx % 2 === 1;
 										return (
-											<article class={`card feature-cap-card${isWide ? " feature-cap-card--wide" : ""}`}>
-												<h3>{item.title}</h3>
-												{intro && <p class="feature-cap-card__intro">{intro}</p>}
-												{bullets.length > 0 && (
-													<ul class="feature-cap-list">
-														{bullets.map((bullet) => {
-															const { prefix, rest } = splitBoldPrefix(bullet);
-															return (
-																<li>
-																	<span class="tick" aria-hidden="true">
-																		<Icon name="ph:check" />
-																	</span>
-																	<span>
-																		{prefix ? (
-																			<>
-																				<strong>{prefix}</strong> {rest}
-																			</>
-																		) : (
-																			rest
-																		)}
-																	</span>
-																</li>
-															);
-														})}
-													</ul>
-												)}
+											<article
+												class:list={["card", "cap-row", { "cap-row--flip": isFlipped }]}
+												style={`--stack-i: ${idx}`}
+											>
+												<div class="cap-row__copy">
+													<h3>{item.title}</h3>
+													{intro && <p class="feature-cap-card__intro">{intro}</p>}
+													{bullets.length > 0 && (
+														<ul class="feature-cap-list">
+															{bullets.map((bullet) => {
+																const { prefix, rest } = splitBoldPrefix(bullet);
+																return (
+																	<li>
+																		<span class="tick" aria-hidden="true">
+																			<Icon name="ph:check" />
+																		</span>
+																		<span>
+																			{prefix ? (
+																				<>
+																					<strong>{prefix}</strong> {rest}
+																				</>
+																			) : (
+																				rest
+																			)}
+																		</span>
+																	</li>
+																);
+															})}
+														</ul>
+													)}
+												</div>
+
+												<div class="cap-row__visual">
+													<div class="card cap-vis-card">
+														{slug === "marketing-automation" && idx === 0 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Real-Time Lead Sync</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Zero CSV</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>Google Ads</span><strong>Live</strong></div>
+																	<div class="cap-vis__chip"><span>Meta Lead Ads</span><strong>Live</strong></div>
+																	<div class="cap-vis__chip"><span>99acres &amp; MagicBricks</span><strong>Live</strong></div>
+																	<div class="cap-vis__chip"><span>Housing.com &amp; QR</span><strong>Live</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "marketing-automation" && idx === 1 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">AI Nurture Sequence</span>
+																	<span class="cap-vis__pill">2 BHK / 3 BHK</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>WhatsApp Sequence</span><small>Triggered on inquiry</small></div>
+																	<div class="cap-vis__step"><span>SMS &amp; Email Updates</span><small>RERA &amp; construction milestones</small></div>
+																	<div class="cap-vis__step"><span>Payment Offers</span><small>Limited-period reminders</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "marketing-automation" && idx === 2 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Dormant Re-Engagement</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Warming Intent</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Cold / Past Inquiries</span><small>Intent signal detected</small></div>
+																	<div class="cap-vis__step"><span>Automated WhatsApp Check-In</span><small>New phases &amp; ready-to-move units</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "marketing-automation" && idx === 3 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">ROI Leaderboard</span>
+																	<span class="cap-vis__pill">Channel View</span>
+																</div>
+																<div class="cap-vis__bars">
+																	<div class="cap-vis__bar-row"><span>CPQL</span><div><i style="width: 82%"></i></div><strong>Tracked</strong></div>
+																	<div class="cap-vis__bar-row"><span>CPSV</span><div><i style="width: 64%"></i></div><strong>Tracked</strong></div>
+																	<div class="cap-vis__bar-row"><span>CPB</span><div><i style="width: 46%"></i></div><strong>Tracked</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "channel-partner-crm" && idx === 0 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Partner Compliance</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">RERA Verified</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>PAN &amp; GST</span><strong>Verified</strong></div>
+																	<div class="cap-vis__chip"><span>Bank Details</span><strong>Verified</strong></div>
+																	<div class="cap-vis__chip"><span>RERA Certificate</span><strong>Active</strong></div>
+																	<div class="cap-vis__chip"><span>Partner Tier</span><strong>Gold Slab</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "channel-partner-crm" && idx === 1 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Source-Locking</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">30 / 60 / 90 Days</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Timestamped Registration</span><small>Portal, WhatsApp bot, or QR check-in</small></div>
+																	<div class="cap-vis__step"><span>Site-Visit OTP Audit Trail</span><small>Duplicate check &amp; first-touch proof</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "channel-partner-crm" && idx === 2 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Partner Portal</span>
+																	<span class="cap-vis__pill">Live Progression</span>
+																</div>
+																<div class="cap-vis__stages">
+																	<span>Registered</span>
+																	<span>Site Visit Done</span>
+																	<span>Booked</span>
+																	<span>Agreement</span>
+																</div>
+															</div>
+														)}
+
+														{slug === "channel-partner-crm" && idx === 3 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Brokerage Ledger</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Auto-Calculated</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>Unit Value &amp; Slab</span><strong>Synced</strong></div>
+																	<div class="cap-vis__chip"><span>10% / Agreement</span><strong>Milestone</strong></div>
+																	<div class="cap-vis__chip"><span>Invoice &amp; TDS</span><strong>Tracked</strong></div>
+																	<div class="cap-vis__chip"><span>Disbursement</span><strong>History</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "inventory-management" && idx === 0 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Unit Stacking Matrix</span>
+																	<span class="cap-vis__pill">Live Sync</span>
+																</div>
+																<div class="cap-vis__matrix">
+																	<span class="u-avail">1401 • Available</span>
+																	<span class="u-hold">1402 • Blocked</span>
+																	<span class="u-booked">1403 • Booked</span>
+																	<span class="u-avail">1404 • Available</span>
+																	<span class="u-allot">1301 • Allotted</span>
+																	<span class="u-avail">1302 • Available</span>
+																</div>
+															</div>
+														)}
+
+														{slug === "inventory-management" && idx === 1 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Dynamic Cost Sheet</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Locked PDF</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Base Price + Floor-Rise + PLC</span><small>Parking, amenities, GST &amp; stamp duty</small></div>
+																	<div class="cap-vis__step"><span>CLP / Time-Linked / Subvention</span><small>Share via WhatsApp or email</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "inventory-management" && idx === 2 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Unit Blocking</span>
+																	<span class="cap-vis__pill">24h / 48h Timer</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Temporary Hold Requested</span><small>Manager approval for overrides</small></div>
+																	<div class="cap-vis__step"><span>Auto-Release on Expiry</span><small>If KYC/token not completed</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "inventory-management" && idx === 3 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Multi-Project Master</span>
+																	<span class="cap-vis__pill">RERA &amp; Audit</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>Apartments</span><strong>Active</strong></div>
+																	<div class="cap-vis__chip"><span>Plotted Dev</span><strong>Active</strong></div>
+																	<div class="cap-vis__chip"><span>Villas</span><strong>Active</strong></div>
+																	<div class="cap-vis__chip"><span>Commercial</span><strong>Active</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "ai-pre-sales" && idx === 0 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">WhatsApp Business AI</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Zero Hallucination</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>2/3/4 BHK Pricing &amp; RERA</span><small>Grounded in verified project data</small></div>
+																	<div class="cap-vis__step"><span>Brochures, Floor Plans &amp; Pin</span><small>Shared automatically 24/7</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "ai-pre-sales" && idx === 1 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">AI Voice Calling</span>
+																	<span class="cap-vis__pill">Exotel Telephony</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Outbound &amp; Missed Calls</span><small>Confirms budget &amp; visit slot</small></div>
+																	<div class="cap-vis__step"><span>Recordings &amp; Transcripts</span><small>Logged to lead timeline</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "ai-pre-sales" && idx === 2 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Structured Qualification</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Auto-Scored</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>1/2/3/4 BHK</span><strong>Captured</strong></div>
+																	<div class="cap-vis__chip"><span>Budget Band</span><strong>Captured</strong></div>
+																	<div class="cap-vis__chip"><span>End-Use / Invest</span><strong>Captured</strong></div>
+																	<div class="cap-vis__chip"><span>Timeline</span><strong>Captured</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "ai-pre-sales" && idx === 3 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Site-Visit Booking</span>
+																	<span class="cap-vis__pill">Calendar Sync</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Live Slot Confirmation</span><small>Inside WhatsApp or AI call</small></div>
+																	<div class="cap-vis__step"><span>Maps Pin &amp; Check-In OTP</span><small>Routed to assigned RM</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "ai-pre-sales" && idx === 4 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Agent Handoff</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">1-Click Takeover</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>WhatsApp History + Voice Transcript</span><small>Unified in one CRM record</small></div>
+																	<div class="cap-vis__step"><span>Requirements &amp; Brochures Viewed</span><small>AI pauses on live takeover</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "post-sales" && idx === 0 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">KYC &amp; Document Vault</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Unit-Wise</span>
+																</div>
+																<div class="cap-vis__stages">
+																	<span>Pending</span>
+																	<span>Verified</span>
+																	<span>Registered</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>PAN &amp; Aadhaar</span><strong>Digital</strong></div>
+																	<div class="cap-vis__chip"><span>Allotment &amp; NOC</span><strong>Generated</strong></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "post-sales" && idx === 1 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Demand &amp; Milestones</span>
+																	<span class="cap-vis__pill">CLP / Time-Linked</span>
+																</div>
+																<div class="cap-vis__flow">
+																	<div class="cap-vis__step"><span>Itemized Demand Letters &amp; Receipts</span><small>Triggered via WhatsApp &amp; email</small></div>
+																	<div class="cap-vis__step"><span>Real-Time Unit Ledger</span><small>Received, overdue &amp; GST/TDS</small></div>
+																</div>
+															</div>
+														)}
+
+														{slug === "post-sales" && idx === 2 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Snagging &amp; Defects</span>
+																	<span class="cap-vis__pill">SLA Tracked</span>
+																</div>
+																<div class="cap-vis__stages">
+																	<span>Open</span>
+																	<span>In Progress</span>
+																	<span>Fixed</span>
+																	<span>Buyer Verified</span>
+																</div>
+															</div>
+														)}
+
+														{slug === "post-sales" && idx === 3 && (
+															<div class="cap-vis">
+																<div class="cap-vis__top">
+																	<span class="cap-vis__label">Handover &amp; Possession</span>
+																	<span class="cap-vis__pill cap-vis__pill--ok">Signed Off</span>
+																</div>
+																<div class="cap-vis__grid2">
+																	<div class="cap-vis__chip"><span>Final Dues</span><strong>Cleared</strong></div>
+																	<div class="cap-vis__chip"><span>Registration</span><strong>Complete</strong></div>
+																	<div class="cap-vis__chip"><span>Utility Meters</span><strong>Ready</strong></div>
+																	<div class="cap-vis__chip"><span>Key Handover</span><strong>Timestamped</strong></div>
+																</div>
+															</div>
+														)}
+													</div>
+												</div>
 											</article>
 										);
 									})}
@@ -398,11 +1243,275 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 		color: var(--color-text-secondary);
 	}
 
-	.feature-cap-card {
-		padding: 28px;
+	.cap-zigzag {
+		display: grid;
+		gap: clamp(28px, 4vw, 44px);
+		padding-bottom: 24px;
+	}
+
+	.cap-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(24px, 4vw, 48px);
+		align-items: center;
+		padding: clamp(24px, 3.2vw, 38px);
+		background: var(--color-header-bg, #ffffff);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+	}
+
+	@media (min-width: 761px) {
+		.cap-row {
+			position: sticky;
+			top: calc(92px + var(--stack-i, 0) * 18px);
+			z-index: calc(10 + var(--stack-i, 0));
+			transform-origin: top center;
+			transform: scale(var(--stack-scale, 1));
+			filter: brightness(var(--stack-dim, 1));
+			box-shadow:
+				0 24px 56px -18px rgb(15 23 42 / 0.16),
+				0 8px 20px -10px rgb(59 102 245 / 0.12),
+				inset 0 1px 0 rgb(255 255 255 / 0.85);
+			will-change: transform, filter;
+			transition:
+				transform 90ms linear,
+				filter 90ms linear;
+		}
+
+		:global(:root.dark) .cap-row {
+			box-shadow:
+				0 24px 56px -18px rgb(0 0 0 / 0.55),
+				0 8px 20px -10px rgb(59 102 245 / 0.18),
+				inset 0 1px 0 rgb(255 255 255 / 0.1);
+		}
+	}
+
+	.cap-row__copy {
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 12px;
+	}
+
+	.cap-row--flip .cap-row__copy {
+		order: 2;
+	}
+
+	.cap-row--flip .cap-row__visual {
+		order: 1;
+	}
+
+	.cap-row__copy,
+	.cap-row__visual {
+		min-width: 0;
+	}
+
+	.cap-vis-card {
+		min-width: 0;
+		padding: 24px;
+		background: linear-gradient(145deg, rgb(255 255 255 / 0.92) 0%, rgb(238 232 255 / 0.84) 100%);
+		border: 1px solid rgb(149 117 248 / 0.24);
+	}
+
+	:global(:root.dark) .cap-vis-card {
+		background: linear-gradient(145deg, rgb(24 34 62 / 0.9) 0%, rgb(30 24 58 / 0.84) 100%);
+		border-color: rgb(149 117 248 / 0.3);
+	}
+
+	.cap-vis {
+		display: grid;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	.cap-vis__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 12px;
+	}
+
+	.cap-vis__label {
+		font-size: 12.5px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-text-secondary);
+	}
+
+	.cap-vis__pill {
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 11.5px;
+		font-weight: 600;
+		white-space: nowrap;
+		background: rgb(59 102 245 / 0.12);
+		color: #3b66f5;
+	}
+
+	.cap-vis__pill--ok {
+		background: rgb(22 163 74 / 0.12);
+		color: #15803d;
+	}
+
+	:global(:root.dark) .cap-vis__pill--ok {
+		color: #86efac;
+	}
+
+	.cap-vis__grid2 {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.cap-vis__chip {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px 8px;
+		min-width: 0;
+		padding: 12px 14px;
+		border-radius: 12px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		font-size: 13px;
+		color: var(--color-text-secondary);
+	}
+
+	.cap-vis__chip strong {
+		font-size: 11.5px;
+		font-weight: 600;
+		color: #3b66f5;
+	}
+
+	.cap-vis__flow {
+		display: grid;
+		gap: 10px;
+	}
+
+	.cap-vis__step {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		padding: 12px 14px;
+		border-radius: 12px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.cap-vis__step span {
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.cap-vis__step small {
+		font-size: 12px;
+		color: var(--color-muted);
+	}
+
+	.cap-vis__bars {
+		display: grid;
+		gap: 10px;
+		padding: 14px;
+		border-radius: 12px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.cap-vis__bar-row {
+		display: grid;
+		grid-template-columns: 48px minmax(0, 1fr) 54px;
+		align-items: center;
+		gap: 10px;
+		font-size: 12.5px;
+		color: var(--color-text-secondary);
+	}
+
+	.cap-vis__bar-row div {
+		height: 8px;
+		border-radius: 999px;
+		background: var(--color-sunken);
+		overflow: hidden;
+	}
+
+	.cap-vis__bar-row i {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: linear-gradient(90deg, #3b66f5, #9575f8);
+	}
+
+	.cap-vis__bar-row strong {
+		text-align: right;
+		font-size: 11.5px;
+		color: #3b66f5;
+	}
+
+	.cap-vis__stages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.cap-vis__stages span {
+		padding: 8px 12px;
+		border-radius: 10px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		font-size: 12.5px;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+	}
+
+	.cap-vis__matrix {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.cap-vis__matrix span {
+		padding: 10px 12px;
+		border-radius: 10px;
+		font-size: 12.5px;
+		font-weight: 600;
+		border: 1px solid var(--color-border);
+	}
+
+	.u-avail { background: rgb(22 163 74 / 0.1); color: #15803d; }
+	.u-hold { background: rgb(245 158 11 / 0.14); color: #b45309; }
+	.u-booked { background: rgb(59 102 245 / 0.12); color: #3b66f5; }
+	.u-allot { background: rgb(149 117 248 / 0.14); color: #6d28d9; }
+
+	:global(:root.dark) .u-avail { color: #86efac; }
+	:global(:root.dark) .u-hold { color: #fcd34d; }
+	:global(:root.dark) .u-allot { color: #c4b5fd; }
+
+	@media (max-width: 900px) {
+		.cap-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.cap-row--flip .cap-row__copy,
+		.cap-row--flip .cap-row__visual {
+			order: unset;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.cap-row {
+			padding: 20px 16px;
+		}
+
+		.cap-vis-card {
+			padding: 16px;
+		}
+
+		.cap-vis__grid2,
+		.cap-vis__matrix {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	.feature-cap-card__intro {
@@ -507,4 +1616,627 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+
+	/* Marketing Automation Interactive Problem Stage */
+	.ma-problem {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: clamp(24px, 4vw, 48px);
+		align-items: center;
+	}
+
+	.ma-problem__list {
+		display: grid;
+		gap: 10px;
+	}
+
+	.ma-problem__row {
+		position: relative;
+		width: 100%;
+		text-align: left;
+		padding: 18px 20px;
+		border-radius: 16px;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		opacity: 0.78;
+		cursor: pointer;
+		transition:
+			opacity var(--transition-fast),
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast),
+			transform var(--transition-fast),
+			background-color var(--transition-fast);
+	}
+
+	.ma-problem__row:hover {
+		opacity: 1;
+		border-color: var(--color-border-strong);
+	}
+
+	.ma-problem__row.is-active {
+		opacity: 1;
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card);
+	}
+
+	.ma-problem__head {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.ma-problem__num {
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		min-width: 34px;
+		height: 34px;
+		padding-inline: 8px;
+		border-radius: 10px;
+		background: rgb(59 102 245 / 0.12);
+		color: #3b66f5;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		transition:
+			background-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.ma-problem__row.is-active .ma-problem__num {
+		background: #3b66f5;
+		color: #ffffff;
+	}
+
+	.ma-problem__title {
+		font-family: var(--font-heading);
+		font-size: 18px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		color: var(--color-text);
+	}
+
+	.ma-problem__desc {
+		display: none;
+		margin: 12px 0 0 48px;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.ma-problem__row.is-active .ma-problem__desc {
+		display: block;
+	}
+
+	.ma-stage-card {
+		padding: clamp(22px, 3vw, 32px);
+		min-height: 330px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 22px;
+		background: linear-gradient(145deg, rgb(255 255 255 / 0.94) 0%, rgb(238 232 255 / 0.88) 100%);
+		border: 1px solid rgb(149 117 248 / 0.28);
+		box-shadow:
+			0 20px 44px -18px rgb(59 102 245 / 0.18),
+			inset 0 1px 0 rgb(255 255 255 / 0.9);
+		backdrop-filter: blur(18px);
+		-webkit-backdrop-filter: blur(18px);
+	}
+
+	:global(:root.dark) .ma-stage-card {
+		background: linear-gradient(145deg, rgb(24 34 62 / 0.92) 0%, rgb(30 24 58 / 0.86) 100%);
+		border-color: rgb(149 117 248 / 0.32);
+		box-shadow: 0 20px 44px -18px rgb(0 0 0 / 0.5);
+	}
+
+	.ma-stage-chrome {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding-bottom: 14px;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.ma-stage-dots {
+		display: flex;
+		gap: 5px;
+	}
+
+	.ma-stage-dots span {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--color-border-strong);
+	}
+
+	.ma-stage-chrome-title {
+		font-size: 12.5px;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.ma-stage-pips {
+		margin-inline-start: auto;
+		display: flex;
+		gap: 5px;
+	}
+
+	.ma-stage-pip {
+		width: 14px;
+		height: 4px;
+		border-radius: 999px;
+		background: var(--color-border);
+		transition:
+			width var(--transition-fast),
+			background-color var(--transition-fast);
+	}
+
+	.ma-stage-pip.is-active {
+		width: 24px;
+		background: #3b66f5;
+	}
+
+	.ma-stage-panel[hidden] {
+		display: none;
+	}
+
+	.ma-stage-panel {
+		display: grid;
+		gap: 18px;
+		margin-block: auto;
+		animation: ma-panel-in 260ms var(--ease-out);
+	}
+
+	@keyframes ma-panel-in {
+		from {
+			opacity: 0;
+			translate: 0 6px;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+
+	.ma-stage-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.ma-stage-badge {
+		display: inline-grid;
+		place-items: center;
+		padding: 3px 9px;
+		border-radius: 8px;
+		background: rgb(59 102 245 / 0.14);
+		color: #3b66f5;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	.ma-stage-label {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	.ma-stage-chip {
+		margin-inline-start: auto;
+		padding: 4px 10px;
+		border-radius: 999px;
+		background: rgb(59 102 245 / 0.1);
+		color: #3b66f5;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.ma-split-metric {
+		display: grid;
+		gap: 14px;
+	}
+
+	.ma-metric-top {
+		padding: 18px 20px;
+		border-radius: 14px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.ma-metric-kicker {
+		display: block;
+		font-size: 12px;
+		color: var(--color-muted);
+		margin-bottom: 2px;
+	}
+
+	.ma-metric-val {
+		font-family: var(--font-display);
+		font-size: 28px;
+		line-height: 1.1;
+		color: var(--color-text);
+	}
+
+	.ma-metric-pill {
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.ma-metric-pill--ok {
+		background: rgb(22 163 74 / 0.12);
+		color: #15803d;
+	}
+
+	:global(:root.dark) .ma-metric-pill--ok {
+		color: #86efac;
+	}
+
+	.ma-warn-pill {
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 12px;
+		font-weight: 600;
+		background: rgb(245 158 11 / 0.14);
+		color: #b45309;
+	}
+
+	:global(:root.dark) .ma-warn-pill {
+		color: #fcd34d;
+	}
+
+	.ma-metric-bar-wrap {
+		padding: 18px 20px;
+		border-radius: 14px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		display: grid;
+		gap: 10px;
+	}
+
+	.ma-metric-bar-head {
+		display: flex;
+		justify-content: space-between;
+		font-size: 14px;
+		color: var(--color-text-secondary);
+	}
+
+	.ma-metric-track {
+		height: 12px;
+		border-radius: 999px;
+		background: var(--color-sunken);
+		overflow: hidden;
+	}
+
+	.ma-metric-fill {
+		height: 100%;
+		border-radius: 999px;
+		background: linear-gradient(90deg, #94a3b8 0%, #64748b 100%);
+	}
+
+	.ma-metric-foot {
+		display: flex;
+		justify-content: space-between;
+		font-size: 12px;
+		color: var(--color-muted);
+	}
+
+	.ma-timeline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+		padding: 20px 14px;
+		border-radius: 16px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.ma-timeline-node {
+		display: grid;
+		justify-items: center;
+		gap: 10px;
+		text-align: center;
+		font-size: 12.5px;
+		font-weight: 500;
+		color: var(--color-text-secondary);
+		flex: 1;
+	}
+
+	.ma-timeline-dot {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: #3b66f5;
+		box-shadow: 0 0 0 5px rgb(59 102 245 / 0.16);
+	}
+
+	.ma-timeline-gap {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		flex: none;
+		margin-bottom: 26px;
+	}
+
+	.ma-gap-line {
+		width: 12px;
+		border-top: 2px dashed var(--color-border-strong);
+	}
+
+	.ma-gap-mark {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		font-size: 11px;
+		font-weight: 700;
+		color: var(--color-muted);
+		background: var(--color-sunken);
+	}
+
+	.ma-timeline-footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 12px 16px;
+		border-radius: 12px;
+		background: var(--color-sunken);
+		font-size: 12.5px;
+		color: var(--color-text-secondary);
+	}
+
+	.ma-timeline-miss {
+		color: var(--color-muted);
+	}
+
+	.ma-stalled-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		width: fit-content;
+		padding: 6px 13px;
+		border-radius: 999px;
+		background: rgb(245 158 11 / 0.14);
+		color: #b45309;
+		font-size: 12.5px;
+		font-weight: 600;
+	}
+
+	.ma-stalled-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #d97706;
+	}
+
+	:global(:root.dark) .ma-stalled-tag {
+		color: #fcd34d;
+	}
+
+	.ma-source-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.ma-source-pill {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 12px 14px;
+		border-radius: 12px;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		font-size: 13.5px;
+		font-weight: 500;
+		color: var(--color-text-secondary);
+	}
+
+	.ma-source-status {
+		padding: 2px 7px;
+		border-radius: 6px;
+		background: var(--color-sunken);
+		color: var(--color-muted);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.ma-reengage {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		padding: 14px 0;
+	}
+
+	.ma-crm-stack {
+		position: relative;
+		flex: 1;
+	}
+
+	.ma-crm-layer {
+		border-radius: 14px;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.ma-crm-layer--back2 {
+		position: absolute;
+		inset: -12px 12px 12px -12px;
+		opacity: 0.3;
+	}
+
+	.ma-crm-layer--back {
+		position: absolute;
+		inset: -6px 6px 6px -6px;
+		opacity: 0.55;
+	}
+
+	.ma-crm-layer--front {
+		position: relative;
+		padding: 16px;
+		display: grid;
+		gap: 4px;
+		text-align: center;
+	}
+
+	.ma-crm-kicker,
+	.ma-ad-kicker {
+		font-size: 11px;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--color-muted);
+	}
+
+	.ma-crm-layer--front strong {
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--color-text-secondary);
+	}
+
+	.ma-loop-arrow {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: rgb(59 102 245 / 0.12);
+		color: #3b66f5;
+		font-size: 18px;
+	}
+
+	.ma-ad-spend {
+		flex: 1;
+		padding: 16px;
+		border-radius: 14px;
+		background: rgb(59 102 245 / 0.1);
+		border: 1px solid rgb(59 102 245 / 0.3);
+		display: grid;
+		gap: 4px;
+		text-align: center;
+	}
+
+	.ma-ad-spend strong {
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	@media (max-width: 960px) {
+		.ma-problem {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 520px) {
+		.ma-source-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 </style>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-ma-problem]").forEach((root) => {
+		const rows = Array.from(root.querySelectorAll<HTMLButtonElement>(".ma-problem__row"));
+		const panels = Array.from(root.querySelectorAll<HTMLElement>(".ma-stage-panel"));
+		const pips = Array.from(root.querySelectorAll<HTMLElement>(".ma-stage-pip"));
+		if (rows.length === 0 || panels.length === 0) return;
+
+		let activeIdx = 0;
+		let paused = false;
+
+		const activate = (idx: number) => {
+			activeIdx = idx;
+			rows.forEach((row, i) => {
+				const isActive = i === idx;
+				row.classList.toggle("is-active", isActive);
+				row.setAttribute("aria-expanded", String(isActive));
+			});
+			panels.forEach((panel, i) => {
+				const isActive = i === idx;
+				panel.classList.toggle("is-active", isActive);
+				panel.hidden = !isActive;
+			});
+			pips.forEach((pip, i) => {
+				pip.classList.toggle("is-active", i === idx);
+			});
+		};
+
+		rows.forEach((row, idx) => {
+			row.addEventListener("click", () => {
+				paused = true;
+				activate(idx);
+			});
+		});
+
+		root.addEventListener("mouseenter", () => {
+			paused = true;
+		});
+		root.addEventListener("mouseleave", () => {
+			paused = false;
+		});
+
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			window.setInterval(() => {
+				if (paused) return;
+				activate((activeIdx + 1) % rows.length);
+			}, 4500);
+		}
+	});
+
+	// 3D depth scaling as sticky capability cards stack over each other
+	const capRows = Array.from(document.querySelectorAll<HTMLElement>(".cap-zigzag .cap-row"));
+	if (capRows.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		let rafPending = false;
+
+		const updateStackDepth = () => {
+			rafPending = false;
+			if (window.innerWidth <= 760) {
+				capRows.forEach((row) => {
+					row.style.removeProperty("--stack-scale");
+					row.style.removeProperty("--stack-dim");
+				});
+				return;
+			}
+
+			for (let i = 0; i < capRows.length; i++) {
+				const row = capRows[i];
+				const next = capRows[i + 1];
+				if (!next) {
+					row.style.setProperty("--stack-scale", "1");
+					row.style.setProperty("--stack-dim", "1");
+					continue;
+				}
+				const nextStickyTop = 92 + (i + 1) * 18;
+				const nextTop = next.getBoundingClientRect().top;
+				const overlap = Math.max(0, Math.min(1, 1 - (nextTop - nextStickyTop) / 260));
+				const scale = 1 - overlap * 0.045;
+				const dim = 1 - overlap * 0.05;
+				row.style.setProperty("--stack-scale", scale.toFixed(4));
+				row.style.setProperty("--stack-dim", dim.toFixed(4));
+			}
+		};
+
+		const onScroll = () => {
+			if (rafPending) return;
+			rafPending = true;
+			window.requestAnimationFrame(updateStackDepth);
+		};
+
+		updateStackDepth();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll, { passive: true });
+	}
+</script>
