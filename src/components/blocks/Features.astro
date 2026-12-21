@@ -33,21 +33,9 @@ const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide
 		{ name: "Property Portals & Website Forms" },
 	],
 	"Enterprise & CRM Ecosystem": [
-		{ name: "SAP", logo: "/logos/sap.svg", wide: true },
-		{ name: "Salesforce", logo: "/logos/salesforce.png", wide: true },
-		{ name: "Zoho", logo: "/logos/zoho.svg", wide: true },
+		{ name: "Zoho Mail", logo: "/logos/zoho.svg", wide: true },
 	],
-	"PropTech Partner Integrations": [
-		{ name: "CRE Matrix", logo: "/logos/cre-matrix.png", wide: true },
-		{ name: "FloorTap", logo: "/logos/floortap.png", wide: true },
-		{ name: "PropVR", logo: "/logos/propvr.png", wide: true },
-		{ name: "HomeCapital", logo: "/logos/homecapital.png", wide: true },
-		{
-			name: "The Phygital Studio",
-			logo: "/logos/the-phygital-studio.png",
-			wide: true,
-		},
-	],
+	"PropTech Partner Integrations": [],
 };
 
 const iconMap: Record<string, string> = {
@@ -247,6 +235,9 @@ const iconMap: Record<string, string> = {
 			{
 				features.map((feature, idx) => {
 					const title = isProblem ? feature.title.replace(/^\d+\.\s*/, "") : feature.title;
+					if (isIntegrations && integrationLogos[feature.title]?.length === 0) {
+						return null;
+					}
 					const points = isProblem
 						? feature.description.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
 						: [];

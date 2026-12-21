@@ -993,11 +993,6 @@
 				},
 				{
 					"type": "custom",
-					"label": "About",
-					"url": "/about"
-				},
-				{
-					"type": "custom",
 					"label": "Book a Free Demo",
 					"url": "/demo",
 					"cssClasses": "button"
@@ -1315,12 +1310,7 @@
 								{
 									"icon": "cloud",
 									"title": "Enterprise & CRM Ecosystem",
-									"description": "SAP, Salesforce, Zoho"
-								},
-								{
-									"icon": "building",
-									"title": "PropTech Partner Integrations",
-									"description": "CRE Matrix, FloorTap, PropVR, HomeCapital, The Phygital Studio"
+									"description": "Zoho Mail"
 								}
 							]
 						},

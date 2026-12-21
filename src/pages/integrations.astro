@@ -1,0 +1,989 @@
+---
+import { Icon } from "astro-iconset/components";
+import FAQ from "../components/blocks/FAQ.astro";
+import Base from "../layouts/Base.astro";
+
+const title = "Integrations | Real Estate Software";
+const description =
+	"Connect Real Estate Software with Exotel, MCUBE, WhatsApp Business API, Meta Lead Ads, Google Ads, SMS gateways, and email providers. Zero third-party middleware fees.";
+
+const faqBlock = {
+	_type: "marketing_faq" as const,
+	_version: 1 as const,
+	_key: "integrations-faq",
+	anchor_id: "faq",
+	eyebrow: "FAQ",
+	headline: "Frequently Asked Questions",
+	subheadline:
+		"Everything you need to know about connecting your telephony, messaging, and ad accounts.",
+	items: [
+		{
+			question: "How long does onboarding and integration setup take?",
+			answer:
+				"Onboarding typically takes just a few days and includes dedicated setup support along with Excel data migration and inventory/listings configuration.",
+		},
+		{
+			question: "Are there any hidden BSP markups on WhatsApp messages?",
+			answer:
+				"No. Because we connect directly to the Meta WhatsApp Cloud API with no BSP in between, there are no hidden per-message WhatsApp API markups.",
+		},
+		{
+			question: "Do I need Zapier or Make to capture leads from Facebook, Instagram, or Google Ads?",
+			answer:
+				"No. All Meta Lead Ads, Meta Conversions API, and Google Ads integrations are native and plug-and-play with zero third-party middleware fees.",
+		},
+		{
+			question: "Can I connect custom landing page forms?",
+			answer:
+				"Yes. You can send leads from any website or landing page form using our rate-limited public lead capture endpoint and a capture key generated inside the CRM.",
+		},
+	],
+};
+
+const comingSoonGroups = [
+	{
+		category: "Property Portals",
+		icon: "ph:buildings",
+		items: ["99acres", "MagicBricks", "Housing.com"],
+	},
+	{
+		category: "Ad & AI Platforms",
+		icon: "ph:sparkle",
+		items: ["LinkedIn Lead Gen", "Vi", "Persona AI"],
+	},
+];
+---
+
+<Base title={title} description={description}>
+	<section class="container section int-hero">
+		<div class="int-hero__inner">
+			<span class="eyebrow">Integrations</span>
+			<h1 class="display int-hero__title">Connects With Your Real Estate &amp; Marketing Stack</h1>
+			<p class="lead int-hero__sub">
+				Direct, plug-and-play integrations built for Indian real estate teams. Enjoy zero
+				third-party middleware fees, real-time lead sync, and closed-loop revenue attribution.
+			</p>
+			<div class="actions int-hero__actions">
+				<a href="/demo" class="btn btn-primary btn-lg">
+					<span>Book a Free Demo</span>
+					<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+				</a>
+				<a href="/#platform" class="btn btn-secondary btn-lg">
+					<span>Explore Platform</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="communication-telephony" class="container section">
+		<div class="section-header">
+			<h2 class="section-headline">Communication &amp; Telephony</h2>
+			<p class="section-subheadline">
+				Cloud calling, direct WhatsApp Cloud API, SMS gateways, and email infrastructure built
+				straight into your CRM workflows.
+			</p>
+		</div>
+
+		<div class="int-grid">
+			<article class="card card--lift int-card int-card--wide">
+				<div class="int-card__head">
+					<div class="int-logo-box int-logo-box--wide">
+						<img
+							src="/logos/exotel.png"
+							alt="Exotel (Cloud Telephony & Call Recording)"
+							title="Exotel (Cloud Telephony & Call Recording)"
+							width="112"
+							height="32"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<div>
+						<h3 class="int-card__title">Exotel (Cloud Telephony &amp; Call Recording)</h3>
+					</div>
+				</div>
+				<ul class="int-list int-list--cols-2">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Exotel API v3 Connector:</strong> Direct, plug-and-play integration for
+							sub-second call dispatches and hardware-free calling infrastructure.
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Two-Legged Outbound Call Bridging:</strong> Sales and pre-sales reps
+							initiate calls with one click from any CRM lead card. The system dials the agent
+							first and bridges to the buyer via official project virtual numbers
+							(<strong>ExoPhones</strong>).
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Virtual DID Management &amp; Number Masking:</strong> Protects personal phone
+							numbers for both agents and buyers while displaying the official project brand caller
+							ID.
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Encrypted Call Recording &amp; Playback:</strong> Every call is automatically
+							recorded, securely proxied, and attached to the lead timeline. Call analysis includes
+							an in-browser audio player with <code>1x</code>, <code>1.25x</code>, <code>1.5x</code>,
+							and <code>2x</code> playback speeds.
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Bidirectional Status Callbacks &amp; Credit Accounting:</strong> Automated
+							status callbacks with atomic per-second telephony credit tracking.
+						</div>
+					</li>
+				</ul>
+			</article>
+
+			<article class="card card--lift int-card">
+				<div class="int-card__head">
+					<div class="int-logo-box">
+						<img
+							src="/logos/whatsapp-business.png"
+							alt="WhatsApp Business API"
+							title="WhatsApp Business API"
+							width="32"
+							height="32"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<div>
+						<h3 class="int-card__title">WhatsApp Business API</h3>
+					</div>
+				</div>
+				<ul class="int-list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Direct Meta Cloud API Connection:</strong> Official integration directly with
+							Meta WhatsApp Cloud API with no BSP in between and no hidden per-message WhatsApp API
+							markups.
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Two-Way Lead Conversations:</strong> Chat with leads, send approved templates,
+							and capture new leads straight inside the CRM.
+						</div>
+					</li>
+				</ul>
+			</article>
+
+			<article class="card card--lift int-card">
+				<div class="int-card__head">
+					<span class="icon-tile" aria-hidden="true">
+						<Icon name="ph:envelope" />
+					</span>
+					<div>
+						<h3 class="int-card__title">Email Providers</h3>
+					</div>
+				</div>
+				<p class="int-card__lead">
+					Send automated campaigns, follow-ups, and updates through your existing email
+					infrastructure:
+				</p>
+				<ul class="int-list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Workspace Suites:</strong> Gmail / Google Workspace, Microsoft 365 / Outlook,
+							and Zoho Mail.
+						</div>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Transactional Email Services:</strong> Amazon SES, SendGrid, Mailgun, and
+							Brevo.
+						</div>
+					</li>
+				</ul>
+				<div class="int-provider-pills" aria-label="Supported email providers">
+					<span class="int-pill">
+						<img
+							src="/logos/zoho.svg"
+							alt="Zoho Mail"
+							title="Zoho Mail"
+							width="20"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Zoho Mail</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="/logos/google-workspace.png"
+							alt="Google Workspace"
+							title="Google Workspace"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Google Workspace</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="/logos/microsoft-365.svg"
+							alt="Microsoft 365"
+							title="Microsoft 365"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Microsoft 365</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="/logos/amazon-ses.svg"
+							alt="Amazon SES"
+							title="Amazon SES"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Amazon SES</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="/logos/sendgrid.svg"
+							alt="SendGrid"
+							title="SendGrid"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>SendGrid</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="https://cdn.simpleicons.org/mailgun/F06B66"
+							alt="Mailgun"
+							title="Mailgun"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Mailgun</span>
+					</span>
+					<span class="int-pill">
+						<img
+							src="https://cdn.simpleicons.org/brevo/0B996E"
+							alt="Brevo"
+							title="Brevo"
+							width="16"
+							height="16"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span>Brevo</span>
+					</span>
+				</div>
+			</article>
+
+			<article class="card card--lift int-card">
+				<div class="int-card__head">
+					<div class="int-logo-box int-logo-box--wide">
+						<img
+							src="/logos/mcube.png"
+							alt="MCUBE (Cloud Telephony)"
+							title="MCUBE (Cloud Telephony)"
+							width="112"
+							height="27"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+					<div>
+						<h3 class="int-card__title">MCUBE (Cloud Telephony)</h3>
+					</div>
+				</div>
+				<ul class="int-list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Multi-Carrier Redundancy:</strong> Pair MCUBE alongside Exotel for isolated
+							project configurations, independent credit ledgers, and reliable cloud calling
+							coverage.
+						</div>
+					</li>
+				</ul>
+			</article>
+
+			<article class="card card--lift int-card">
+				<div class="int-card__head">
+					<span class="icon-tile" aria-hidden="true">
+						<Icon name="ph:chat-circle" />
+					</span>
+					<div>
+						<h3 class="int-card__title">SMS Gateways (MSG91 &amp; Textlocal)</h3>
+					</div>
+				</div>
+				<ul class="int-list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<div>
+							<strong>Instant Lead Notifications:</strong> Connect MSG91 or Textlocal for automated
+							SMS follow-ups, site visit reminders, and booking alerts directly from your CRM
+							workflows.
+						</div>
+					</li>
+				</ul>
+			</article>
+		</div>
+	</section>
+
+	<section id="marketing-lead-generation" class="sheet sheet--sunken sheet-section">
+		<div class="container sheet-body">
+			<div class="section-header">
+				<h2 class="section-headline">Marketing &amp; Lead Generation</h2>
+				<p class="section-subheadline">
+					Native ad connectors and public lead capture endpoints with zero middleware fees.
+				</p>
+			</div>
+
+			<div class="int-mkt-switcher" data-mkt-switcher>
+				<div class="int-mkt-tabs" role="tablist" aria-label="Marketing & Lead Generation channels">
+					<button
+						type="button"
+						class="card int-mkt-tab is-active"
+						role="tab"
+						aria-selected="true"
+						aria-controls="mkt-panel-meta"
+						id="mkt-tab-meta"
+						data-mkt-tab="meta"
+					>
+						<div class="int-logo-box">
+							<img
+								src="https://cdn.simpleicons.org/meta/0081FB"
+								alt="Facebook & Instagram Lead Ads (Meta)"
+								title="Facebook & Instagram Lead Ads (Meta)"
+								width="32"
+								height="32"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div class="int-mkt-tab__meta">
+							<span class="int-mkt-tab__title">Facebook &amp; Instagram Lead Ads (Meta)</span>
+							<span class="int-mkt-tab__sub">Instant forms &amp; Meta CAPI</span>
+						</div>
+					</button>
+
+					<button
+						type="button"
+						class="card int-mkt-tab"
+						role="tab"
+						aria-selected="false"
+						aria-controls="mkt-panel-google"
+						id="mkt-tab-google"
+						data-mkt-tab="google"
+					>
+						<div class="int-logo-box int-logo-box--wide">
+							<img
+								src="/logos/google-ads.png"
+								alt="Google Ads & Offline Conversions"
+								title="Google Ads & Offline Conversions"
+								width="112"
+								height="32"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div class="int-mkt-tab__meta">
+							<span class="int-mkt-tab__title">Google Ads &amp; Offline Conversions</span>
+							<span class="int-mkt-tab__sub">GCLID &amp; smart bidding feedback</span>
+						</div>
+					</button>
+
+					<button
+						type="button"
+						class="card int-mkt-tab"
+						role="tab"
+						aria-selected="false"
+						aria-controls="mkt-panel-forms"
+						id="mkt-tab-forms"
+						data-mkt-tab="forms"
+					>
+						<span class="icon-tile" aria-hidden="true">
+							<Icon name="ph:code" />
+						</span>
+						<div class="int-mkt-tab__meta">
+							<span class="int-mkt-tab__title">Website &amp; Landing Page Forms</span>
+							<span class="int-mkt-tab__sub">Public lead capture endpoint</span>
+						</div>
+					</button>
+				</div>
+
+				<div class="int-mkt-panels">
+					<article
+						class="card int-card int-mkt-panel is-active"
+						role="tabpanel"
+						id="mkt-panel-meta"
+						aria-labelledby="mkt-tab-meta"
+						data-mkt-panel="meta"
+					>
+						<div class="int-card__head">
+							<div class="int-logo-box">
+								<img
+									src="https://cdn.simpleicons.org/meta/0081FB"
+									alt="Facebook & Instagram Lead Ads (Meta)"
+									title="Facebook & Instagram Lead Ads (Meta)"
+									width="32"
+									height="32"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div>
+								<h3 class="int-card__title">Facebook &amp; Instagram Lead Ads (Meta)</h3>
+							</div>
+						</div>
+						<ul class="int-list int-list--cols-2">
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Direct Plug-and-Play Connector:</strong> Sub-second, real-time lead
+									ingestion from Facebook and Instagram instant lead forms straight into the CRM
+									with <strong>zero third-party middleware fees</strong>.
+								</div>
+							</li>
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>One-Click OAuth &amp; Campaign Spend:</strong> Auto-discovery for Meta
+									Pages and Ad Accounts, plus direct campaign spend tracking.
+								</div>
+							</li>
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Visual Field Mapping:</strong> Drag-and-drop mapping from ad form
+									questions to CRM fields.
+								</div>
+							</li>
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Real-Time Rep Alerts &amp; Routing:</strong> Instant push alerts (SSE)
+									and automated round-robin distribution to eliminate speed-to-first-touch delays.
+								</div>
+							</li>
+							<li class="int-list__item--span">
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Meta Conversions API (CAPI) Included:</strong> Live, organization-level
+									dataset syncing down-funnel events back to Meta: <code>Lead</code>,
+									<code>QualifiedLead</code>, <code>Schedule</code> (site visit), and
+									<code>Purchase</code> (booking value).
+								</div>
+							</li>
+						</ul>
+					</article>
+
+					<article
+						class="card int-card int-mkt-panel"
+						role="tabpanel"
+						id="mkt-panel-google"
+						aria-labelledby="mkt-tab-google"
+						data-mkt-panel="google"
+						hidden
+					>
+						<div class="int-card__head">
+							<div class="int-logo-box int-logo-box--wide">
+								<img
+									src="/logos/google-ads.png"
+									alt="Google Ads & Offline Conversions"
+									title="Google Ads & Offline Conversions"
+									width="112"
+									height="32"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+							<div>
+								<h3 class="int-card__title">Google Ads &amp; Offline Conversions</h3>
+							</div>
+						</div>
+						<ul class="int-list int-list--cols-3">
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Direct Closed-Loop Integration:</strong> Connects Google Search
+									campaigns and Lead Form Extensions directly to the CRM with{" "}
+									<strong>zero third-party middleware fees</strong>.
+								</div>
+							</li>
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Full Attribution &amp; Spend Capture:</strong> Automatically ingests Google
+									Lead Form Webhooks along with <strong>GCLID</strong>, campaign details, ad groups,
+									search query data, and campaign spend.
+								</div>
+							</li>
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Offline Conversion Feedback:</strong> Feeds qualified site visits,
+									bookings, and down-funnel milestones back into Google's smart bidding algorithms to
+									optimize campaign ROI.
+								</div>
+							</li>
+						</ul>
+					</article>
+
+					<article
+						class="card int-card int-mkt-panel"
+						role="tabpanel"
+						id="mkt-panel-forms"
+						aria-labelledby="mkt-tab-forms"
+						data-mkt-panel="forms"
+						hidden
+					>
+						<div class="int-card__head">
+							<span class="icon-tile" aria-hidden="true">
+								<Icon name="ph:code" />
+							</span>
+							<div>
+								<h3 class="int-card__title">Website &amp; Landing Page Forms</h3>
+							</div>
+						</div>
+						<ul class="int-list">
+							<li>
+								<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+								<div>
+									<strong>Public Lead Capture Endpoint:</strong> Connect custom website and
+									landing-page forms securely using a rate-limited <strong>Capture Key</strong>{" "}
+									generated directly inside your CRM settings under <em>Lead capture keys</em>.
+								</div>
+							</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="coming-soon" class="container section">
+		<div class="section-header">
+			<h2 class="section-headline">Coming Soon</h2>
+			<p class="section-subheadline">
+				We are actively expanding our ecosystem to bring more portals and AI channels directly
+				into your workspace:
+			</p>
+		</div>
+
+		<div class="int-soon-grid">
+			{comingSoonGroups.map((group) => (
+				<article class="card int-card">
+					<div class="int-card__head">
+						<span class="icon-tile" aria-hidden="true">
+							<Icon name={group.icon} />
+						</span>
+						<div>
+							<h3 class="int-card__title">{group.category}</h3>
+						</div>
+					</div>
+					<ul class="int-soon-pills" role="list">
+						{group.items.map((item) => (
+							<li class="int-pill int-pill--soon">
+								<Icon name="ph:clock" aria-hidden="true" />
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<FAQ value={faqBlock} index={0} blockKey="integrations-faq" />
+
+	<section class="sheet sheet--night sheet-section">
+		<div class="container sheet-body int-cta">
+			<div class="int-cta__inner">
+				<h2 class="section-headline int-cta__title">Ready to Connect Your Stack?</h2>
+				<p class="int-cta__sub">
+					See how Real Estate Software unifies your telephony, WhatsApp, email, and ad
+					attribution in one place.
+				</p>
+				<div class="actions int-cta__actions">
+					<a href="/demo" class="btn btn-light btn-lg">
+						<span>Book Your Free Personalized Demo</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	document.querySelectorAll("[data-mkt-switcher]").forEach((root) => {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-mkt-tab]"));
+		const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-mkt-panel]"));
+
+		const activate = (key: string) => {
+			tabs.forEach((tab) => {
+				const active = tab.dataset.mktTab === key;
+				tab.classList.toggle("is-active", active);
+				tab.setAttribute("aria-selected", active ? "true" : "false");
+			});
+			panels.forEach((panel) => {
+				const active = panel.dataset.mktPanel === key;
+				panel.hidden = !active;
+				panel.classList.toggle("is-active", active);
+			});
+		};
+
+		tabs.forEach((tab) => {
+			const key = tab.dataset.mktTab;
+			if (!key) return;
+			tab.addEventListener("pointerenter", () => activate(key));
+			tab.addEventListener("focus", () => activate(key));
+			tab.addEventListener("click", () => activate(key));
+		});
+	});
+</script>
+
+<style>
+	.int-hero {
+		padding-block-start: clamp(32px, 5vw, 56px);
+	}
+
+	.int-hero__inner {
+		max-width: 78ch;
+	}
+
+	.int-hero__title {
+		margin-block-start: 16px;
+		max-width: 18ch;
+	}
+
+	.int-hero__sub {
+		margin-block-start: 20px;
+		max-width: 62ch;
+	}
+
+	.int-hero__actions {
+		margin-block-start: 28px;
+	}
+
+	.int-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+		align-items: stretch;
+	}
+
+	.int-card {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: clamp(24px, 3vw, 32px);
+		height: 100%;
+	}
+
+	.int-card--wide {
+		grid-column: span 2;
+	}
+
+	.int-card__head {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.int-card__title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-h3);
+		font-weight: var(--font-weight-heading);
+		line-height: 1.3;
+		color: var(--color-text);
+	}
+
+	.int-card__lead {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.int-logo-box {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		height: 44px;
+		padding-inline: 10px;
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		flex-shrink: 0;
+	}
+
+	.int-logo-box img {
+		display: block;
+		max-height: 26px;
+		width: auto;
+		object-fit: contain;
+	}
+
+	.int-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 14px;
+		align-items: start;
+	}
+
+	.int-list--cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 28px;
+	}
+
+	.int-list--cols-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px 24px;
+	}
+
+	.int-list__item--span {
+		grid-column: span 2;
+		padding: 14px 16px;
+		border-radius: var(--radius);
+		background: var(--color-sunken);
+	}
+
+	.int-mkt-switcher {
+		display: grid;
+		gap: 20px;
+	}
+
+	.int-mkt-tabs {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.int-mkt-tab {
+		appearance: none;
+		border: 1px solid var(--color-border);
+		text-align: start;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 18px 20px;
+		opacity: 0.78;
+		transition:
+			opacity var(--transition-base),
+			transform var(--transition-base),
+			box-shadow var(--transition-base),
+			border-color var(--transition-base);
+	}
+
+	.int-mkt-tab:hover,
+	.int-mkt-tab:focus-visible,
+	.int-mkt-tab.is-active {
+		opacity: 1;
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card-hover);
+		transform: translateY(-2px);
+	}
+
+	.int-mkt-tab.is-active {
+		border-color: var(--color-brand);
+	}
+
+	.int-mkt-tab__meta {
+		display: grid;
+		gap: 3px;
+		min-width: 0;
+	}
+
+	.int-mkt-tab__title {
+		font-family: var(--font-heading);
+		font-size: 0.98rem;
+		font-weight: var(--font-weight-heading);
+		line-height: 1.3;
+		color: var(--color-text);
+	}
+
+	.int-mkt-tab__sub {
+		font-size: 0.82rem;
+		color: var(--color-muted);
+	}
+
+	.int-mkt-panel {
+		height: auto;
+	}
+
+	.int-mkt-panel[hidden] {
+		display: none;
+	}
+
+	.int-mkt-panel.is-active {
+		animation: mktPanelIn 0.28s var(--ease-out) both;
+	}
+
+	@keyframes mktPanelIn {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.int-mkt-tab,
+		.int-mkt-panel.is-active {
+			animation: none;
+			transition: none;
+			transform: none;
+		}
+	}
+
+	.int-list li {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 12px;
+		align-items: start;
+		color: var(--color-text-secondary);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.int-list li .tick {
+		margin-block-start: 2px;
+	}
+
+	.int-list strong {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.int-list code {
+		font-size: 0.85em;
+		padding: 2px 6px;
+		border-radius: 6px;
+		background: var(--color-sunken);
+		color: var(--color-text);
+	}
+
+	.int-provider-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-block-start: auto;
+		padding-block-start: 4px;
+	}
+
+	.int-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 12px;
+		border-radius: var(--radius-full);
+		background: var(--color-sunken);
+		color: var(--color-text-secondary);
+		font-size: 0.82rem;
+		font-weight: 500;
+	}
+
+	.int-pill img {
+		height: 16px;
+		width: auto;
+		object-fit: contain;
+	}
+
+	.int-soon-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.int-soon-pills {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.int-pill--soon {
+		padding: 8px 14px;
+		font-size: 0.9rem;
+		color: var(--color-text);
+	}
+
+	.int-pill--soon :global(svg) {
+		width: 15px;
+		height: 15px;
+		color: var(--color-muted);
+		flex-shrink: 0;
+	}
+
+	.int-cta {
+		text-align: center;
+	}
+
+	.int-cta__inner {
+		max-width: 58ch;
+		margin-inline: auto;
+	}
+
+	.int-cta__title {
+		color: var(--color-on-night);
+	}
+
+	.int-cta__sub {
+		margin-block-start: 16px;
+		color: var(--color-on-night-muted);
+		font-size: 1.05rem;
+		line-height: 1.6;
+	}
+
+	.int-cta__actions {
+		margin-block-start: 28px;
+		justify-content: center;
+	}
+
+	@media (max-width: 900px) {
+		.int-grid,
+		.int-soon-grid,
+		.int-mkt-tabs,
+		.int-list--cols-2,
+		.int-list--cols-3 {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.int-card--wide,
+		.int-list__item--span {
+			grid-column: auto;
+		}
+	}
+</style>
