@@ -167,6 +167,7 @@ const wordmarkLength = [...siteTitle].length;
             <img
               src={siteLogo.url}
               alt={siteLogo.alt || siteTitle}
+              title={siteLogo.alt || siteTitle}
               width={siteLogo.width}
               height={siteLogo.height}
               class="nav__logo-img"
@@ -175,7 +176,8 @@ const wordmarkLength = [...siteTitle].length;
             <span class="brand-lockup">
               <img
                 src="/brand/icon-mark-transparent.webp"
-                alt=""
+                alt={siteTitle}
+                title={siteTitle}
                 class="brand-lockup__mark"
                 width="42"
                 height="32"
@@ -342,6 +344,7 @@ const wordmarkLength = [...siteTitle].length;
                 <img
                   src={siteLogo.url}
                   alt={siteLogo.alt || siteTitle}
+                  title={siteLogo.alt || siteTitle}
                   width={siteLogo.width}
                   height={siteLogo.height}
                   class="footer__logo-img"
@@ -350,7 +353,8 @@ const wordmarkLength = [...siteTitle].length;
                 <span class="brand-lockup brand-lockup--footer">
                   <img
                     src="/brand/icon-mark-transparent.webp"
-                    alt=""
+                    alt={siteTitle}
+                    title={siteTitle}
                     class="brand-lockup__mark"
                     width="52"
                     height="40"
