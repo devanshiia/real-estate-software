@@ -39,6 +39,26 @@ const normalizedPage =
 				},
 			}
 		: page;
+const faqBlock = Array.isArray(normalizedPage?.data?.content)
+	? normalizedPage.data.content.find((block) => block._type === "marketing_faq")
+	: undefined;
+const faqSchema =
+	faqBlock && Array.isArray(faqBlock.items) && faqBlock.items.length > 0
+		? {
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				mainEntity: faqBlock.items
+					.filter((item) => item.question && item.answer)
+					.map((item) => ({
+						"@type": "Question",
+						name: item.question,
+						acceptedAnswer: {
+							"@type": "Answer",
+							text: item.answer,
+						},
+					})),
+			}
+		: null;
 ---
 
 <Base
@@ -50,6 +70,7 @@ const normalizedPage =
 	robots={seo?.robots}
 	content={normalizedPage ? { collection: "pages", id: normalizedPage.data.id, slug: normalizedPage.id } : undefined}
 >
+	{faqSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 	{
 		normalizedPage ? (
 			<PageView page={normalizedPage} heading={siteTitle} />

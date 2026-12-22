@@ -93,6 +93,9 @@ const footerColumns = [
   }))
   .filter((column) => column.items.length > 0);
 
+const defaultOgImage = `${Astro.url.origin}/og-image.png`;
+const effectiveImage = image || defaultOgImage;
+
 const pageCtx = createPublicPageContext({
   Astro,
   kind: content ? "content" : "custom",
@@ -101,9 +104,9 @@ const pageCtx = createPublicPageContext({
   pageTitle: pageTitle ?? seoOverride?.title ?? title ?? siteTitle,
   description: effectiveDescription,
   canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
-  image,
+  image: effectiveImage,
   content,
-  seo: { ogImage: image, robots },
+  seo: { ogImage: effectiveImage, robots },
   siteName: siteTitle,
 });
 
@@ -145,6 +148,16 @@ const wordmarkLength = [...siteTitle].length;
       type="application/ld+json"
       set:html={JSON.stringify({
         "@context": "https://schema.org",
+        "@type": "Organization",
+        name: siteTitle,
+        url: Astro.url.origin,
+        logo: `${Astro.url.origin}/brand/icon-mark-transparent.webp`,
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "Real Estate Software",
         applicationCategory: "BusinessApplication",
@@ -161,6 +174,7 @@ const wordmarkLength = [...siteTitle].length;
         },
       })}
     />
+    <slot name="head" />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
     <script is:inline>
