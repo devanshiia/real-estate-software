@@ -989,7 +989,7 @@
 				{
 					"type": "custom",
 					"label": "Book a Free Demo",
-					"url": "/demo",
+					"url": "/contact",
 					"cssClasses": "button"
 				}
 			]
@@ -1043,7 +1043,7 @@
 				{
 					"type": "custom",
 					"label": "Book a Free Demo",
-					"url": "/demo"
+					"url": "/contact"
 				}
 			]
 		}
@@ -1065,7 +1065,7 @@
 							"headline": "AI ==Real Estate CRM Software== for Developers and Brokers in India",
 							"subheadline": "Capture leads, automate WhatsApp and AI voice follow-ups, schedule site visits, manage live inventory, track channel partners, and streamline post-sales handover in one unified platform built for Indian real estate teams.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "See How It Works",
 							"secondary_cta_url": "/#how-it-works"
 						},
@@ -1259,7 +1259,7 @@
 							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Connect your marketing directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
 							"points": "**Instant Ad & Portal Lead Sync:** Zero-delay capture from Google Ads, Meta Lead Ads (Facebook & Instagram), website forms, and property portals.\n**Multi-Channel AI Nurture Flows:** Automated follow-up sequences across WhatsApp, AI voice calls, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Automatically revive old or unresponsive enquiries when new inventory, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See exactly which campaigns, ad sets, and portals generate site visits and closed deals not just raw clicks.",
 							"cta_label": "Explore Marketing & Lead Automation",
-							"cta_url": "/demo"
+							"cta_url": "/contact"
 						},
 						{
 							"_type": "marketing_split",
@@ -1271,7 +1271,7 @@
 							"body": "Buyers enquire late at night, during lunch breaks, and over weekends. Our inbuilt conversational AI across WhatsApp and Voice ensures no buyer ever waits in a queue.",
 							"points": "**Natural Conversations on WhatsApp & Voice:** Engages inbound and outbound enquiries naturally, answers project FAQs, and shares brochures or floor plans instantly.\n**Structured Requirement Capture:** Automatically logs budget, preferred location, unit configuration, and purchase timeline directly into the CRM fields.\n**Direct Calendar & Visit Scheduling:** Checks rep availability, books the site visit, and triggers automated WhatsApp confirmations and reminders.\n**Context-Rich Agent Handoff:** When a buyer is ready to speak with a human or arrives on site, your sales rep gets the full chat transcript, call summary, and requirement card.",
 							"cta_label": "Book a Live AI Demo",
-							"cta_url": "/demo"
+							"cta_url": "/contact"
 						},
 						{
 							"_type": "marketing_features",
@@ -1362,7 +1362,7 @@
 							"headline": "Ready to Bring Your Entire Real Estate Sales Cycle Into One Platform?",
 							"body": "Stop losing buyers between spreadsheets, portals, and disconnected apps. Book a personalized walkthrough to see how **Real Estate Software** automates follow-ups, increases site visits, and simplifies closings for your team.",
 							"primary_cta_label": "Book Your Free Personalized Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"micro_copy": "Live product walkthrough tailored to your workflow • No commitment required"
 						}
 					]
@@ -1467,7 +1467,7 @@
 							"headline": "Real Estate Marketing Automation",
 							"subheadline": "Stop optimizing for cheap clicks. Connect Meta Ads, Google Ads, and property portals directly to site visits and bookings supercharged by Beat AI.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "Explore AI Pre-Sales",
 							"secondary_cta_url": "/features/ai-pre-sales"
 						},
@@ -1581,7 +1581,7 @@
 							"headline": "Turn Ad Spend Into Confirmed Site Visits",
 							"body": "See how Real Estate Software and Beat AI connect every marketing rupee to real estate revenue.",
 							"primary_cta_label": "Book Your Free Demo",
-							"primary_cta_url": "/demo"
+							"primary_cta_url": "/contact"
 						}
 					]
 				}
@@ -1601,7 +1601,7 @@
 							"headline": "Channel Partner & Broker Management CRM",
 							"subheadline": "Scale indirect sales without attribution chaos. Onboard RERA-verified partners, enforce ironclad source-locking, and automate brokerage payouts.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "Explore Solutions",
 							"secondary_cta_url": "#capabilities"
 						},
@@ -1710,7 +1710,7 @@
 							"headline": "Build a High-Trust Channel Partner Ecosystem",
 							"body": "See how automated source-locking and transparent payouts accelerate broker-led bookings.",
 							"primary_cta_label": "Book Your Free Demo",
-							"primary_cta_url": "/demo"
+							"primary_cta_url": "/contact"
 						}
 					]
 				}
@@ -1730,7 +1730,7 @@
 							"headline": "Live Real Estate Inventory Management",
 							"subheadline": "One real-time source of truth across towers, floors, and units: eliminating double-bookings, outdated Excel sheets, and manual cost-sheet errors.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "Explore Platform",
 							"secondary_cta_url": "#capabilities"
 						},
@@ -1844,7 +1844,7 @@
 							"headline": "Eliminate Double-Bookings Today",
 							"body": "See how live inventory sync keeps your sales floor, management, and channel partners aligned.",
 							"primary_cta_label": "Book Your Free Demo",
-							"primary_cta_url": "/demo"
+							"primary_cta_url": "/contact"
 						}
 					]
 				}
@@ -1864,7 +1864,7 @@
 							"headline": "AI Pre-Sales Software Built for Indian Real Estate",
 							"subheadline": "Respond in under 10 seconds, qualify buyers 24/7 on WhatsApp and Voice, and book confirmed site visits directly into your sales team's calendar.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "See How It Works",
 							"secondary_cta_url": "#how-it-works"
 						},
@@ -2015,7 +2015,7 @@
 							"headline": "Ready to Automate Your Pre-Sales?",
 							"body": "Book a personalized walkthrough of our AI Pre-Sales engine.",
 							"primary_cta_label": "Book Your Free Demo",
-							"primary_cta_url": "/demo"
+							"primary_cta_url": "/contact"
 						}
 					]
 				}
@@ -2035,7 +2035,7 @@
 							"headline": "Post-Sales, Payment Milestones & Handover Software",
 							"subheadline": "Deliver a 5-star buyer experience after the booking. Automate demand letters, track payment milestones, manage documentation, and close snag lists before key handover.",
 							"primary_cta_label": "Book a Free Demo",
-							"primary_cta_url": "/demo",
+							"primary_cta_url": "/contact",
 							"secondary_cta_label": "Explore Solutions",
 							"secondary_cta_url": "#capabilities"
 						},
@@ -2144,7 +2144,7 @@
 							"headline": "Modernize Your Post-Sales & Handover Experience",
 							"body": "Turn post-sales from a back-office bottleneck into your strongest referral engine.",
 							"primary_cta_label": "Book Your Free Demo",
-							"primary_cta_url": "/demo"
+							"primary_cta_url": "/contact"
 						}
 					]
 				}
