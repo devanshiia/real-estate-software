@@ -1,0 +1,119 @@
+---
+import ComparePage, {
+	type ComparisonFaqItem,
+	type ComparisonInsight,
+	type ComparisonRow,
+} from "../../components/ComparePage.astro";
+
+const rows: ComparisonRow[] = [
+	{
+		aspect: "Lead capture from portals (99acres, MagicBricks, Housing.com)",
+		other: "Needs custom integration or manual import",
+		ours: "Built-in source capture from portals, Google Ads, and Meta",
+	},
+	{
+		aspect: "Live unit inventory (Available / Blocked / Booked)",
+		other: "Not included; usually a separate spreadsheet",
+		ours: "Live status by project, phase, and tower",
+	},
+	{
+		aspect: "Preventing double-booking",
+		other: "Depends on manual discipline",
+		ours: "Unit blocking tied to cost sheets",
+	},
+	{
+		aspect: "Site-visit scheduling with rep assignment",
+		other: "Generic calendar; no visit workflow",
+		ours: "Visit booking, rep assignment, WhatsApp reminders and map pins",
+	},
+	{
+		aspect: "Channel partner lead ownership",
+		other: "Not designed for it",
+		ours: "Timestamped partner tagging and ownership protection",
+	},
+	{
+		aspect: "Commission tracking for brokers",
+		other: "Typically not included",
+		ours: "Pending vs cleared commission tracking",
+	},
+	{
+		aspect: "Cost sheets and payment milestones",
+		other: "Not included",
+		ours: "Built-in cost sheets, demand letters, and milestones",
+	},
+	{
+		aspect: "Post-sales handover and documentation",
+		other: "Not included",
+		ours: "Milestone checklists, owners, and document tracking",
+	},
+	{
+		aspect: "WhatsApp conversations and AI qualification",
+		other: "Usually an add-on or third-party tool",
+		ours: "Native WhatsApp Cloud API and AI qualification",
+	},
+];
+
+const insights: ComparisonInsight[] = [
+	{
+		step: "01",
+		icon: "ph:x",
+		tone: "muted",
+		title: "Where generic CRMs fall short",
+		points: [
+			"Generic CRMs are strong at contact and pipeline management, but property sales need more.",
+			"Teams end up adding spreadsheets for inventory, a separate tool for site visits, and a shared drive for handover documents.",
+			"Each gap is a place where a buyer can be missed or a unit can be double-sold.",
+		],
+	},
+	{
+		step: "02",
+		icon: "ph:check-circle",
+		tone: "brand",
+		title: "What a real estate CRM changes",
+		points: [
+			"One lead record holds the full history, from the first portal enquiry through the WhatsApp chat, call recording, site visit, booking, and handover.",
+			"Sales managers see who is working which lead at any moment.",
+			"Inventory status is visible from the same screen the rep uses to close.",
+		],
+	},
+	{
+		step: "03",
+		icon: "ph:buildings",
+		tone: "neutral",
+		title: "When a generic CRM is enough",
+		points: [
+			"Sufficient if you sell non-property products, or run a small team with no inventory, no channel partners, and no site visits.",
+			"This comparison is for teams whose sales depend on units, towers, visits, and partner commissions.",
+		],
+	},
+];
+
+const faqItems: ComparisonFaqItem[] = [
+	{
+		question: "Can we import our existing data from Excel?",
+		answer: "Yes. The onboarding team helps migrate your lead sheets and project inventory.",
+	},
+	{
+		question: "Does it work for both developers and brokers?",
+		answer:
+			"Yes. Developers get inventory, cost sheets, and handover. Brokers get multi-developer pipelines, requirement matching, and commission tracking.",
+	},
+];
+---
+
+<ComparePage
+	metaTitle="Real Estate CRM vs Generic CRM: What Indian Builders and Brokers Need"
+	pageTitle="Real Estate CRM vs Generic CRM"
+	description="Generic CRMs track contacts. A real estate CRM also manages inventory, site visits, cost sheets, and channel partner commissions. See the difference."
+	heroTitle="Real Estate CRM vs Generic CRM"
+	heroLead="Generic CRM tools were built to manage sales for any industry. Real estate sales are different. A unit can be sold twice, a site visit needs a rep and a calendar slot, and a broker's lead can be claimed by two people. This page shows where a generic CRM stops working for property teams and what a purpose-built platform covers."
+	tableHeadline="Generic CRM vs Real Estate Software"
+	tableSubheadline="Side-by-side view of what property teams need from first enquiry to handover."
+	aspectHeader="Need"
+	otherHeader="Generic CRM"
+	rows={rows}
+	insights={insights}
+	faqKey="compare-generic-crm-faq"
+	faqItems={faqItems}
+	ctaBody="See your own inventory and lead flow in a personalised walkthrough."
+/>

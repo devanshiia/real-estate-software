@@ -1,0 +1,566 @@
+---
+import { Icon } from "astro-iconset/components";
+import FAQ from "./blocks/FAQ.astro";
+import Base from "../layouts/Base.astro";
+
+export interface ComparisonRow {
+	aspect: string;
+	other: string;
+	ours: string;
+}
+
+export interface ComparisonInsight {
+	step: string;
+	icon: string;
+	tone: "muted" | "brand" | "neutral";
+	title: string;
+	points: string[];
+}
+
+export interface ComparisonFaqItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	metaTitle: string;
+	pageTitle: string;
+	description: string;
+	heroTitle: string;
+	heroLead: string;
+	tableHeadline: string;
+	tableSubheadline: string;
+	aspectHeader: string;
+	otherHeader: string;
+	oursHeader?: string;
+	rows: ComparisonRow[];
+	insights: ComparisonInsight[];
+	faqKey: string;
+	faqItems: ComparisonFaqItem[];
+	ctaBody: string;
+}
+
+const {
+	metaTitle,
+	pageTitle,
+	description,
+	heroTitle,
+	heroLead,
+	tableHeadline,
+	tableSubheadline,
+	aspectHeader,
+	otherHeader,
+	oursHeader = "Real Estate Software",
+	rows,
+	insights,
+	faqKey,
+	faqItems,
+	ctaBody,
+} = Astro.props;
+
+const faqBlock = {
+	_type: "marketing_faq" as const,
+	_version: 1 as const,
+	_key: faqKey,
+	anchor_id: "faq",
+	eyebrow: "FAQ",
+	headline: "Frequently Asked Questions",
+	items: faqItems,
+};
+---
+
+<Base title={metaTitle} pageTitle={pageTitle} description={description}>
+	<section class="container section cmp-hero">
+		<div class="cmp-hero__inner">
+			<span class="eyebrow">Compare</span>
+			<h1 class="display cmp-hero__title">{heroTitle}</h1>
+			<p class="lead cmp-hero__sub">{heroLead}</p>
+			<div class="actions cmp-hero__actions">
+				<a href="/demo" class="btn btn-primary btn-lg">
+					<span>Book a Free Demo</span>
+					<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+				</a>
+				<a href="#comparison" class="btn btn-secondary btn-lg">
+					<span>See Comparison</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="comparison" class="container section">
+		<div class="section-header">
+			<span class="eyebrow">Comparison</span>
+			<h2 class="section-headline">{tableHeadline}</h2>
+			<p class="section-subheadline">{tableSubheadline}</p>
+		</div>
+
+		<div class="cmp-table-wrap card">
+			<table class="cmp-table">
+				<thead>
+					<tr>
+						<th scope="col">{aspectHeader}</th>
+						<th scope="col">{otherHeader}</th>
+						<th scope="col" class="cmp-table__highlight-col">
+							<span class="cmp-th-highlight">
+								<span>{oursHeader}</span>
+								<span class="cmp-th-pill">Purpose-built</span>
+							</span>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						rows.map((row) => (
+							<tr>
+								<td class="cmp-table__need" data-label={aspectHeader}>
+									{row.aspect}
+								</td>
+								<td class="cmp-table__generic" data-label={otherHeader}>
+									<span class="cmp-cell">
+										<span class="cmp-badge cmp-badge--muted" aria-hidden="true">
+											<Icon name="ph:x" />
+										</span>
+										<span>{row.other}</span>
+									</span>
+								</td>
+								<td class="cmp-table__highlight-col cmp-table__ours" data-label={oursHeader}>
+									<span class="cmp-cell">
+										<span class="cmp-badge cmp-badge--brand" aria-hidden="true">
+											<Icon name="ph:check" />
+										</span>
+										<span>{row.ours}</span>
+									</span>
+								</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="sheet-section">
+		<div class="sheet sheet--sunken">
+			<div class="container sheet-body">
+				<div class="cmp-insights-grid">
+					{
+						insights.map((item) => (
+							<article class="card card--lift cmp-insight-card">
+								<div class="cmp-insight-card__lead">
+									<div class="cmp-insight-card__head">
+										<span
+											class:list={["cmp-insight-icon", `cmp-insight-icon--${item.tone}`]}
+											aria-hidden="true"
+										>
+											<Icon name={item.icon} />
+										</span>
+										<span class="cmp-insight-step">{item.step}</span>
+									</div>
+									<h2 class="cmp-insight-card__title">{item.title}</h2>
+								</div>
+								<ul class="cmp-insight-points">
+									{item.points.map((point) => (
+										<li>
+											<span
+												class:list={[
+													"cmp-point-dot",
+													`cmp-point-dot--${item.tone}`,
+												]}
+												aria-hidden="true"
+											/>
+											<span>{point}</span>
+										</li>
+									))}
+								</ul>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<FAQ value={faqBlock} index={0} blockKey={faqKey} />
+
+	<section class="sheet sheet--night sheet-section">
+		<div class="container sheet-body cmp-cta">
+			<div class="cmp-cta__inner">
+				<h2 class="section-headline cmp-cta__title">Book a Free Demo</h2>
+				<p class="cmp-cta__sub">{ctaBody}</p>
+				<div class="actions cmp-cta__actions">
+					<a href="/demo" class="btn btn-light btn-lg">
+						<span>Book Your Free Personalized Demo</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.cmp-hero {
+		padding-block-start: clamp(32px, 5vw, 56px);
+	}
+
+	.cmp-hero__inner {
+		max-width: 78ch;
+	}
+
+	.cmp-hero__title {
+		margin-block-start: 16px;
+		max-width: 22ch;
+	}
+
+	.cmp-hero__sub {
+		margin-block-start: 20px;
+		max-width: 66ch;
+	}
+
+	.cmp-hero__actions {
+		margin-block-start: 28px;
+	}
+
+	.cmp-table-wrap {
+		overflow: hidden;
+		padding: 0;
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	.cmp-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: start;
+	}
+
+	.cmp-table th {
+		padding: 20px 26px;
+		text-align: start;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(18px, 1.5vw, 21px);
+		line-height: 1.25;
+		color: var(--color-text);
+		background: var(--color-sunken);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.cmp-table th + th {
+		border-inline-start: 1px solid var(--color-border);
+	}
+
+	.cmp-table th:nth-child(2) {
+		color: var(--color-muted);
+	}
+
+	.cmp-table th.cmp-table__highlight-col {
+		background: linear-gradient(
+			90deg,
+			rgb(59 102 245 / 0.1) 0%,
+			rgb(149 117 248 / 0.1) 100%
+		);
+		color: var(--color-text);
+	}
+
+	.cmp-th-highlight {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.cmp-th-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 10px;
+		border-radius: var(--radius-full);
+		background: var(--color-brand);
+		color: #fff;
+		font-family: var(--font-body);
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		line-height: 1.3;
+	}
+
+	.cmp-table td {
+		padding: 18px 26px;
+		vertical-align: top;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.cmp-table td + td {
+		border-inline-start: 1px solid var(--color-border);
+	}
+
+	.cmp-table tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.cmp-table tbody tr:hover td {
+		background: var(--color-sunken);
+	}
+
+	.cmp-table tbody tr:hover td.cmp-table__highlight-col {
+		background: rgb(59 102 245 / 0.06);
+	}
+
+	.cmp-table__need {
+		width: 34%;
+		font-family: var(--font-body);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.cmp-table td.cmp-table__generic {
+		width: 31%;
+		color: var(--color-muted);
+		background: color-mix(in srgb, var(--color-sunken) 55%, transparent);
+	}
+
+	.cmp-table__ours {
+		width: 35%;
+		font-weight: 500;
+		color: var(--color-text);
+		background: rgb(59 102 245 / 0.03);
+	}
+
+	.cmp-cell {
+		display: flex;
+		align-items: flex-start;
+		gap: 11px;
+	}
+
+	.cmp-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		border-radius: var(--radius-full);
+		flex-shrink: 0;
+		margin-top: 2px;
+		font-size: 12px;
+	}
+
+	.cmp-badge--muted {
+		background: var(--color-sunken);
+		border: 1px solid var(--color-border);
+		color: var(--color-muted);
+	}
+
+	.cmp-badge--brand {
+		background: var(--color-brand);
+		color: #fff;
+		box-shadow: 0 2px 6px rgb(59 102 245 / 0.28);
+	}
+
+	.cmp-insights-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 20px;
+		max-width: 960px;
+		margin-inline: auto;
+	}
+
+	.cmp-insight-card {
+		display: grid;
+		grid-template-columns: minmax(240px, 320px) 1fr;
+		gap: 20px 40px;
+		align-items: start;
+		padding: 32px 36px;
+	}
+
+	.cmp-insight-card__lead {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.cmp-insight-card__head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.cmp-insight-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--radius);
+		font-size: 20px;
+	}
+
+	.cmp-insight-icon--muted {
+		background: var(--color-sunken);
+		color: var(--color-text-secondary);
+	}
+
+	.cmp-insight-icon--brand {
+		background: rgb(59 102 245 / 0.12);
+		color: var(--color-brand);
+	}
+
+	.cmp-insight-icon--neutral {
+		background: var(--color-sunken);
+		color: var(--color-text);
+	}
+
+	.cmp-insight-step {
+		font-family: var(--font-heading);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--color-muted);
+		letter-spacing: 0.04em;
+	}
+
+	.cmp-insight-card__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-weight: var(--font-weight-heading);
+		font-size: 20px;
+		line-height: 1.3;
+		color: var(--color-text);
+	}
+
+	.cmp-insight-points {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 12px;
+	}
+
+	.cmp-insight-points li {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		font-size: 15.5px;
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.cmp-point-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: var(--radius-full);
+		flex-shrink: 0;
+		margin-top: 9px;
+	}
+
+	.cmp-point-dot--muted {
+		background: var(--color-muted);
+	}
+
+	.cmp-point-dot--brand {
+		background: var(--color-brand);
+	}
+
+	.cmp-point-dot--neutral {
+		background: var(--color-text-secondary);
+	}
+
+	.cmp-cta {
+		text-align: center;
+	}
+
+	.cmp-cta__inner {
+		max-width: 58ch;
+		margin-inline: auto;
+	}
+
+	.cmp-cta__title {
+		color: var(--color-on-night);
+	}
+
+	.cmp-cta__sub {
+		margin-block-start: 16px;
+		color: var(--color-on-night-muted);
+		font-size: 1.05rem;
+		line-height: 1.6;
+	}
+
+	.cmp-cta__actions {
+		margin-block-start: 28px;
+		justify-content: center;
+	}
+
+	@media (max-width: 960px) {
+		.cmp-insight-card {
+			grid-template-columns: 1fr;
+			gap: 14px;
+			padding: 26px 24px;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.cmp-table thead {
+			display: none;
+		}
+
+		.cmp-table,
+		.cmp-table tbody,
+		.cmp-table tr,
+		.cmp-table td {
+			display: block;
+			width: 100%;
+		}
+
+		.cmp-table tr {
+			padding: 18px 20px;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.cmp-table tbody tr:last-child {
+			border-bottom: 0;
+		}
+
+		.cmp-table td {
+			padding: 8px 0;
+			border-bottom: 0;
+		}
+
+		.cmp-table td + td {
+			border-inline-start: 0;
+		}
+
+		.cmp-table__need,
+		.cmp-table__generic,
+		.cmp-table__ours {
+			width: 100%;
+		}
+
+		.cmp-table__ours {
+			background: transparent;
+		}
+
+		.cmp-table td::before {
+			content: attr(data-label);
+			display: block;
+			margin-bottom: 4px;
+			font-family: var(--font-heading);
+			font-size: 12px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			color: var(--color-muted);
+		}
+
+		.cmp-table td.cmp-table__need::before {
+			display: none;
+		}
+
+		.cmp-table__need {
+			font-size: 16px;
+			padding-bottom: 10px;
+		}
+	}
+</style>

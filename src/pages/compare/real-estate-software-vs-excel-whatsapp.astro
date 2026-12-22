@@ -1,0 +1,126 @@
+---
+import ComparePage, {
+	type ComparisonFaqItem,
+	type ComparisonInsight,
+	type ComparisonRow,
+} from "../../components/ComparePage.astro";
+
+const rows: ComparisonRow[] = [
+	{
+		aspect: "Lead records",
+		other: "Scattered across sheets and phones",
+		ours: "One lead record per buyer",
+	},
+	{
+		aspect: "Conversation history",
+		other: "On personal phones",
+		ours: "Full WhatsApp and call history on the lead timeline",
+	},
+	{
+		aspect: "Follow-up reminders",
+		other: "Memory or manual reminders",
+		ours: "Automated nurture sequences and reminders",
+	},
+	{
+		aspect: "Inventory availability",
+		other: "Separate sheet, often outdated",
+		ours: "Live unit status across towers",
+	},
+	{
+		aspect: "Unit blocking",
+		other: "Risk of double-booking",
+		ours: "Blocking tied to cost sheets",
+	},
+	{
+		aspect: "Site-visit scheduling",
+		other: "Chat messages and calendar invites",
+		ours: "Assigned rep, calendar slot, automated reminders",
+	},
+	{
+		aspect: "Campaign source tracking",
+		other: "Manual CSV exports from ad accounts",
+		ours: "Source-to-booking tracking for Google Ads, Meta, and portals",
+	},
+	{
+		aspect: "Channel partner attribution",
+		other: "Disputed in chat",
+		ours: "Timestamped tagging and ownership protection",
+	},
+	{
+		aspect: "Handover and payments",
+		other: "Spreadsheet chaos",
+		ours: "Milestones, demand letters, and document tracking",
+	},
+	{
+		aspect: "Manager visibility",
+		other: "Asking reps for updates",
+		ours: "Pipeline view by rep, project, and source",
+	},
+];
+
+const insights: ComparisonInsight[] = [
+	{
+		step: "01",
+		icon: "ph:file-text",
+		tone: "muted",
+		title: "The hidden cost of spreadsheets",
+		points: [
+			"Excel is flexible, which is why it spreads—but the same flexibility lets two people edit the same unit or lead in different versions.",
+			"WhatsApp is fast, but its history sits on individual phones.",
+			"When a rep leaves, the buyer context leaves with them.",
+		],
+	},
+	{
+		step: "02",
+		icon: "ph:check-circle",
+		tone: "brand",
+		title: "What changes with a connected platform",
+		points: [
+			"A lead from a portal, an ad, or a partner lands in one unified record.",
+			"The AI replies on WhatsApp, captures budget and configuration, and books a visit with a rep.",
+			"The rep sees the full chat before the call, and inventory status is shared so no two agents sell the same unit.",
+		],
+	},
+	{
+		step: "03",
+		icon: "ph:clock",
+		tone: "neutral",
+		title: "Moving from Excel",
+		points: [
+			"You don't need to start from zero—the onboarding team imports your existing lead and inventory sheets.",
+			"Connects your WhatsApp and ad accounts, and sets up roles so each rep sees only their leads.",
+			"Most teams are set up in days.",
+		],
+	},
+];
+
+const faqItems: ComparisonFaqItem[] = [
+	{
+		question: "Do we have to stop using WhatsApp?",
+		answer:
+			"No. WhatsApp stays your buyers' channel. The difference is that every conversation is logged against the lead.",
+	},
+	{
+		question: "Will our team need training?",
+		answer:
+			"The interface is built for daily sales work. Onboarding includes a walkthrough for reps and managers.",
+	},
+];
+---
+
+<ComparePage
+	metaTitle="Real Estate Software vs Excel and WhatsApp: Why Property Teams Outgrow Spreadsheets"
+	pageTitle="Real Estate Software vs Excel and WhatsApp"
+	description="Excel and WhatsApp work until the team grows. See where leads, inventory, and follow-ups break down, and what a connected platform fixes."
+	heroTitle="Real Estate Software vs Excel and WhatsApp"
+	heroLead="Most property teams start with an Excel sheet for leads, a WhatsApp group for updates, and a second sheet for inventory. It works at five people and five projects. At fifty people and twenty towers, it causes missed follow-ups, double-booked units, and commission disputes. This page compares the two approaches."
+	tableHeadline="Excel + WhatsApp vs Real Estate Software"
+	tableSubheadline="Where manual spreadsheets and personal chats break down—and what a connected pipeline fixes."
+	aspectHeader="Task"
+	otherHeader="Excel + WhatsApp"
+	rows={rows}
+	insights={insights}
+	faqKey="compare-excel-whatsapp-faq"
+	faqItems={faqItems}
+	ctaBody="See how your current sheets map to one connected pipeline."
+/>
