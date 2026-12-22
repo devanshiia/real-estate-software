@@ -5,6 +5,7 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveSiteIdentity } from "../utils/site";
+import { getSeoOverride } from "../utils/seo";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -46,13 +47,17 @@ if (Astro.cache?.enabled) {
   }
 }
 
+const seoOverride = getSeoOverride(Astro.url.pathname);
 const { siteTitle, siteTagline, siteLogo, titleSeparator } =
   resolveSiteIdentity(settingsResult.data);
-const fullTitle = title
-  ? title.includes(siteTitle)
-    ? title
-    : `${title} ${titleSeparator} ${siteTitle}`
-  : siteTitle;
+const fullTitle = seoOverride
+  ? seoOverride.title
+  : title
+    ? title.includes(siteTitle)
+      ? title
+      : `${title} ${titleSeparator} ${siteTitle}`
+    : siteTitle;
+const effectiveDescription = seoOverride?.description ?? (description || siteTagline || undefined);
 const WHITESPACE = /\s+/;
 const HIDDEN_NAV_URLS = new Set(["/about", "/blogs"]);
 const HIDDEN_NAV_LABELS = new Set(["about", "about us", "blog", "blogs"]);
@@ -84,8 +89,8 @@ const pageCtx = createPublicPageContext({
   kind: content ? "content" : "custom",
   pageType: "website",
   title: fullTitle,
-  pageTitle: pageTitle ?? title ?? siteTitle,
-  description: description || siteTagline || undefined,
+  pageTitle: pageTitle ?? seoOverride?.title ?? title ?? siteTitle,
+  description: effectiveDescription,
   canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
   image,
   content,

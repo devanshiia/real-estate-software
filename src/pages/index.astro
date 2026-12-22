@@ -23,6 +23,22 @@ const seo = page
 	: null;
 // The home page is titled after the site unless its SEO panel sets a title.
 const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
+const HOME_HERO_HEADLINE =
+	"AI ==Real Estate CRM Software== for Developers and Brokers in India";
+const normalizedPage =
+	page && Array.isArray(page.data.content)
+		? {
+				...page,
+				data: {
+					...page.data,
+					content: page.data.content.map((block, index) =>
+						index === 0 && block._type === "marketing_hero"
+							? { ...block, headline: HOME_HERO_HEADLINE }
+							: block,
+					),
+				},
+			}
+		: page;
 ---
 
 <Base
@@ -32,11 +48,11 @@ const seoTitle = page ? getContentSeo(page)?.title || undefined : undefined;
 	image={seo?.ogImage}
 	canonical={seo?.canonical}
 	robots={seo?.robots}
-	content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+	content={normalizedPage ? { collection: "pages", id: normalizedPage.data.id, slug: normalizedPage.id } : undefined}
 >
 	{
-		page ? (
-			<PageView page={page} heading={siteTitle} />
+		normalizedPage ? (
+			<PageView page={normalizedPage} heading={siteTitle} />
 		) : (
 			<section class="container empty-state">
 				<h1 class="display empty-state__title">{siteTitle}</h1>
