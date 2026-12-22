@@ -88,6 +88,7 @@ const footerColumns = [
     heading: result.data?.label,
     items: (result.data?.items ?? [])
       .filter((item) => !isHiddenMenuItem(item))
+      .filter((item) => item.label?.trim().toLowerCase() !== "book a free demo")
       .map(normalizeMenuItem),
   }))
   .filter((column) => column.items.length > 0);

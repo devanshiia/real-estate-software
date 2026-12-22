@@ -1039,13 +1039,7 @@
 		{
 			"name": "footer_support",
 			"label": "Support",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Book a Free Demo",
-					"url": "/contact"
-				}
-			]
+			"items": []
 		}
 	],
 	"content": {
