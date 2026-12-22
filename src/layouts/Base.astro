@@ -54,7 +54,14 @@ const fullTitle = title
     : `${title} ${titleSeparator} ${siteTitle}`
   : siteTitle;
 const WHITESPACE = /\s+/;
-const menuItems = menuResult.data?.items ?? [];
+const HIDDEN_NAV_URLS = new Set(["/about", "/blogs"]);
+const HIDDEN_NAV_LABELS = new Set(["about", "about us", "blog", "blogs"]);
+const isHiddenMenuItem = (item: { url?: string | null; label?: string | null }) => {
+  const url = item.url?.trim().toLowerCase() ?? "";
+  const label = item.label?.trim().toLowerCase() ?? "";
+  return HIDDEN_NAV_URLS.has(url) || HIDDEN_NAV_LABELS.has(label);
+};
+const menuItems = (menuResult.data?.items ?? []).filter((item) => !isHiddenMenuItem(item));
 const isButtonItem = (item: (typeof menuItems)[number]) =>
   item.cssClasses?.split(WHITESPACE).includes("button") ?? false;
 const navLinks = menuItems.filter((item) => !isButtonItem(item));
@@ -68,7 +75,7 @@ const footerColumns = [
 ]
   .map((result) => ({
     heading: result.data?.label,
-    items: result.data?.items ?? [],
+    items: (result.data?.items ?? []).filter((item) => !isHiddenMenuItem(item)),
   }))
   .filter((column) => column.items.length > 0);
 
