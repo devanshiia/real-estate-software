@@ -971,11 +971,6 @@
 				},
 				{
 					"type": "custom",
-					"label": "Blogs",
-					"url": "/blogs"
-				},
-				{
-					"type": "custom",
 					"label": "Compare",
 					"url": "#",
 					"children": [
@@ -1029,16 +1024,6 @@
 			"name": "footer_company",
 			"label": "Company",
 			"items": [
-				{
-					"type": "custom",
-					"label": "About",
-					"url": "/about"
-				},
-				{
-					"type": "custom",
-					"label": "Blogs",
-					"url": "/blogs"
-				},
 				{
 					"type": "custom",
 					"label": "FAQ",
