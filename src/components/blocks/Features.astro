@@ -79,7 +79,7 @@ const iconMap: Record<string, string> = {
 		)
 	}
 	<div class="container sheet-body">
-		<header class:list={["section-header", { "section-header--center": isHowItWorks || isAiFeatures || isOperations, "hiw-header": isHowItWorks }]}>
+		<header class:list={["section-header", { "section-header--center": isHowItWorks || isAiFeatures || isOperations || isIntegrations, "hiw-header": isHowItWorks }]}>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
 			<h2 class="section-headline">{headline}</h2>
 			{subheadline && <p class="section-subheadline"><RichInline text={subheadline} /></p>}
