@@ -76,6 +76,11 @@ export default defineConfig({
 		}),
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
+			admin: {
+				logo: "/brand/icon-mark-transparent.webp",
+				siteName: "Real Estate Software",
+				favicon: "/favicon.ico",
+			},
 		}),
 	],
 	fonts: [
