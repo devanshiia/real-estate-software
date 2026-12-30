@@ -612,6 +612,21 @@ body {
 		0 4px 12px rgb(149 117 248 / 0.14);
 }
 
+/* Sticky stacked capability cards on feature pages must be 100% opaque */
+.card.cap-row {
+	background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 55%, #efebff 100%);
+}
+
+:root.dark .card.cap-row {
+	background: linear-gradient(135deg, #18223e 0%, #10182e 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.light) .card.cap-row {
+		background: linear-gradient(135deg, #18223e 0%, #10182e 100%);
+	}
+}
+
 /* --------------------------------------------------------------------------
    Integrations Section: 2x2 Partner & Integration Logo Cards
    -------------------------------------------------------------------------- */
