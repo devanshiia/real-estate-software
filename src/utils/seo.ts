@@ -69,6 +69,21 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
 		description:
 			"Pay once for access, pay only for what you use. Explore Lite and Enterprise plans, token pricing, and frequently asked questions.",
 	},
+	"/terms-of-service": {
+		title: "Terms of Service | Real Estate Software",
+		description:
+			"Terms of Service governing your use of realestatesoftware.co.in and the Real Estate Software platform operated by Insomniacs Digital Private Limited.",
+	},
+	"/privacy-policy": {
+		title: "Privacy Policy | Real Estate Software",
+		description:
+			"Privacy Policy explaining how Insomniacs Digital Private Limited collects, uses, stores, and shares personal data for realestatesoftware.co.in and its CRM services.",
+	},
+	"/about": {
+		title: "About Us | Real Estate Software",
+		description:
+			"Insomniacs Digital Private Limited operates realestatesoftware.co.in, providing CRM software for real estate developers and brokers in India.",
+	},
 	"/demo": {
 		title: "Book a Free Real Estate CRM Demo | Personalised Walkthrough",
 		description:

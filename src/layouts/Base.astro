@@ -426,7 +426,12 @@ const wordmarkLength = [...siteTitle].length;
           <p>
             &copy; {year} {siteTitle}. All rights reserved.
           </p>
-          <a href="/sitemap.xml" class="footer__link">Sitemap</a>
+          <div class="footer__legal-links">
+            <a href="/about" class="footer__link">About Us</a>
+            <a href="/terms-of-service" class="footer__link">Terms of Service</a>
+            <a href="/privacy-policy" class="footer__link">Privacy Policy</a>
+            <a href="/sitemap.xml" class="footer__link">Sitemap</a>
+          </div>
         </div>
       </div>
       <div
@@ -1567,6 +1572,13 @@ const wordmarkLength = [...siteTitle].length;
         margin-top: 72px;
         font-size: 13.5px;
         color: var(--color-muted);
+      }
+
+      .footer__legal-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 22px;
       }
 
       .footer__powered a {

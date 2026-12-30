@@ -1,0 +1,165 @@
+---
+import { Icon } from "astro-iconset/components";
+import Base from "../layouts/Base.astro";
+
+const title = "About Us | Real Estate Software";
+const description =
+	"Insomniacs Digital Private Limited operates realestatesoftware.co.in, providing CRM software for real estate developers and brokers in India.";
+---
+
+<Base title={title} description={description}>
+	<article class="container section about">
+		<header class="about__header">
+			<span class="eyebrow">About Us</span>
+			<h1 class="display about__title">About Us</h1>
+			<p class="lead about__intro">
+				Insomniacs Digital Private Limited operates{" "}
+				<a href="https://realestatesoftware.co.in">realestatesoftware.co.in</a>. We provide CRM
+				software for real estate developers and brokers in India.
+			</p>
+		</header>
+
+		<div class="about__sections">
+			<section class="about__section">
+				<h2>Why this site exists</h2>
+				<p>
+					Real estate teams often track leads, site visits, and inventory across spreadsheets,
+					WhatsApp, and phone calls. This site exists to explain what our CRM software does, who it
+					is for, and how to evaluate it, so that teams can decide whether it fits their work.
+				</p>
+			</section>
+
+			<section class="about__section">
+				<h2>What the site covers</h2>
+				<ul class="about__list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							<strong>What the software does:</strong> lead capture, follow-ups, site-visit
+							booking, inventory tracking, channel partner attribution, and post-sales handover.
+						</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							<strong>Who it is for:</strong> developers and brokers in India.
+						</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							How it compares with{" "}
+							<a href="/compare/real-estate-software-vs-excel-whatsapp">
+								spreadsheets, WhatsApp-only workflows
+							</a>{" "}
+							and{" "}
+							<a href="/compare/real-estate-crm-vs-generic-crm">general-purpose CRMs</a>.
+						</span>
+					</li>
+				</ul>
+			</section>
+
+			<section class="about__section">
+				<h2>Our commitments</h2>
+				<ul class="about__list">
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							We will describe what the software does today, and label anything still in development
+							as such.
+						</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>We will show customer results only with that customer's written permission.</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							We will protect your data as set out in our{" "}
+							<a href="/privacy-policy">Privacy Policy</a> and{" "}
+							<a href="/terms-of-service">Terms of Service</a>.
+						</span>
+					</li>
+					<li>
+						<span class="tick" aria-hidden="true"><Icon name="ph:check" /></span>
+						<span>
+							We will correct any information on this site that turns out to be inaccurate.
+						</span>
+					</li>
+				</ul>
+			</section>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.about {
+		max-width: 740px;
+		margin-inline: auto;
+	}
+
+	.about__header {
+		margin-block-end: 40px;
+	}
+
+	.about__title {
+		margin-block-start: 14px;
+	}
+
+	.about__intro {
+		margin-block-start: 16px;
+		font-size: 1.08rem;
+		line-height: 1.65;
+	}
+
+	.about__intro a,
+	.about__list a {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.about__sections {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+	}
+
+	.about__section h2 {
+		font-family: var(--font-heading);
+		font-size: 1.25rem;
+		font-weight: 600;
+		margin: 0 0 12px;
+		color: var(--color-text);
+	}
+
+	.about__section p {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.7;
+		color: var(--color-text-secondary);
+	}
+
+	.about__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.about__list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.about__list strong {
+		color: var(--color-text);
+	}
+</style>
