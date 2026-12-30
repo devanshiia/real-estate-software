@@ -59,8 +59,8 @@ const fullTitle = seoOverride
     : siteTitle;
 const effectiveDescription = seoOverride?.description ?? (description || siteTagline || undefined);
 const WHITESPACE = /\s+/;
-const HIDDEN_NAV_URLS = new Set(["/about", "/blogs"]);
-const HIDDEN_NAV_LABELS = new Set(["about", "about us", "blog", "blogs"]);
+const HIDDEN_NAV_URLS = new Set(["/blogs"]);
+const HIDDEN_NAV_LABELS = new Set(["blog", "blogs"]);
 const isHiddenMenuItem = (item: { url?: string | null; label?: string | null }) => {
   const url = item.url?.trim().toLowerCase() ?? "";
   const label = item.label?.trim().toLowerCase() ?? "";
@@ -427,7 +427,6 @@ const wordmarkLength = [...siteTitle].length;
             &copy; {year} {siteTitle}. All rights reserved.
           </p>
           <div class="footer__legal-links">
-            <a href="/about" class="footer__link">About Us</a>
             <a href="/terms-of-service" class="footer__link">Terms of Service</a>
             <a href="/privacy-policy" class="footer__link">Privacy Policy</a>
             <a href="/sitemap.xml" class="footer__link">Sitemap</a>

@@ -1036,8 +1036,8 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "FAQ",
-					"url": "/#faq"
+					"label": "About Us",
+					"url": "/about"
 				},
 				{
 					"type": "custom",
