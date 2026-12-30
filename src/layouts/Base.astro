@@ -18,9 +18,10 @@ interface Props {
   canonical?: string | null;
   robots?: string | null;
   content?: { collection: string; id: string; slug?: string | null };
+  hasBreadcrumb?: boolean;
 }
 
-const { title, pageTitle, description, image, canonical, robots, content } =
+const { title, pageTitle, description, image, canonical, robots, content, hasBreadcrumb = false } =
   Astro.props;
 const [
   settingsResult,
@@ -117,6 +118,40 @@ const hasMenuPanel =
   navLinks.length > 0 || panelButtons.length > 0 || isLoggedIn;
 const year = new Date().getFullYear();
 const wordmarkLength = [...siteTitle].length;
+const autoBreadcrumbs = (() => {
+  if (hasBreadcrumb) return null;
+  const segments = Astro.url.pathname.split("/").filter(Boolean);
+  if (segments.length === 0) return null;
+  const labelFor = (seg: string) =>
+    seg
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  const items = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${Astro.url.origin}/`,
+    },
+  ];
+  let acc = "";
+  segments.forEach((seg, idx) => {
+    acc += `/${seg}`;
+    const isLast = idx === segments.length - 1;
+    items.push({
+      "@type": "ListItem",
+      position: idx + 2,
+      name: isLast ? (pageTitle ?? seoOverride?.title ?? title ?? labelFor(seg)) : labelFor(seg),
+      item: `${Astro.url.origin}${acc}`,
+    });
+  });
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items,
+  };
+})();
 ---
 
 <!doctype html>
@@ -152,8 +187,18 @@ const wordmarkLength = [...siteTitle].length;
         "@context": "https://schema.org",
         "@type": "Organization",
         name: siteTitle,
+        legalName: "Insomniacs Digital Private Limited",
         url: Astro.url.origin,
         logo: `${Astro.url.origin}/brand/icon-mark-transparent.webp`,
+        email: "hello@realestatesoftware.co.in",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "203, 2nd Floor, Ackruti Star, MIDC Central Road, Andheri East",
+          addressLocality: "Mumbai",
+          addressRegion: "Maharashtra",
+          postalCode: "400093",
+          addressCountry: "IN",
+        },
       })}
     />
     <script
@@ -168,14 +213,26 @@ const wordmarkLength = [...siteTitle].length;
           "AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.",
         url: Astro.url.origin,
         areaServed: "IN",
+        publisher: {
+          "@type": "Organization",
+          name: "Insomniacs Digital Private Limited",
+        },
         offers: {
           "@type": "Offer",
-          price: "0",
+          price: "5000",
           priceCurrency: "INR",
-          description: "Book a Free Personalized Demo",
+          description: "Lite plan one-time seat access (excluding 18% GST)",
         },
       })}
     />
+    {
+      autoBreadcrumbs && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(autoBreadcrumbs)}
+        />
+      )
+    }
     <slot name="head" />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-display" preload={[{ style: "normal" }]} />

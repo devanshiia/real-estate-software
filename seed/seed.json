@@ -1304,17 +1304,22 @@
 								{
 									"icon": "plug",
 									"title": "Communication & Telephony",
-									"description": "WhatsApp Business API, Exotel (Cloud Telephony & Call Recording), MCUBE (Cloud Telephony), SMS Gateways (MSG91 & Textlocal), and Email Providers (Zoho Mail, Google Workspace, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo)"
-								},
-								{
-									"icon": "trend",
-									"title": "Marketing & Lead Generation",
-									"description": "Google Ads & Offline Conversions, Facebook & Instagram Lead Ads (Meta), Website & Landing Page Forms, and Property Portals (99acres, MagicBricks, Housing.com — Coming Soon)"
+									"description": "Exotel, MCUBE, WhatsApp, and MSG91 / Textlocal"
 								},
 								{
 									"icon": "cloud",
-									"title": "Enterprise & CRM Ecosystem",
-									"description": "SAP, Zoho, Salesforce, CRE Matrix, PropVR, FloorTap, HomeCapital, and The Phygital Studio"
+									"title": "Email & Workspace Integrations",
+									"description": "Gmail Workspace, Microsoft 365, Zoho Mail, Amazon SES, SendGrid, Mailgun, and Brevo"
+								},
+								{
+									"icon": "trend",
+									"title": "Lead Capture & Ad Platforms",
+									"description": "Meta and Google Ads"
+								},
+								{
+									"icon": "building",
+									"title": "Property Portals",
+									"description": "99acres, MagicBricks, and Housing.com (Coming Soon)"
 								}
 							]
 						},

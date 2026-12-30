@@ -112,6 +112,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 	image={seo.ogImage}
 	canonical={seo.canonical}
 	robots={seo.robots}
+	hasBreadcrumb={true}
 	content={{ collection: "pages", id: page.data.id, slug: page.id }}
 >
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

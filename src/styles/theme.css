@@ -98,6 +98,10 @@ body {
 }
 
 /* Dark Mode tokens (active on :root.dark or System when OS is dark) */
+:root.light {
+	color-scheme: light;
+}
+
 :root.dark {
 	color-scheme: dark;
 	--color-bg: #090d1a;
@@ -165,15 +169,15 @@ body {
 	border-color: rgb(96 165 250 / 0.34);
 }
 
-:root.dark .integration-chip:has(img) {
-	padding: 8px 16px;
-	border-radius: 12px;
-	background: rgb(255 255 255 / 0.92);
+:root.dark .integration-logo-item:has(img) {
+	padding: 8px 14px;
+	border-radius: 10px;
+	background: rgb(255 255 255 / 0.94);
 	color: #0f172a;
 	box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
 }
 
-:root.dark .integration-chip img {
+:root.dark .integration-logo-item img {
 	mix-blend-mode: normal;
 }
 
@@ -245,15 +249,15 @@ body {
 		border-color: rgb(96 165 250 / 0.34);
 	}
 
-	:root:not(.light) .integration-chip:has(img) {
-		padding: 8px 16px;
-		border-radius: 12px;
-		background: rgb(255 255 255 / 0.92);
+	:root:not(.light) .integration-logo-item:has(img) {
+		padding: 8px 14px;
+		border-radius: 10px;
+		background: rgb(255 255 255 / 0.94);
 		color: #0f172a;
 		box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
 	}
 
-	:root:not(.light) .integration-chip img {
+	:root:not(.light) .integration-logo-item img {
 		mix-blend-mode: normal;
 	}
 }
@@ -609,7 +613,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Integrations Section: 3-Column Open Grid & Vertical Logo Stacks
+   Integrations Section: 2x2 Partner & Integration Logo Cards
    -------------------------------------------------------------------------- */
 #integrations .features {
 	display: grid;
@@ -618,142 +622,154 @@ body {
 	align-items: stretch;
 }
 
+@media (min-width: 768px) {
+	#integrations .features {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 #integrations .feature {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	padding: 28px;
+	padding: 24px 28px 28px;
 }
 
-#integrations .feature__title {
-	margin-block-start: 20px;
-	margin-block-end: 16px;
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-	#integrations .features {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 1024px) {
-	#integrations .features {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
-.integration-groups {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-
-.integration-chips {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-}
-
-.integration-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 14px;
-	border-radius: var(--radius-full);
-	background: var(--color-sunken);
-	border: 1px solid var(--color-border);
-	font-size: 13.5px;
-	font-weight: 500;
-	line-height: 1.25;
-	color: var(--color-text);
-	transition: border-color 180ms var(--ease-out);
-}
-
-.integration-chip:hover {
+#integrations .integration-card--soon {
+	border-style: dashed;
 	border-color: var(--color-border-strong);
 }
 
-.integration-chip img {
+.integration-card__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-block-end: 16px;
+	margin-block-end: 24px;
+	border-block-end: 1px solid var(--color-border);
+}
+
+#integrations .integration-card__title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--color-text);
+}
+
+.integration-soon-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	border-radius: var(--radius-full);
+	background: rgb(168 85 247 / 0.12);
+	color: #9333ea;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+:root.dark .integration-soon-pill {
+	background: rgb(192 132 252 / 0.18);
+	color: #d8b4fe;
+}
+
+.integration-logo-grid {
+	list-style: none;
+	margin: auto 0;
+	padding: 0;
+	display: grid;
+	gap: 24px 16px;
+	align-items: center;
+	justify-items: center;
+}
+
+.integration-logo-grid--cols-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.integration-logo-grid--cols-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.integration-logo-item {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 34px;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--color-text);
+	text-align: center;
+}
+
+.integration-logo-item--full {
+	grid-column: 1 / -1;
+}
+
+.integration-logo-item--wordmark .integration-logo-label {
+	font-size: 21px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.integration-logo-img {
 	width: auto;
-	max-width: 96px;
 	height: 24px;
+	max-width: 110px;
 	object-fit: contain;
 	flex: none;
 }
 
-.integration-chip--soon img {
-	max-width: 120px;
-	height: 26px;
+.integration-logo-img--standalone {
+	height: 28px;
+	max-width: 136px;
 }
 
-.integration-chip svg {
-	width: 18px;
-	height: 18px;
-	color: var(--shade-1, #3b66f5);
+.integration-logo-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	background: #0ea5e9;
+	color: #ffffff;
+	font-size: 15px;
 	flex: none;
 }
 
-.integration-soon-group {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	padding-block-start: 14px;
-	border-block-start: 1px dashed var(--color-border);
-}
-
-.integration-soon-label {
-	font-size: 11px;
+.integration-logo-accent {
+	color: #10b981;
 	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	color: var(--color-muted);
-}
-
-.integration-chip--soon {
-	background: transparent;
-	border-style: dashed;
-	color: var(--color-text-secondary);
-}
-
-.integrations-footer {
-	display: flex;
-	justify-content: center;
-	margin-block-start: 28px;
 }
 
 @media (max-width: 640px) {
-	.integration-chips {
-		display: grid;
+	#integrations .feature {
+		padding: 20px;
+	}
+
+	.integration-logo-grid--cols-3 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px;
 	}
 
-	.integration-chip {
-		width: 100%;
-		min-width: 0;
-		padding: 8px 10px;
-		font-size: 12.5px;
-		justify-content: flex-start;
+	.integration-logo-item {
+		font-size: 13px;
 	}
 
-	.integration-chip span {
-		min-width: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.integration-chip img {
-		max-width: 34px;
+	.integration-logo-img {
 		height: 20px;
+		max-width: 88px;
 	}
 
-	:root.dark .integration-chip:has(img),
-	:root:not(.light) .integration-chip:has(img) {
-		padding: 8px 10px;
+	.integration-logo-img--standalone {
+		height: 24px;
+		max-width: 116px;
 	}
 }
 

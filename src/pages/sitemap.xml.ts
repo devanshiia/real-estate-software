@@ -9,9 +9,13 @@ const STATIC_PATHS = [
 	"/features/marketing-automation",
 	"/features/post-sales",
 	"/integrations",
+	"/pricing",
 	"/compare/real-estate-crm-vs-generic-crm",
 	"/compare/real-estate-software-vs-excel-whatsapp",
+	"/about",
 	"/contact",
+	"/terms-of-service",
+	"/privacy-policy",
 ];
 
 const EXCLUDED_SLUGS = new Set([
@@ -52,7 +56,14 @@ export const GET: APIRoute = async ({ url }) => {
 
 	const urlEntries = Array.from(paths)
 		.map((path) => {
-			const priority = path === "/" ? "1.0" : path === "/contact" ? "0.9" : "0.8";
+			const priority =
+				path === "/"
+					? "1.0"
+					: path === "/contact" || path === "/pricing"
+						? "0.9"
+						: path === "/terms-of-service" || path === "/privacy-policy"
+							? "0.5"
+							: "0.8";
 			return `  <url>\n    <loc>${escapeXml(`${origin}${path}`)}</loc>\n    <priority>${priority}</priority>\n  </url>`;
 		})
 		.join("\n");
