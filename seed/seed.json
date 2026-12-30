@@ -1208,17 +1208,17 @@
 								{
 									"icon": "check",
 									"title": "Post-Sales and Handover",
-									"description": "Take every buyer from booking to possession with milestone checklists, assigned owners, and payment timelines."
+									"description": "Take every buyer from booking to possession with [post-sales handover](/features/post-sales) milestone checklists, assigned owners, and payment timelines."
 								},
 								{
 									"icon": "trend",
 									"title": "Marketing Automation",
-									"description": "Run automated drip campaigns, nurture dormant leads, and re-target interested buyers across channels."
+									"description": "Run automated drip campaigns, nurture dormant leads, and track ROI with [marketing automation](/features/marketing-automation)."
 								},
 								{
 									"icon": "zap",
 									"title": "Live Tower & Unit Inventory",
-									"description": "Track Available, Blocked, and Booked units across phases and towers with instant cost sheets and zero double-booking."
+									"description": "Track Available, Blocked, and Booked units in [inventory management](/features/inventory-management) with instant cost sheets and zero double-booking."
 								},
 								{
 									"icon": "file",
@@ -1228,7 +1228,7 @@
 								{
 									"icon": "users",
 									"title": "Channel Partner Management",
-									"description": "Register broker leads, protect lead ownership, and reconcile brokerage payouts without disputes."
+									"description": "Register broker leads, protect lead ownership, and reconcile payouts in [channel partner CRM](/features/channel-partner-crm)."
 								},
 								{
 									"icon": "globe",
@@ -1249,7 +1249,7 @@
 								{
 									"icon": "zap",
 									"title": "01 | Capture & Deduplicate",
-									"description": "Enquiries from Google Ads, Meta Ads, portals, walk-ins, and channel partners flow into one deduplicated lead record and route to the right executive."
+									"description": "Enquiries from Google Ads, Meta Ads, portals, walk-ins, and channel partners flow into one deduplicated lead record and route to [AI in pre-sales](/features/ai-pre-sales) or your sales team."
 								},
 								{
 									"icon": "clock",
@@ -1259,12 +1259,12 @@
 								{
 									"icon": "building",
 									"title": "03 | Live Inventory & Deal Closure",
-									"description": "Check real-time unit availability across projects and towers, block the unit without double-booking, generate cost sheets, and log source attribution."
+									"description": "Check [real-time unit availability](/features/inventory-management) across projects and towers, block the unit without double-booking, generate cost sheets, and log source attribution."
 								},
 								{
 									"icon": "check",
 									"title": "04 | Post-Sales, Handover & Payouts",
-									"description": "Transition closed deals directly into post-sales to track payment milestones, demand letters, documentation, key handover, and brokerage payouts."
+									"description": "Transition closed deals directly into [post-sales handover](/features/post-sales) to track payment milestones, demand letters, documentation, key handover, and [brokerage payouts](/features/channel-partner-crm)."
 								}
 							]
 						},
@@ -1278,7 +1278,7 @@
 							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Powered by **Beat AI**, our marketing intelligence layer connects your campaigns directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
 							"points": "**Instant Ad & Portal Lead Sync:** Real-time capture from Google Ads, Meta Lead Ads (Facebook & Instagram), and website forms.\n**Multi-Channel Nurture Flows:** Automated follow-up sequences across WhatsApp, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Revive dormant enquiries when new phases, offers, or price revisions launch.\n**Beat AI Decision & ROI Intelligence:** Score buyer propensity, model multi-touch attribution, and see which campaigns generate site visits and closed deals—not just raw clicks.",
 							"cta_label": "Explore Marketing & Lead Automation",
-							"cta_url": "/contact"
+							"cta_url": "/features/marketing-automation"
 						},
 						{
 							"_type": "marketing_split",
@@ -1287,7 +1287,7 @@
 							"anchor_id": "pre-sales-ai",
 							"eyebrow": "AI for Pre-Sales",
 							"headline": "24/7 Conversational AI That Qualifies Buyers and Books Visits",
-							"body": "Turn late-night and weekend enquiries into structured CRM records before your sales team steps in.",
+							"body": "Turn late-night and weekend enquiries into structured CRM records with [AI in Pre-Sales](/features/ai-pre-sales) before your sales team steps in.",
 							"points": "**Project Q&A & Brochures:** Shares verified pricing, floor plans, and location pins automatically.\n**Structured CRM Fields:** Logs budget, preferred location, BHK configuration, and timeline.\n**Calendar Visit Booking:** Confirms site-visit slots and sends reminders.\n**Full Handoff Context:** Passes the chat transcript, call summary, and requirement card to your rep.",
 							"cta_label": "Book a Live AI Demo",
 							"cta_url": "/contact"
@@ -1557,12 +1557,12 @@
 								{
 									"icon": "check",
 									"title": "1. Instant Ad & Property Portal Lead Sync",
-									"description": "Zero CSV downloads. Capture and deduplicate leads in real time from:\n- **Paid Ads:** Google Ads, Facebook & Instagram Lead Ads.\n- **Property Portals:** 99acres, MagicBricks, Housing.com (Coming Soon), and custom website forms.\n- **Offline & Walk-Ins:** QR check-ins and event/expo captures."
+									"description": "Zero CSV downloads. Connect your ad accounts via [Integrations](/integrations) to capture and deduplicate leads in real time from:\n- **Paid Ads:** Google Ads, Facebook & Instagram Lead Ads.\n- **Property Portals:** 99acres, MagicBricks, Housing.com (Coming Soon), and custom website forms.\n- **Offline & Walk-Ins:** QR check-ins and event/expo captures."
 								},
 								{
 									"icon": "check",
 									"title": "2. Multi-Channel AI Nurture Flows",
-									"description": "Keep every buyer warm from first click to site visit:\n- Trigger personalized WhatsApp, SMS, and email sequences based on project interest (e.g., 2 BHK vs. 3 BHK, investor vs. end-user).\n- Share construction updates, RERA milestones, and limited-period payment offers automatically."
+									"description": "Keep every buyer warm from first click to site visit, handing off seamlessly to [AI in Pre-Sales](/features/ai-pre-sales):\n- Trigger personalized WhatsApp, SMS, and email sequences based on project interest (e.g., 2 BHK vs. 3 BHK, investor vs. end-user).\n- Share construction updates, RERA milestones, and limited-period payment offers automatically."
 								},
 								{
 									"icon": "check",
@@ -1676,12 +1676,12 @@
 								{
 									"icon": "check",
 									"title": "3. Dedicated Channel Partner Portal & App Experience",
-									"description": "Empower brokers without exposing your internal CRM:\n- Partners register leads, check live permitted inventory, download approved marketing kits, and schedule client site visits.\n- Real-time visibility into lead progression (Registered → Site Visit Done → Booked → Agreement Registered)."
+									"description": "Empower brokers without exposing your internal CRM:\n- Partners register leads, check [live inventory](/features/inventory-management), download approved marketing kits, and schedule client site visits.\n- Real-time visibility into lead progression (Registered → Site Visit Done → Booked → Agreement Registered)."
 								},
 								{
 									"icon": "check",
 									"title": "4. Transparent Brokerage & Payout Tracking",
-									"description": "Turn channel partners into loyal advocates:\n- Auto-calculates eligible brokerage based on unit value, partner slab, and developer payout milestones (e.g., on 10% collection or agreement registration).\n- Tracks invoice submission, approval status, TDS, and disbursement history in one ledger."
+									"description": "Turn channel partners into loyal advocates:\n- Auto-calculates eligible brokerage based on unit value, partner slab, and [post-sales milestones](/features/post-sales) (e.g., on 10% collection or agreement registration).\n- Tracks invoice submission, approval status, TDS, and disbursement history in one ledger."
 								}
 							]
 						},
@@ -1795,7 +1795,7 @@
 								{
 									"icon": "check",
 									"title": "1. Live Tower, Floor & Unit Stacking Matrix",
-									"description": "Visualize your entire project inventory in an interactive, color-coded grid:\n- View Available, Blocked/On-Hold, Booked, Allotted, and Developer/Landowner Share units at a glance.\n- Filter instantly by tower, floor range, facing, carpet/super built-up area, and BHK configuration.\n- Sync availability across internal sales teams and authorized channel partners in real time."
+									"description": "Visualize your entire project inventory in an interactive, color-coded grid:\n- View Available, Blocked/On-Hold, Booked, Allotted, and Developer/Landowner Share units at a glance.\n- Filter instantly by tower, floor range, facing, carpet/super built-up area, and BHK configuration.\n- Sync availability across internal sales teams and [authorized channel partners](/features/channel-partner-crm) in real time."
 								},
 								{
 									"icon": "check",
@@ -1805,7 +1805,7 @@
 								{
 									"icon": "check",
 									"title": "3. Controlled Unit Blocking & Approval Workflows",
-									"description": "Keep negotiations fast without losing governance:\n- Sales reps can request a temporary Unit Block with an automatic expiry timer (e.g., 24 or 48 hours).\n- Configurable manager approval for special discounts, price overrides, or extended holds.\n- Automatic release back to Available if booking token/KYC is not completed before expiry."
+									"description": "Keep negotiations fast without losing governance:\n- Sales reps can request a temporary Unit Block with an automatic expiry timer (e.g., 24 or 48 hours).\n- Configurable manager approval for special discounts, price overrides, or extended holds.\n- Automatic release back to Available if [booking and KYC](/features/post-sales) is not completed before expiry."
 								},
 								{
 									"icon": "check",
@@ -1933,7 +1933,7 @@
 								{
 									"icon": "check",
 									"title": "2. Automated AI Voice Calling",
-									"description": "Never miss a hot inquiry during launch weekends or peak campaign hours.\n- Places instant outbound AI qualification calls or handles inbound missed calls via cloud telephony (Exotel integration).\n- Confirms buyer intent, budget band, and preferred visit slot in a natural conversational flow.\n- Logs full call recordings, transcripts, and structured summaries directly to the lead timeline."
+									"description": "Never miss a hot inquiry during launch weekends or peak campaign hours.\n- Places instant outbound AI qualification calls or handles inbound missed calls via cloud telephony ([Exotel integration](/integrations)).\n- Confirms buyer intent, budget band, and preferred visit slot in a natural conversational flow.\n- Logs full call recordings, transcripts, and structured summaries directly to the lead timeline."
 								},
 								{
 									"icon": "check",
@@ -1943,7 +1943,7 @@
 								{
 									"icon": "check",
 									"title": "4. Automated Site-Visit Booking & Calendar Sync",
-									"description": "Move buyers from inquiry to showroom without back-and-forth calls.\n- Offers live available slots and confirms site visits inside WhatsApp or on call.\n- Sends automated WhatsApp/SMS reminders, Google Maps directions, and digital lounge check-in OTPs.\n- Routes confirmed visits to the assigned relationship manager with round-robin or territory rules."
+									"description": "Move buyers from [marketing campaigns](/features/marketing-automation) and inquiry to showroom without back-and-forth calls.\n- Offers live available slots and confirms site visits inside WhatsApp or on call.\n- Sends automated WhatsApp/SMS reminders, Google Maps directions, and digital lounge check-in OTPs.\n- Routes confirmed visits to the assigned relationship manager with round-robin or territory rules."
 								},
 								{
 									"icon": "check",
@@ -2100,12 +2100,12 @@
 								{
 									"icon": "check",
 									"title": "1. Digital Booking, Multi-Applicant KYC & Documentation",
-									"description": "Transition seamlessly from unit block to confirmed allotment:\n- Capture primary and co-applicant KYC (PAN, Aadhaar, address proofs, photographs) digitally.\n- Auto-generate branded Booking Forms, Allotment Letters, Welcome Kits, and Bank Loan NOCs using locked cost-sheet data.\n- Maintain a centralized, unit-wise document vault with status tracking (Pending → Verified → Registered)."
+									"description": "Transition seamlessly from [unit block](/features/inventory-management) to confirmed allotment:\n- Capture primary and co-applicant KYC (PAN, Aadhaar, address proofs, photographs) digitally.\n- Auto-generate branded Booking Forms, Allotment Letters, Welcome Kits, and Bank Loan NOCs using locked cost-sheet data.\n- Maintain a centralized, unit-wise document vault with status tracking (Pending → Verified → Registered)."
 								},
 								{
 									"icon": "check",
 									"title": "2. Automated Demand Letters & Payment Milestone Tracking",
-									"description": "Accelerate collections without manual follow-up spreadsheets:\n- Supports Construction-Linked Plans (CLP), Time-Linked, and custom milestone schedules.\n- Automatically triggers itemized Demand Letters and Payment Receipts via WhatsApp and email when construction stages complete.\n- Real-time ledger per unit showing total consideration, received amounts, overdue balances, and GST/TDS breakdowns."
+									"description": "Accelerate collections and [channel partner payouts](/features/channel-partner-crm) without manual follow-up spreadsheets:\n- Supports Construction-Linked Plans (CLP), Time-Linked, and custom milestone schedules.\n- Automatically triggers itemized Demand Letters and Payment Receipts via WhatsApp and email when construction stages complete.\n- Real-time ledger per unit showing total consideration, received amounts, overdue balances, and GST/TDS breakdowns."
 								},
 								{
 									"icon": "check",

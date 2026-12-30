@@ -14,8 +14,23 @@ const segments = toInlineSegments(Astro.props.text);
 			<strong>{seg.text}</strong>
 		) : seg.kind === "accent" ? (
 			<em class="headline-accent">{seg.text}</em>
+		) : seg.kind === "link" && seg.href ? (
+			<a href={seg.href} class="rich-inline-link">{seg.text}</a>
 		) : (
 			seg.text
 		),
 	)
 }
+
+<style>
+	.rich-inline-link {
+		color: var(--color-text);
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.rich-inline-link:hover {
+		text-decoration: none;
+		opacity: 0.8;
+	}
+</style>

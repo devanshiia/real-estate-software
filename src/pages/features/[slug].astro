@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-iconset/components";
 import { decodeSlug, getEmDashEntry, getSeoMeta, sanitizeHref } from "emdash";
+import RichInline from "../../components/RichInline.astro";
 import FAQ from "../../components/blocks/FAQ.astro";
 import Base from "../../layouts/Base.astro";
 import { heroSeoDefaults } from "../../utils/page";
@@ -734,7 +735,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 											>
 												<div class="cap-row__copy">
 													<h3>{item.title}</h3>
-													{intro && <p class="feature-cap-card__intro">{intro}</p>}
+													{intro && <p class="feature-cap-card__intro"><RichInline text={intro} /></p>}
 													{bullets.length > 0 && (
 														<ul class="feature-cap-list">
 															{bullets.map((bullet) => {
@@ -747,10 +748,10 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 																		<span>
 																			{prefix ? (
 																				<>
-																					<strong>{prefix}</strong> {rest}
+																					<strong>{prefix}</strong> <RichInline text={rest} />
 																				</>
 																			) : (
-																				rest
+																				<RichInline text={rest} />
 																			)}
 																		</span>
 																	</li>
