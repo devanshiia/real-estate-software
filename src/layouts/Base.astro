@@ -6,6 +6,7 @@ import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveSiteIdentity } from "../utils/site";
 import { getSeoOverride } from "../utils/seo";
+import { isStagingHostname } from "../utils/staging";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -58,6 +59,7 @@ const fullTitle = seoOverride
       : `${title} ${titleSeparator} ${siteTitle}`
     : siteTitle;
 const effectiveDescription = seoOverride?.description ?? (description || siteTagline || undefined);
+const effectiveRobots = isStagingHostname(Astro.url.hostname) ? "noindex, nofollow" : robots;
 const WHITESPACE = /\s+/;
 const HIDDEN_NAV_URLS = new Set(["/blogs"]);
 const HIDDEN_NAV_LABELS = new Set(["blog", "blogs"]);
@@ -106,7 +108,7 @@ const pageCtx = createPublicPageContext({
   canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname}`,
   image: effectiveImage,
   content,
-  seo: { ogImage: effectiveImage, robots },
+  seo: { ogImage: effectiveImage, robots: effectiveRobots },
   siteName: siteTitle,
 });
 
