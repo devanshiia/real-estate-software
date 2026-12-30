@@ -233,96 +233,92 @@ const iconMap: Record<string, string> = {
 			) : (
 				<ul class="features" role="list">
 			{
+				isIntegrations ? (
+					Object.entries(integrationLogos).map(([title, integrationGroup]) => (
+						<li
+							class:list={[
+								"card",
+								{ "card--lift": !integrationGroup.comingSoon },
+								"feature",
+								{ "integration-card--soon": integrationGroup.comingSoon },
+							]}
+						>
+							<div class="integration-card__header">
+								<h3 class="feature__title integration-card__title">{title}</h3>
+								{integrationGroup.comingSoon && (
+									<span class="integration-soon-pill">Coming Soon</span>
+								)}
+							</div>
+							<ul
+								class:list={[
+									"integration-logo-grid",
+									`integration-logo-grid--cols-${integrationGroup.columns}`,
+								]}
+								role="list"
+							>
+								{integrationGroup.items.map((partner) => (
+									<li
+										class:list={[
+											"integration-logo-item",
+											{ "integration-logo-item--full": partner.spanFull },
+											{ "integration-logo-item--wordmark": !partner.logo && !partner.icon },
+										]}
+									>
+										{partner.logo ? (
+											<img
+												src={partner.logo}
+												alt={partner.name}
+												width={partner.hideLabel ? 136 : 110}
+												height={partner.hideLabel ? 28 : 24}
+												class:list={[
+													"integration-logo-img",
+													{ "integration-logo-img--standalone": partner.hideLabel },
+												]}
+												loading="lazy"
+												decoding="async"
+											/>
+										) : partner.icon ? (
+											<span class="integration-logo-icon" aria-hidden="true">
+												<Icon name={partner.icon} />
+											</span>
+										) : null}
+										{!partner.hideLabel && (
+											<span
+												class="integration-logo-label"
+												style={partner.wordmarkColor ? `color: ${partner.wordmarkColor}` : undefined}
+											>
+												{partner.label ?? partner.name}
+												{partner.accentLabel && (
+													<span class="integration-logo-accent"> {partner.accentLabel}</span>
+												)}
+											</span>
+										)}
+									</li>
+								))}
+							</ul>
+						</li>
+					))
+				) : (
 				features.map((feature, idx) => {
 					const title = isProblem ? feature.title.replace(/^\d+\.\s*/, "") : feature.title;
-					const integrationGroup = isIntegrations ? integrationLogos[feature.title] : undefined;
-					if (isIntegrations && !integrationGroup) {
-						return null;
-					}
 					const points = isProblem
 						? feature.description.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
 						: [];
 					return (
-						<li
-							class:list={[
-								"card",
-								{ "card--lift": !integrationGroup?.comingSoon },
-								"feature",
-								{ "integration-card--soon": integrationGroup?.comingSoon },
-							]}
-						>
+						<li class="card card--lift feature">
 							{isProblem && (
 								<span class="feature__num" aria-hidden="true">
 									{idx + 1}
 								</span>
 							)}
-							{!isIntegrations && (
-								<span class="icon-tile" aria-hidden="true">
-									<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
-								</span>
-							)}
-							{isIntegrations ? (
-								<div class="integration-card__header">
-									<h3 class="feature__title integration-card__title">{title}</h3>
-									{integrationGroup?.comingSoon && (
-										<span class="integration-soon-pill">Coming Soon</span>
-									)}
-								</div>
-							) : (
-								<h3 class="feature__title">{title}</h3>
-							)}
+							<span class="icon-tile" aria-hidden="true">
+								<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+							</span>
+							<h3 class="feature__title">{title}</h3>
 							{isProblem ? (
 								<ul class="feature__points">
 									{points.map((point) => (
 										<li><RichInline text={point} /></li>
-									))}
-								</ul>
-							) : integrationGroup ? (
-								<ul
-									class:list={[
-										"integration-logo-grid",
-										`integration-logo-grid--cols-${integrationGroup.columns}`,
-									]}
-									role="list"
-								>
-									{integrationGroup.items.map((partner) => (
-										<li
-											class:list={[
-												"integration-logo-item",
-												{ "integration-logo-item--full": partner.spanFull },
-												{ "integration-logo-item--wordmark": !partner.logo && !partner.icon },
-											]}
-										>
-											{partner.logo ? (
-												<img
-													src={partner.logo}
-													alt={partner.name}
-													width={partner.hideLabel ? 136 : 110}
-													height={partner.hideLabel ? 28 : 24}
-													class:list={[
-														"integration-logo-img",
-														{ "integration-logo-img--standalone": partner.hideLabel },
-													]}
-													loading="lazy"
-													decoding="async"
-												/>
-											) : partner.icon ? (
-												<span class="integration-logo-icon" aria-hidden="true">
-													<Icon name={partner.icon} />
-												</span>
-											) : null}
-											{!partner.hideLabel && (
-												<span
-													class="integration-logo-label"
-													style={partner.wordmarkColor ? `color: ${partner.wordmarkColor}` : undefined}
-												>
-													{partner.label ?? partner.name}
-													{partner.accentLabel && (
-														<span class="integration-logo-accent"> {partner.accentLabel}</span>
-													)}
-												</span>
-											)}
-										</li>
 									))}
 								</ul>
 							) : (
@@ -333,6 +329,7 @@ const iconMap: Record<string, string> = {
 						</li>
 					);
 				})
+				)
 			}
 				</ul>
 			)
