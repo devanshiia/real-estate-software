@@ -1005,28 +1005,38 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Features",
-					"url": "/#ai-features"
+					"label": "Marketing Automation",
+					"url": "/features/marketing-automation"
 				},
 				{
 					"type": "custom",
-					"label": "Integration",
-					"url": "/#integrations"
+					"label": "Channel Partner CRM",
+					"url": "/features/channel-partner-crm"
+				},
+				{
+					"type": "custom",
+					"label": "Inventory Management",
+					"url": "/features/inventory-management"
+				},
+				{
+					"type": "custom",
+					"label": "AI in Pre-Sales",
+					"url": "/features/ai-pre-sales"
+				},
+				{
+					"type": "custom",
+					"label": "Post Sales",
+					"url": "/features/post-sales"
+				},
+				{
+					"type": "custom",
+					"label": "Integrations",
+					"url": "/integrations"
 				},
 				{
 					"type": "custom",
 					"label": "Pricing",
 					"url": "/pricing"
-				},
-				{
-					"type": "custom",
-					"label": "Real Estate CRM vs Generic CRM",
-					"url": "/compare/real-estate-crm-vs-generic-crm"
-				},
-				{
-					"type": "custom",
-					"label": "Real Estate Software vs Excel & WhatsApp",
-					"url": "/compare/real-estate-software-vs-excel-whatsapp"
 				}
 			]
 		},
@@ -1038,6 +1048,11 @@
 					"type": "custom",
 					"label": "About Us",
 					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Security",
+					"url": "/#security"
 				},
 				{
 					"type": "custom",
