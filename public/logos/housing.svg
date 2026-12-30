@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 44" fill="none">
+  <rect x="2" y="6" width="32" height="32" rx="8" fill="#5E23DC"/>
+  <path d="M18 13L9 20.5V30H14.5V23.5H21.5V30H27V20.5L18 13Z" fill="#FFC72C"/>
+  <text x="43" y="29" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="21" letter-spacing="-0.4" fill="#1F2937">housing<tspan fill="#5E23DC">.com</tspan></text>
+</svg>

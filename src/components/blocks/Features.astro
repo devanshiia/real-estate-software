@@ -18,22 +18,44 @@ const isHowItWorks = anchor_id === "how-it-works";
 const isAiFeatures = anchor_id === "ai-features";
 const isOperations = anchor_id === "operations";
 
-const integrationLogos: Record<string, Array<{ name: string; logo?: string; wide?: boolean }>> = {
+const integrationLogos: Record<string, Array<{ name: string; label?: string; logo?: string; wide?: boolean; icon?: string; soon?: boolean }>> = {
 	"Communication & Telephony": [
-		{ name: "WhatsApp Business API", logo: "/logos/whatsapp-business.png" },
+		{ name: "WhatsApp Business API", label: "WhatsApp Business", logo: "/logos/whatsapp-business.png" },
 		{
 			name: "Exotel (Cloud Telephony & Call Recording)",
+			label: "Exotel",
 			logo: "/logos/exotel.png",
 			wide: true,
 		},
+		{ name: "MCUBE (Cloud Telephony)", label: "MCUBE", logo: "/logos/mcube.png", wide: true },
+		{ name: "Zoho Mail", label: "Zoho Mail", logo: "/logos/zoho-mail.svg", wide: true },
+		{ name: "Google Workspace", label: "Google Workspace", logo: "/logos/google-workspace.png" },
+		{ name: "Microsoft 365", label: "Microsoft 365", logo: "/logos/microsoft-365.svg" },
+		{ name: "Amazon SES", label: "Amazon SES", logo: "/logos/amazon-ses.svg" },
+		{ name: "SendGrid", label: "SendGrid", logo: "/logos/sendgrid.svg" },
+		{ name: "Mailgun", label: "Mailgun", logo: "https://cdn.simpleicons.org/mailgun/F06B66" },
+		{ name: "Brevo", label: "Brevo", logo: "https://cdn.simpleicons.org/brevo/0B996E" },
+		{ name: "MSG91 & Textlocal (SMS Gateways)", label: "MSG91 & Textlocal", icon: "ph:chat-circle" },
 	],
 	"Marketing & Lead Generation": [
-		{ name: "Google Ads", logo: "/logos/google-ads.png", wide: true },
-		{ name: "Facebook & Meta Lead Ads", logo: "https://cdn.simpleicons.org/meta/0081FB" },
-		{ name: "Property Portals & Website Forms" },
+		{ name: "Google Ads & Offline Conversions", label: "Google Ads", logo: "/logos/google-ads.png", wide: true },
+		{ name: "Meta", label: "Meta", logo: "https://cdn.simpleicons.org/meta/0081FB" },
+		{ name: "Facebook Lead Ads", label: "Facebook Lead Ads", logo: "https://cdn.simpleicons.org/facebook/0866FF" },
+		{ name: "Instagram Lead Ads", label: "Instagram Lead Ads", logo: "https://cdn.simpleicons.org/instagram/E4405F" },
+		{ name: "Website & Landing Page Forms", label: "Website & Landing Forms", icon: "ph:code" },
+		{ name: "99acres (Coming Soon)", label: "99acres", logo: "/logos/99acres.svg", wide: true, soon: true },
+		{ name: "MagicBricks (Coming Soon)", label: "MagicBricks", logo: "/logos/magicbricks.svg", wide: true, soon: true },
+		{ name: "Housing.com (Coming Soon)", label: "Housing.com", logo: "/logos/housing.svg", wide: true, soon: true },
 	],
 	"Enterprise & CRM Ecosystem": [
-		{ name: "Zoho Mail", logo: "/logos/zoho-mail.svg", wide: true },
+		{ name: "SAP", label: "SAP", logo: "/logos/sap.svg" },
+		{ name: "Zoho", label: "Zoho", logo: "/logos/zoho.svg", wide: true },
+		{ name: "Salesforce", label: "Salesforce", logo: "/logos/salesforce.png" },
+		{ name: "CRE Matrix", label: "CRE Matrix", logo: "/logos/cre-matrix.png", wide: true },
+		{ name: "PropVR", label: "PropVR", logo: "/logos/propvr.png", wide: true },
+		{ name: "FloorTap", label: "FloorTap", logo: "/logos/floortap.png", wide: true },
+		{ name: "HomeCapital", label: "HomeCapital", logo: "/logos/homecapital.png", wide: true },
+		{ name: "The Phygital Studio", label: "The Phygital Studio", logo: "/logos/the-phygital-studio.png", wide: true },
 	],
 	"PropTech Partner Integrations": [],
 };
@@ -248,11 +270,9 @@ const iconMap: Record<string, string> = {
 									{idx + 1}
 								</span>
 							)}
-							{!isIntegrations && (
-								<span class="icon-tile" aria-hidden="true">
-									<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
-								</span>
-							)}
+							<span class="icon-tile" aria-hidden="true">
+								<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
+							</span>
 							<h3 class="feature__title">{title}</h3>
 							{isProblem ? (
 								<ul class="feature__points">
@@ -261,37 +281,55 @@ const iconMap: Record<string, string> = {
 									))}
 								</ul>
 							) : isIntegrations && integrationLogos[feature.title] ? (
-								<ul class="integration-chips" role="list">
-									{integrationLogos[feature.title].map((partner) => (
-										<li
-											class:list={[
-												"integration-chip",
-												{
-													"integration-chip--logo-only": Boolean(partner.logo),
-													"integration-chip--wide": Boolean(partner.wide),
-												},
-											]}
-											title={partner.name}
-										>
-											{partner.logo ? (
-												<img
-													src={partner.logo}
-													alt={partner.name}
-													title={partner.name}
-													width="28"
-													height="28"
-													loading="lazy"
-													decoding="async"
-												/>
-											) : (
-												<>
-													<Icon name="ph:globe" aria-hidden="true" />
-													<span>{partner.name}</span>
-												</>
-											)}
-										</li>
-									))}
-								</ul>
+								<div class="integration-groups">
+									<ul class="integration-chips" role="list">
+										{integrationLogos[feature.title]
+											.filter((p) => !p.soon)
+											.map((partner) => (
+												<li class="integration-chip">
+													{partner.logo ? (
+														<img
+															src={partner.logo}
+															alt={partner.name}
+															width="18"
+															height="18"
+															loading="lazy"
+															decoding="async"
+														/>
+													) : (
+														<Icon name={partner.icon ?? "ph:globe"} aria-hidden="true" />
+													)}
+													<span>{partner.label ?? partner.name}</span>
+												</li>
+											))}
+									</ul>
+									{integrationLogos[feature.title].some((p) => p.soon) && (
+										<div class="integration-soon-group">
+											<span class="integration-soon-label">Coming Soon</span>
+											<ul class="integration-chips" role="list">
+												{integrationLogos[feature.title]
+													.filter((p) => p.soon)
+													.map((partner) => (
+														<li class="integration-chip integration-chip--soon">
+															{partner.logo ? (
+																<img
+																	src={partner.logo}
+																	alt={partner.name}
+																	width="18"
+																	height="18"
+																	loading="lazy"
+																	decoding="async"
+																/>
+															) : (
+																<Icon name={partner.icon ?? "ph:clock"} aria-hidden="true" />
+															)}
+															<span>{partner.label ?? partner.name}</span>
+														</li>
+													))}
+											</ul>
+										</div>
+									)}
+								</div>
 							) : (
 								toParagraphs(feature.description).map((paragraph) => (
 									<p class="feature__description"><RichInline text={paragraph} /></p>
@@ -310,6 +348,16 @@ const iconMap: Record<string, string> = {
 					{toParagraphs(outro).map((paragraph, idx) => (
 						<p class={idx === 0 ? "features__outro-lead" : undefined}>{paragraph}</p>
 					))}
+				</div>
+			)
+		}
+		{
+			isIntegrations && (
+				<div class="integrations-footer">
+					<a href="/integrations" class="btn btn-secondary">
+						<span>Explore all integrations</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
 				</div>
 			)
 		}

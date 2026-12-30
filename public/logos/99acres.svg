@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none">
+  <rect x="2" y="4" width="44" height="36" rx="8" fill="#0066CC"/>
+  <text x="24" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" fill="#FFFFFF">99</text>
+  <text x="56" y="29" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.4" fill="#0066CC">acres</text>
+</svg>

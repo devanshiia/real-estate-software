@@ -1192,8 +1192,8 @@
 								},
 								{
 									"icon": "zap",
-									"title": "AI Calling & Site-Visit Automation",
-									"description": "Make automated outbound/inbound AI calls, confirm site visits, and send reminders without manual dialing."
+									"title": "Live Tower & Unit Inventory",
+									"description": "Track Available, Blocked, and Booked units across phases and towers with instant cost sheets and zero double-booking."
 								},
 								{
 									"icon": "file",
@@ -1207,8 +1207,8 @@
 								},
 								{
 									"icon": "globe",
-									"title": "WhatsApp Business Automation",
-									"description": "Turn India's highest-response messaging app into a structured, trackable sales channel."
+									"title": "Site-Visit & Rep Coordination",
+									"description": "Assign relationship managers, track showroom check-ins, and log every visit outcome directly on the buyer record."
 								}
 							]
 						},
@@ -1223,23 +1223,23 @@
 							"features": [
 								{
 									"icon": "zap",
-									"title": "01 | Capture & Instant AI Qualification",
-									"description": "Enquiries from property portals, Google Ads, Meta Ads, walk-ins, and channel partners flow into one central lead record. Inbuilt AI immediately responds via WhatsApp and voice call, captures budget, configuration, and timeline, removes duplicates, and assigns qualified buyers to the right executive."
+									"title": "01 | Capture & Deduplicate",
+									"description": "Enquiries from Google Ads, Meta Ads, portals, walk-ins, and channel partners flow into one deduplicated lead record and route to the right executive."
 								},
 								{
 									"icon": "clock",
-									"title": "02 | Guided Follow-Ups & Site-Visit Scheduling",
-									"description": "Sales reps work from a single timeline showing every call recording, WhatsApp chat, and ad source. Automated nurture sequences keep buyers warm, while AI books site visits, assigns the right relationship manager, and sends WhatsApp location pins and reminders."
+									"title": "02 | Qualify & Schedule Visits",
+									"description": "Automated follow-ups keep buyers warm from a single timeline while confirmed site visits sync to your relationship manager's calendar."
 								},
 								{
 									"icon": "building",
-									"title": "03 | Live Inventory Sync & Deal Closure",
-									"description": "During the site visit or negotiation, teams check real-time unit availability across projects and towers from the same screen. Once a buyer decides, block the unit instantly without double-booking, generate cost sheets, and log the deal with full source or broker attribution."
+									"title": "03 | Live Inventory & Deal Closure",
+									"description": "Check real-time unit availability across projects and towers, block the unit without double-booking, generate cost sheets, and log source attribution."
 								},
 								{
 									"icon": "check",
-									"title": "04 | Seamless Post-Sales, Handover & Payouts",
-									"description": "Instead of starting over on spreadsheets, the closed deal transitions directly into post-sales inside the same CRM. Track payment schedules, demand letters, documentation, and key handover or track developer invoices and brokerage payouts for agency teams."
+									"title": "04 | Post-Sales, Handover & Payouts",
+									"description": "Transition closed deals directly into post-sales to track payment milestones, demand letters, documentation, key handover, and brokerage payouts."
 								}
 							]
 						},
@@ -1251,7 +1251,7 @@
 							"eyebrow": "AI Marketing Automation",
 							"headline": "Run Smarter Campaigns. Connect Ad Spend Directly to Site Visits.",
 							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Connect your marketing directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
-							"points": "**Instant Ad & Portal Lead Sync:** Zero-delay capture from Google Ads, Meta Lead Ads (Facebook & Instagram), website forms, and property portals.\n**Multi-Channel AI Nurture Flows:** Automated follow-up sequences across WhatsApp, AI voice calls, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Automatically revive old or unresponsive enquiries when new inventory, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See exactly which campaigns, ad sets, and portals generate site visits and closed deals not just raw clicks.",
+							"points": "**Instant Ad & Portal Lead Sync:** Real-time capture from Google Ads, Meta Lead Ads (Facebook & Instagram), and website forms.\n**Multi-Channel Nurture Flows:** Automated follow-up sequences across WhatsApp, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Revive dormant enquiries when new phases, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See which campaigns and ad sets generate site visits and closed deals—not just raw clicks.",
 							"cta_label": "Explore Marketing & Lead Automation",
 							"cta_url": "/contact"
 						},
@@ -1262,8 +1262,8 @@
 							"anchor_id": "pre-sales-ai",
 							"eyebrow": "AI for Pre-Sales",
 							"headline": "24/7 Conversational AI That Qualifies Buyers and Books Visits",
-							"body": "Buyers enquire late at night, during lunch breaks, and over weekends. Our inbuilt conversational AI across WhatsApp and Voice ensures no buyer ever waits in a queue.",
-							"points": "**Natural Conversations on WhatsApp & Voice:** Engages inbound and outbound enquiries naturally, answers project FAQs, and shares brochures or floor plans instantly.\n**Structured Requirement Capture:** Automatically logs budget, preferred location, unit configuration, and purchase timeline directly into the CRM fields.\n**Direct Calendar & Visit Scheduling:** Checks rep availability, books the site visit, and triggers automated WhatsApp confirmations and reminders.\n**Context-Rich Agent Handoff:** When a buyer is ready to speak with a human or arrives on site, your sales rep gets the full chat transcript, call summary, and requirement card.",
+							"body": "Turn late-night and weekend enquiries into structured CRM records before your sales team steps in.",
+							"points": "**Project Q&A & Brochures:** Shares verified pricing, floor plans, and location pins automatically.\n**Structured CRM Fields:** Logs budget, preferred location, BHK configuration, and timeline.\n**Calendar Visit Booking:** Confirms site-visit slots and sends reminders.\n**Full Handoff Context:** Passes the chat transcript, call summary, and requirement card to your rep.",
 							"cta_label": "Book a Live AI Demo",
 							"cta_url": "/contact"
 						},
@@ -1279,17 +1279,17 @@
 								{
 									"icon": "plug",
 									"title": "Communication & Telephony",
-									"description": "WhatsApp Business API, Exotel (Cloud Telephony & Call Recording)"
+									"description": "WhatsApp Business API, Exotel (Cloud Telephony & Call Recording), MCUBE (Cloud Telephony), SMS Gateways (MSG91 & Textlocal), and Email Providers (Zoho Mail, Google Workspace, Microsoft 365, Amazon SES, SendGrid, Mailgun, Brevo)"
 								},
 								{
 									"icon": "trend",
 									"title": "Marketing & Lead Generation",
-									"description": "Google Ads, Facebook & Meta Lead Ads, Property Portals & Website Forms"
+									"description": "Google Ads & Offline Conversions, Facebook & Instagram Lead Ads (Meta), Website & Landing Page Forms, and Property Portals (99acres, MagicBricks, Housing.com — Coming Soon)"
 								},
 								{
 									"icon": "cloud",
 									"title": "Enterprise & CRM Ecosystem",
-									"description": "Zoho Mail"
+									"description": "SAP, Zoho, Salesforce, CRE Matrix, PropVR, FloorTap, HomeCapital, and The Phygital Studio"
 								}
 							]
 						},
@@ -1564,7 +1564,7 @@
 								},
 								{
 									"question": "Do we need to replace our existing ad agency?",
-									"answer": "No. Agencies love Beat AI and campaign ROI dashboards because they can optimize creatives based on actual site-visit and booking quality rather than guesswork."
+									"answer": "No. Agencies can use Beat AI and campaign ROI dashboards to optimize creatives based on actual site-visit and booking quality rather than guesswork."
 								}
 							]
 						},
@@ -1856,7 +1856,7 @@
 							"_key": "hero",
 							"eyebrow": "AI in Pre-Sales",
 							"headline": "AI Pre-Sales Software Built for Indian Real Estate",
-							"subheadline": "Respond in under 10 seconds, qualify buyers 24/7 on WhatsApp and Voice, and book confirmed site visits directly into your sales team's calendar.",
+							"subheadline": "Respond immediately, qualify buyers 24/7 on WhatsApp and Voice, and book confirmed site visits directly into your sales team's calendar.",
 							"primary_cta_label": "Book a Free Demo",
 							"primary_cta_url": "/contact",
 							"secondary_cta_label": "See How It Works",
@@ -1873,7 +1873,7 @@
 								{
 									"icon": "moon",
 									"title": "After-Hours Drop-Off",
-									"description": "40%+ of property inquiries arrive evenings and weekends on 99acres, MagicBricks, Housing.com (Coming Soon), and Meta Ads when calling floors are offline."
+									"description": "High-intent property inquiries often arrive evenings and weekends on 99acres, MagicBricks, Housing.com (Coming Soon), and Meta Ads when calling floors are offline."
 								},
 								{
 									"icon": "clock",
@@ -1903,7 +1903,7 @@
 								{
 									"icon": "check",
 									"title": "1. 24/7 WhatsApp Business AI Conversations",
-									"description": "Engage every new lead on WhatsApp within seconds without hidden per-message API markups.\n- Answers project, pricing, carpet area, and RERA questions using verified project data (zero hallucination).\n- Automatically shares approved brochures, 2/3/4 BHK floor plans, and location pins.\n- Handles natural, multi-turn conversations in English and regional preferences."
+									"description": "Engage every new lead on WhatsApp within seconds without hidden per-message API markups.\n- Answers project, pricing, carpet area, and RERA questions grounded in your verified project data.\n- Automatically shares approved brochures, 2/3/4 BHK floor plans, and location pins.\n- Handles natural, multi-turn conversations in English and regional preferences."
 								},
 								{
 									"icon": "check",
