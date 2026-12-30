@@ -62,8 +62,8 @@ const fullTitle = seoOverride
 const effectiveDescription = seoOverride?.description ?? (description || siteTagline || undefined);
 const effectiveRobots = isStagingHostname(Astro.url.hostname) ? "noindex, nofollow" : robots;
 const WHITESPACE = /\s+/;
-const HIDDEN_NAV_URLS = new Set(["/blogs"]);
-const HIDDEN_NAV_LABELS = new Set(["blog", "blogs"]);
+const HIDDEN_NAV_URLS = new Set(["/blogs", "/about", "/about-us"]);
+const HIDDEN_NAV_LABELS = new Set(["blog", "blogs", "about", "about us"]);
 const isHiddenMenuItem = (item: { url?: string | null; label?: string | null }) => {
   const url = item.url?.trim().toLowerCase() ?? "";
   const label = item.label?.trim().toLowerCase() ?? "";
