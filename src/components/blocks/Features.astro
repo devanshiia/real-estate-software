@@ -53,14 +53,14 @@ const integrationLogos: Record<string, IntegrationGroupConfig> = {
 			{ name: "Zoho Mail", logo: "/logos/zoho-mail.svg", hideLabel: true },
 			{ name: "Amazon SES", logo: "/logos/amazon-ses.svg", hideLabel: true },
 			{ name: "SendGrid", label: "SendGrid", logo: "/logos/sendgrid.svg", wordmarkColor: "#1A82E2" },
-			{ name: "Mailgun", label: "mailgun", logo: "https://cdn.simpleicons.org/mailgun/C42026", wordmarkColor: "#C42026" },
+			{ name: "Mailgun", label: "mailgun", logo: "/logos/mailgun.svg", wordmarkColor: "#C42026" },
 			{ name: "Brevo", label: "Brevo", wordmarkColor: "#0B996E", spanFull: true },
 		],
 	},
 	"Lead Capture & Ad Platforms": {
 		columns: 2,
 		items: [
-			{ name: "Meta", label: "Meta", logo: "https://cdn.simpleicons.org/meta/0081FB" },
+			{ name: "Meta", label: "Meta", logo: "/logos/meta.svg" },
 			{ name: "Google Ads", label: "Google Ads", logo: "/logos/google-ads.svg" },
 		],
 	},
@@ -230,43 +230,6 @@ const iconMap: Record<string, string> = {
 						</div>
 					</div>
 				</div>
-			) : isOperations ? (
-				<div class="ops-stage" style={`--orbit-count: ${features.length};`}>
-					<div class="ops-track-circle" aria-hidden="true" />
-					<div class="ops-hub">
-						<img
-							src="/brand/icon-mark-transparent.webp"
-							alt="Real Estate Software"
-							title="Real Estate Software"
-							class="ops-hub__mark"
-							width="44"
-							height="44"
-						/>
-						<span class="ops-hub__badge">One Platform</span>
-						<h3 class="ops-hub__title">Real Estate Software</h3>
-						<span class="ops-hub__sub">All 6 modules connected</span>
-					</div>
-					<ul class="ops-orbit-ring" role="list">
-						{features.map((feature, idx) => (
-							<li class="ops-orbit-item" style={`--i: ${idx};`}>
-								<span class="ops-spoke" aria-hidden="true" />
-								<div class="ops-card-pos">
-									<div class="card feature ops-card">
-										<span class="icon-tile" aria-hidden="true">
-											<Icon name={iconMap[feature.icon] ?? "ph:sparkle"} />
-										</span>
-										<h3 class="feature__title">{feature.title}</h3>
-										{toParagraphs(feature.description).map((paragraph) => (
-											<p class="feature__description">
-												<RichInline text={paragraph} />
-											</p>
-										))}
-									</div>
-								</div>
-							</li>
-						))}
-					</ul>
-				</div>
 			) : (
 				<ul class="features" role="list">
 			{
@@ -334,6 +297,8 @@ const iconMap: Record<string, string> = {
 												<img
 													src={partner.logo}
 													alt={partner.name}
+													width={partner.hideLabel ? 136 : 110}
+													height={partner.hideLabel ? 28 : 24}
 													class:list={[
 														"integration-logo-img",
 														{ "integration-logo-img--standalone": partner.hideLabel },

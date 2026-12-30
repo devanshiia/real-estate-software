@@ -718,7 +718,7 @@ function splitBoldPrefix(text: string): { prefix: string | null; rest: string } 
 
 				if (layout === "capabilities") {
 					return (
-						<section id={block.anchor_id || undefined} class="section">
+						<section id={block.anchor_id || "capabilities"} class="section">
 							<div class="container">
 								<div class="section-header section-header--center">
 									{block.eyebrow && <span class="eyebrow">{block.eyebrow}</span>}
