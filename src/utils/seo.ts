@@ -42,12 +42,12 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
 	"/features-marketing-automation": {
 		title: "Real Estate Lead Sync & Marketing Automation | ROI",
 		description:
-			"Sync Meta, Google Ads, 99acres, MagicBricks and Housing.com leads in real time. Track site visits and bookings back to each campaign.",
+			"Sync Meta and Google Ads leads in real time (99acres, MagicBricks and Housing.com coming soon). Track site visits and bookings back to each campaign.",
 	},
 	"/features/marketing-automation": {
 		title: "Real Estate Lead Sync & Marketing Automation | ROI",
 		description:
-			"Sync Meta, Google Ads, 99acres, MagicBricks and Housing.com leads in real time. Track site visits and bookings back to each campaign.",
+			"Sync Meta and Google Ads leads in real time (99acres, MagicBricks and Housing.com coming soon). Track site visits and bookings back to each campaign.",
 	},
 	"/features-post-sales": {
 		title: "Post-Sales & Handover Software for Real Estate Builders",

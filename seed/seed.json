@@ -1076,7 +1076,7 @@
 								{
 									"icon": "globe",
 									"title": "1. Leads Live Everywhere",
-									"description": "Enquiries arrive from 99acres, MagicBricks, Housing.com, Google Ads, Meta, WhatsApp, walk-ins, and channel partners.\nWithout dedicated **real estate lead management software**, leads stay scattered across tools.\nNobody has one clean view of who came in, who was called, and who is still waiting."
+									"description": "Enquiries arrive from 99acres, MagicBricks, Housing.com (Coming Soon), Google Ads, Meta, WhatsApp, walk-ins, and channel partners.\nWithout dedicated **real estate lead management software**, leads stay scattered across tools.\nNobody has one clean view of who came in, who was called, and who is still waiting."
 								},
 								{
 									"icon": "clock",
@@ -1486,7 +1486,7 @@
 								{
 									"icon": "plug",
 									"title": "Slow Portal & Ad Sync",
-									"description": "Manually downloading CSVs from Facebook Lead Ads, 99acres, MagicBricks, and Housing.com wastes critical minutes."
+									"description": "Manually downloading CSVs from Facebook Lead Ads, 99acres, MagicBricks, and Housing.com (Coming Soon) wastes critical minutes."
 								},
 								{
 									"icon": "bell",
@@ -1532,7 +1532,7 @@
 								{
 									"icon": "check",
 									"title": "1. Instant Ad & Property Portal Lead Sync",
-									"description": "Zero CSV downloads. Capture and deduplicate leads in real time from:\n- **Paid Ads:** Google Ads, Facebook & Instagram Lead Ads.\n- **Property Portals:** 99acres, MagicBricks, Housing.com, and custom website forms.\n- **Offline & Walk-Ins:** QR check-ins and event/expo captures."
+									"description": "Zero CSV downloads. Capture and deduplicate leads in real time from:\n- **Paid Ads:** Google Ads, Facebook & Instagram Lead Ads.\n- **Property Portals:** 99acres, MagicBricks, Housing.com (Coming Soon), and custom website forms.\n- **Offline & Walk-Ins:** QR check-ins and event/expo captures."
 								},
 								{
 									"icon": "check",
@@ -1873,7 +1873,7 @@
 								{
 									"icon": "moon",
 									"title": "After-Hours Drop-Off",
-									"description": "40%+ of property inquiries arrive evenings and weekends on 99acres, MagicBricks, Housing.com, and Meta Ads when calling floors are offline."
+									"description": "40%+ of property inquiries arrive evenings and weekends on 99acres, MagicBricks, Housing.com (Coming Soon), and Meta Ads when calling floors are offline."
 								},
 								{
 									"icon": "clock",
@@ -1939,7 +1939,7 @@
 								{
 									"icon": "zap",
 									"title": "Capture",
-									"description": "A buyer submits a form on Meta Ads, Google Ads, 99acres, MagicBricks, or your website."
+									"description": "A buyer submits a form on Meta Ads, Google Ads, 99acres, MagicBricks (Coming Soon), or your website."
 								},
 								{
 									"icon": "chat",
