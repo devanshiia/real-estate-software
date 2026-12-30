@@ -223,6 +223,9 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		font-size: var(--font-size-display);
 		line-height: var(--leading-tight);
 		letter-spacing: var(--tracking-tight);
+		overflow-wrap: normal;
+		word-break: normal;
+		hyphens: none;
 	}
 
 	.hero__announce + .hero__headline {
@@ -234,6 +237,10 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 		align-items: center;
 		gap: clamp(32px, 4.5vw, 56px);
+	}
+
+	.hero__content {
+		min-width: 0;
 	}
 
 	.hero__lead {
@@ -250,12 +257,16 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 	.hero__dashboard {
 		--rise-index: 2;
 		min-width: 0;
+		max-width: 100%;
 	}
 
 	.hero-dash {
 		padding: 20px;
 		display: grid;
 		gap: 16px;
+		min-width: 0;
+		max-width: 100%;
+		overflow: hidden;
 		background: var(--color-surface);
 		border: 1px solid var(--color-border-strong);
 		box-shadow: var(--shadow-card);
@@ -309,6 +320,7 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		background: var(--color-sunken);
 		display: grid;
 		gap: 4px;
+		min-width: 0;
 	}
 
 	.hero-dash__kpi-label {
@@ -335,6 +347,7 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		background: var(--color-sunken);
 		display: grid;
 		gap: 10px;
+		min-width: 0;
 	}
 
 	.hero-dash__funnel-head {
@@ -437,7 +450,7 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 	.hero--centered .hero__headline {
 		max-width: 18ch;
 		margin-inline: auto;
-		font-size: clamp(44px, 6.2vw, 88px);
+		font-size: clamp(32px, 6.2vw, 88px);
 	}
 
 	.hero--centered .hero__lead {
@@ -458,9 +471,46 @@ const typedWords = ["Developers", "Builders", "Brokers"];
 		}
 	}
 
+	@media (max-width: 640px) {
+		.hero__headline {
+			font-size: clamp(32px, 8.5vw, 48px);
+		}
+
+		.hero-typed-wrap {
+			white-space: normal;
+		}
+	}
+
 	@media (max-width: 520px) {
+		.hero-dash {
+			padding: 14px;
+			gap: 12px;
+		}
+
+		.hero-dash__top {
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
 		.hero-dash__kpis {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.hero-dash__bar-row {
+			grid-template-columns: 68px minmax(0, 1fr) 36px;
+			gap: 8px;
+		}
+
+		.hero-dash__feed-item {
+			align-items: flex-start;
+		}
+
+		.hero-dash__dot {
+			margin-block-start: 5px;
+		}
+
+		.hero-dash__feed-text {
+			white-space: normal;
 		}
 	}
 

@@ -532,13 +532,18 @@ const faqBlock = {
 			border-inline-start: 0;
 		}
 
-		.cmp-table__need,
-		.cmp-table__generic,
-		.cmp-table__ours {
+		.cmp-table td.cmp-table__need,
+		.cmp-table td.cmp-table__generic,
+		.cmp-table td.cmp-table__ours {
 			width: 100%;
 		}
 
-		.cmp-table__ours {
+		.cmp-table td.cmp-table__generic {
+			padding: 10px 12px;
+			border-radius: 10px;
+		}
+
+		.cmp-table td.cmp-table__ours {
 			background: transparent;
 		}
 
