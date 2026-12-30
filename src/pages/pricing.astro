@@ -393,10 +393,11 @@ const faqBlock = {
 		border-radius: 24px;
 	}
 
-	.pr-plan--highlighted {
-		background: var(--color-night);
-		color: var(--color-on-night);
-		border-color: transparent;
+	.card.pr-plan--highlighted {
+		background: var(--color-night, #13111c);
+		background-image: none;
+		color: var(--color-on-night, #f8fafc);
+		border-color: rgb(255 255 255 / 0.12);
 	}
 
 	.pr-plan__head {
