@@ -2,18 +2,41 @@
 
 > AI-Powered Real Estate CRM Software for Developers, Builders, and Brokers in India.
 
-Real Estate Software unifies lead capture, 24/7 WhatsApp and AI voice pre-sales, site-visit scheduling, live tower and unit inventory, channel partner attribution, and post-sales handover in one connected platform.
+Real Estate Software (https://realestatesoftware.co.in) unifies lead capture, 24/7 WhatsApp and AI voice pre-sales, site-visit scheduling, live tower and unit inventory, channel partner attribution, and post-sales handover in one connected platform.
 
-## Pages
+## Core Pages
 
-- [Home](https://real-estate-software.client-ledger.workers.dev/): Overview of Real Estate Software, problem breakdown, developer and broker workflows, AI features, integrations, and FAQs.
-- [Contact and Book a Demo](https://real-estate-software.client-ledger.workers.dev/contact): Schedule a personalized product walkthrough or reach sales and onboarding support.
+- [Home](https://realestatesoftware.co.in/): Overview of Real Estate Software, problem breakdown, developer and broker workflows, AI features, integrations, and FAQs.
+- [Integrations](https://realestatesoftware.co.in/integrations): Full breakdown of telephony, messaging, email, ad-platform, and AI integrations.
+- [Pricing](https://realestatesoftware.co.in/pricing): Plans and pricing for real estate developers, builders, and brokerages.
+- [About Us](https://realestatesoftware.co.in/about): Company background, Insomniacs Digital Private Limited, and platform overview.
+- [Contact](https://realestatesoftware.co.in/contact): Reach sales, onboarding, and support teams.
+- [Book a Free Demo](https://realestatesoftware.co.in/demo): Schedule a personalized product walkthrough.
 
-## Platform Sections
+## Feature Pages
 
-- [Unified Sales Lifecycle](https://real-estate-software.client-ledger.workers.dev/#platform): One lead record, conversation history, and sales pipeline.
-- [Developers and Brokers](https://real-estate-software.client-ledger.workers.dev/#solutions): Dedicated workflows for real estate developers, builders, brokers, agencies, and channel partners.
-- [Inbuilt AI Features](https://real-estate-software.client-ledger.workers.dev/#ai-features): 24/7 WhatsApp AI conversations, automated AI voice calling, instant lead qualification, and site-visit booking.
-- [Connected Workflow](https://real-estate-software.client-ledger.workers.dev/#how-it-works): Four-step workflow from first enquiry to final handover and brokerage payouts.
-- [Integrations and Ecosystem](https://real-estate-software.client-ledger.workers.dev/#integrations): WhatsApp Business API, Exotel, Google Ads, Meta Lead Ads, SAP, Salesforce, Zoho, CRE Matrix, FloorTap, PropVR, HomeCapital, and The Phygital Studio.
-- [Security and FAQs](https://real-estate-software.client-ledger.workers.dev/#faq): Role-based access, data ownership, migration, and common questions.
+- [AI in Pre-Sales](https://realestatesoftware.co.in/features/ai-pre-sales): Qualify property buyers 24/7 with WhatsApp AI and voice calling, capture budget and BHK preferences, and book site visits.
+- [Marketing Automation](https://realestatesoftware.co.in/features/marketing-automation): Connect Meta Lead Ads and Google Ads to site visits with automated multi-channel nurture and Beat AI attribution.
+- [Channel Partner CRM](https://realestatesoftware.co.in/features/channel-partner-crm): Timestamped broker lead registration, source locking, and brokerage payout tracking.
+- [Inventory Management](https://realestatesoftware.co.in/features/inventory-management): Live tower and unit inventory (Available, Blocked, Booked), instant cost sheets, and zero double-booking.
+- [Post-Sales & Handover](https://realestatesoftware.co.in/features/post-sales): Milestone checklists, demand letters, documentation tracking, and buyer possession workflows.
+
+## Comparisons
+
+- [Real Estate CRM vs Generic CRM](https://realestatesoftware.co.in/compare/real-estate-crm-vs-generic-crm): Purpose-built real estate workflows compared with general-purpose CRMs.
+- [Real Estate Software vs Excel & WhatsApp](https://realestatesoftware.co.in/compare/real-estate-software-vs-excel-whatsapp): Replacing spreadsheets and manual WhatsApp follow-ups with a unified CRM.
+
+## Home Page Sections
+
+- [Unified Sales Lifecycle](https://realestatesoftware.co.in/#platform): One lead record, conversation history, and sales pipeline.
+- [Developers and Brokers](https://realestatesoftware.co.in/#solutions): Dedicated workflows for real estate developers, builders, brokers, agencies, and channel partners.
+- [Inbuilt AI Features](https://realestatesoftware.co.in/#ai-features): 24/7 WhatsApp AI conversations, automated AI voice calling, instant lead qualification, and site-visit booking.
+- [One Platform Operations](https://realestatesoftware.co.in/#operations): Site-visit coordination, marketing automation, live tower inventory, documentation tracking, channel partner management, and post-sales handover.
+- [Connected Workflow](https://realestatesoftware.co.in/#how-it-works): Step-by-step workflow from first enquiry to final handover and brokerage payouts.
+- [Partners & Integrations](https://realestatesoftware.co.in/#integrations): Exotel, MCUBE, WhatsApp, MSG91 / Textlocal, Gmail Workspace, Microsoft 365, Zoho Mail, Amazon SES, SendGrid, Mailgun, Brevo, Meta, Google Ads, and upcoming Property Portals (99acres, MagicBricks, Housing.com).
+- [Security and FAQs](https://realestatesoftware.co.in/#faq): Role-based access, data ownership, migration, and common questions.
+
+## Legal
+
+- [Privacy Policy](https://realestatesoftware.co.in/privacy-policy)
+- [Terms of Service](https://realestatesoftware.co.in/terms-of-service)
