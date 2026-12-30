@@ -42,12 +42,12 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
 	"/features-marketing-automation": {
 		title: "Real Estate Lead Sync & Marketing Automation | ROI",
 		description:
-			"Sync Meta and Google Ads leads in real time (99acres, MagicBricks and Housing.com coming soon). Track site visits and bookings back to each campaign.",
+			"Sync Meta and Google Ads leads in real time, automate buyer nurture flows, and track site visits and bookings back to each campaign.",
 	},
 	"/features/marketing-automation": {
 		title: "Real Estate Lead Sync & Marketing Automation | ROI",
 		description:
-			"Sync Meta and Google Ads leads in real time (99acres, MagicBricks and Housing.com coming soon). Track site visits and bookings back to each campaign.",
+			"Sync Meta and Google Ads leads in real time, automate buyer nurture flows, and track site visits and bookings back to each campaign.",
 	},
 	"/features-post-sales": {
 		title: "Post-Sales & Handover Software for Real Estate Builders",
@@ -63,6 +63,11 @@ const SEO_OVERRIDES: Record<string, SeoOverride> = {
 		title: "Real Estate CRM Integrations | Exotel, WhatsApp & Meta",
 		description:
 			"Connect Exotel, WhatsApp Business API, Meta Lead Ads, Google Ads and SMS gateways to your real estate CRM. No third-party middleware fees.",
+	},
+	"/pricing": {
+		title: "Pricing | Real Estate Software",
+		description:
+			"Pay once for access, pay only for what you use. Explore Lite and Enterprise plans, token pricing, and frequently asked questions.",
 	},
 	"/demo": {
 		title: "Book a Free Real Estate CRM Demo | Personalised Walkthrough",

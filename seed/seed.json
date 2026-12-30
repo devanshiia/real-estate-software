@@ -971,6 +971,11 @@
 				},
 				{
 					"type": "custom",
+					"label": "Pricing",
+					"url": "/pricing"
+				},
+				{
+					"type": "custom",
 					"label": "Compare",
 					"url": "#",
 					"children": [
@@ -1007,6 +1012,11 @@
 					"type": "custom",
 					"label": "Integration",
 					"url": "/#integrations"
+				},
+				{
+					"type": "custom",
+					"label": "Pricing",
+					"url": "/pricing"
 				},
 				{
 					"type": "custom",
@@ -1250,8 +1260,8 @@
 							"anchor_id": "marketing-automation",
 							"eyebrow": "AI Marketing Automation",
 							"headline": "Run Smarter Campaigns. Connect Ad Spend Directly to Site Visits.",
-							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Connect your marketing directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
-							"points": "**Instant Ad & Portal Lead Sync:** Real-time capture from Google Ads, Meta Lead Ads (Facebook & Instagram), and website forms.\n**Multi-Channel Nurture Flows:** Automated follow-up sequences across WhatsApp, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Revive dormant enquiries when new phases, offers, or price revisions launch.\n**Source-to-Booking ROI Tracking:** See which campaigns and ad sets generate site visits and closed deals—not just raw clicks.",
+							"body": "Stop downloading CSV sheets from ad accounts and chasing cold leads manually. Powered by **Beat AI**, our marketing intelligence layer connects your campaigns directly to your sales pipeline so every rupee spent is tracked from first click to final booking.",
+							"points": "**Instant Ad & Portal Lead Sync:** Real-time capture from Google Ads, Meta Lead Ads (Facebook & Instagram), and website forms.\n**Multi-Channel Nurture Flows:** Automated follow-up sequences across WhatsApp, SMS, and email tailored to buyer interest.\n**Smart Lead Re-Engagement:** Revive dormant enquiries when new phases, offers, or price revisions launch.\n**Beat AI Decision & ROI Intelligence:** Score buyer propensity, model multi-touch attribution, and see which campaigns generate site visits and closed deals—not just raw clicks.",
 							"cta_label": "Explore Marketing & Lead Automation",
 							"cta_url": "/contact"
 						},

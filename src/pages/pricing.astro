@@ -1,0 +1,588 @@
+---
+import { Icon } from "astro-iconset/components";
+import FAQ from "../components/blocks/FAQ.astro";
+import Base from "../layouts/Base.astro";
+
+const title = "Pricing | Real Estate Software";
+const description =
+	"Pay once for access, pay only for what you use. Explore Lite and Enterprise plans, token pricing, and frequently asked questions.";
+
+const liteFeatures = [
+	"Seats never* expire while your account stays active",
+	"5,00,000 tokens per account (1 token = 1 paisa)",
+	"Tokens valid 12 months - oldest used first",
+	"WhatsApp, SMS, email and calling",
+	"Convo AI with zero data retention",
+	"Your first live demo is free",
+	"Add users anytime at ₹5,000 per user",
+	"Unlimited Projects",
+	"Ask ACX",
+	"AI Communication Workflows",
+	"AI Calling",
+	"AI Call Analysis",
+	"Site Visit Management",
+	"Site Visit Automation",
+	"WhatsApp Automation",
+	"Email Automation",
+	"Channel Partner Management",
+	"Report Builder (automated reports)",
+];
+
+const enterpriseFeatures = [
+	"Customer segmentation",
+	"Booking module",
+	"Inventory management",
+	"Source attribution model",
+	"Integration and tech support included in the first year",
+	"Priority support",
+	"Generous server-usage limits",
+	"Unlimited tokens",
+	"No dormancy on inactive accounts",
+];
+
+const safeguards = [
+	{
+		icon: "ph:chat-circle",
+		title: "SMS DLT registration",
+		description: "Sender ID and templates approved",
+	},
+	{
+		icon: "ph:check-circle",
+		title: "WhatsApp verification",
+		description: "Business verified, templates approved",
+	},
+	{
+		icon: "ph:file-text",
+		title: "Consent on record",
+		description: "Captured for every contact",
+	},
+	{
+		icon: "ph:shield-check",
+		title: "Private AI",
+		description: "Zero data retention on every AI request",
+	},
+];
+
+const faqBlock = {
+	_type: "marketing_faq" as const,
+	_version: 1 as const,
+	_key: "pricing-faq",
+	anchor_id: "faq",
+	eyebrow: "FAQ",
+	headline: "Questions, answered",
+	subheadline: "The fine print, in plain words.",
+	items: [
+		{
+			question: "What are tokens?",
+			answer:
+				"Tokens are the one balance you use for everything on Totality - WhatsApp, SMS, email, calls and AI. 1 token = 1 paisa, so 100 tokens = ₹1.",
+		},
+		{
+			question: "Do I pay for access every year?",
+			answer:
+				"No. Access is a one-time payment. It stays active as long as you buy at least 10,00,000 tokens (₹10,000) each year, which you use for your own messaging, calling and AI.",
+		},
+		{
+			question: "What happens if I miss the yearly token minimum?",
+			answer:
+				"Your seats are paused and your data is kept safe for 1 month. To reactivate, pay a 5,00,000-token (₹5,000) reactivation fee plus the tokens you were short by.",
+		},
+		{
+			question: "Do tokens expire?",
+			answer:
+				"Yes, 12 months after purchase. Your oldest tokens are always used first, and we remind you 60, 30 and 7 days before any tokens expire. Expired tokens are not refunded.",
+		},
+		{
+			question: "Can I add more users later?",
+			answer:
+				"Yes. You can add more users at any time for ₹5,000 (5,00,000 tokens) per user. Your earlier payments are never* wasted.",
+		},
+		{
+			question: "Is GST included?",
+			answer:
+				"No. All prices are before 18% GST, which is added at checkout when you buy tokens.",
+		},
+		{
+			question: "Can usage rates change?",
+			answer:
+				"Our rates follow WhatsApp and telecom partner costs. If those change, we publish the new rate with 30 days' notice.",
+		},
+		{
+			question: "I'm an existing customer. What changes for me?",
+			answer:
+				"Nothing until your renewal. We'll contact you well before renewal with a side-by-side of your current and new pricing.",
+		},
+	],
+};
+---
+
+<Base title={title} description={description}>
+	<section class="container section pr-hero">
+		<div class="pr-hero__inner">
+			<span class="eyebrow">Pricing</span>
+			<h1 class="display pr-hero__title">Transparent Pricing Built for Indian Real Estate Teams</h1>
+			<p class="lead pr-hero__sub">
+				One-time seat access for your sales, pre-sales, and post-sales teams—paired with a single
+				pay-as-you-go token balance for WhatsApp, cloud calling, SMS, email, and AI.
+			</p>
+			<div class="pr-hero__pills">
+				<span class="pr-pill">One-time seat access from ₹5,000</span>
+				<span class="pr-pill">Zero WhatsApp API BSP markups</span>
+				<span class="pr-pill">First live demo free · 18% GST applicable</span>
+			</div>
+		</div>
+
+		<div class="pr-steps">
+			<article class="card pr-step">
+				<span class="pr-step__num">1</span>
+				<div>
+					<h2 class="pr-step__title">Buy access once</h2>
+					<p class="pr-step__desc">
+						Add seats for your builders, brokers, and pre-sales reps once—no recurring per-seat
+						SaaS renewals while your account stays active.
+					</p>
+				</div>
+			</article>
+			<article class="card pr-step">
+				<span class="pr-step__num">2</span>
+				<div>
+					<h2 class="pr-step__title">Top up tokens as you grow</h2>
+					<p class="pr-step__desc">
+						Use one token balance across WhatsApp, Exotel/MCUBE calls, SMS, email, and AI
+						workflows. Valid 12 months.
+					</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section id="plans" class="container section">
+		<header class="section-header section-header--center">
+			<h2 class="section-headline">Two Simple Access Plans</h2>
+			<p class="section-subheadline">
+				One-time payment per user. Seats never* expire while your account stays active.
+			</p>
+		</header>
+
+		<div class="pr-plans">
+			<article class="card pr-plan">
+				<div class="pr-plan__head">
+					<div>
+						<h3 class="pr-plan__name">Lite</h3>
+						<p class="pr-plan__tag">Your sales team's second brain</p>
+					</div>
+				</div>
+
+				<div class="pr-plan__price-block">
+					<p class="pr-plan__price">
+						<span class="display pr-plan__amount">₹5,000</span>
+						<span class="pr-plan__tokens">5,00,000 tokens</span>
+					</p>
+					<p class="pr-plan__note">Per user, one-time payment. 18% GST applicable at checkout.</p>
+				</div>
+
+				<ul class="pr-plan__features" role="list">
+					{liteFeatures.map((feature) => (
+						<li>
+							<span class="tick" aria-hidden="true">
+								<Icon name="ph:check" />
+							</span>
+							<span>{feature}</span>
+						</li>
+					))}
+				</ul>
+
+				<div class="pr-plan__action">
+					<a href="/contact" class="btn btn-primary btn-lg">
+						<span>Get Started</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
+				</div>
+			</article>
+
+			<article class="card pr-plan pr-plan--highlighted">
+				<div class="pr-plan__head">
+					<div>
+						<h3 class="pr-plan__name">Enterprise</h3>
+						<p class="pr-plan__tag">For large enterprises and high-volume sales teams.</p>
+					</div>
+					<span class="pr-plan__badge">High Volume</span>
+				</div>
+
+				<div class="pr-plan__price-block">
+					<p class="pr-plan__price">
+						<span class="display pr-plan__amount">Price on request</span>
+					</p>
+					<p class="pr-plan__note">Custom pricing for high-volume teams - talk to us.</p>
+				</div>
+
+				<ul class="pr-plan__features" role="list">
+					{enterpriseFeatures.map((feature) => (
+						<li>
+							<span class="tick" aria-hidden="true">
+								<Icon name="ph:check" />
+							</span>
+							<span>{feature}</span>
+						</li>
+					))}
+				</ul>
+
+				<div class="pr-plan__action">
+					<a href="/contact" class="btn btn-light btn-lg">
+						<span>Talk to us</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
+				</div>
+			</article>
+		</div>
+
+		<p class="pr-footnote">
+			1 token = 1 paisa. *Minimum 10,00,000 tokens (₹10,000) purchase required every year
+		</p>
+	</section>
+
+	<section class="sheet sheet--sunken sheet-section">
+		<div class="container sheet-body">
+			<header class="section-header section-header--center">
+				<h2 class="section-headline">Safe sending, built in</h2>
+				<p class="section-subheadline">
+					Every messaging and calling channel goes live only after these compliance checks.
+				</p>
+			</header>
+
+			<div class="pr-safe-grid">
+				{safeguards.map((item) => (
+					<article class="card pr-safe-card">
+						<span class="icon-tile" aria-hidden="true">
+							<Icon name={item.icon} />
+						</span>
+						<h3 class="pr-safe-card__title">{item.title}</h3>
+						<p class="pr-safe-card__desc">{item.description}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<FAQ value={faqBlock} index={0} blockKey="pricing-faq" />
+
+	<section class="sheet sheet--night sheet-section">
+		<div class="container sheet-body pr-cta">
+			<div class="pr-cta__inner">
+				<h2 class="section-headline pr-cta__title">
+					Start selling with Real Estate Software today.
+				</h2>
+				<p class="pr-cta__sub">
+					Book a free personalised walkthrough to see how seat access, token usage, and AI workflows
+					fit your sales team.
+				</p>
+				<div class="actions pr-cta__actions">
+					<a href="/contact" class="btn btn-light btn-lg">
+						<span>Book a Free Demo</span>
+						<Icon name="ph:arrow-right" aria-hidden="true" class="arrow" />
+					</a>
+					<a href="#plans" class="btn btn-glass btn-lg">
+						<span>See Plans</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pr-hero {
+		padding-block-end: 16px;
+	}
+
+	.pr-hero__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		max-width: 760px;
+		margin-inline: auto;
+	}
+
+	.pr-hero__title {
+		margin-block-start: 14px;
+		text-wrap: balance;
+	}
+
+	.pr-hero__sub {
+		margin-block-start: 18px;
+		max-width: 60ch;
+	}
+
+	.pr-hero__pills {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px;
+		margin-block-start: 24px;
+	}
+
+	.pr-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 6px 14px;
+		border-radius: var(--radius-full);
+		background: var(--color-sunken);
+		border: 1px solid var(--color-border);
+		font-size: 0.84rem;
+		font-weight: 500;
+		color: var(--color-text-secondary);
+	}
+
+	.pr-steps {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		max-width: 900px;
+		margin: 32px auto 0;
+	}
+
+	.pr-step {
+		display: flex;
+		align-items: flex-start;
+		gap: 16px;
+		padding: 22px 24px;
+	}
+
+	.pr-step__num {
+		width: 34px;
+		height: 34px;
+		border-radius: var(--radius-full);
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		font-size: 0.95rem;
+		flex-shrink: 0;
+	}
+
+	.pr-step__title {
+		font-family: var(--font-heading);
+		font-size: 1.05rem;
+		font-weight: 600;
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.pr-step__desc {
+		margin: 4px 0 0;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+	}
+
+	/* Plans */
+	.pr-plans {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+		align-items: stretch;
+	}
+
+	.pr-plan {
+		display: flex;
+		flex-direction: column;
+		padding: 32px;
+		border-radius: 24px;
+	}
+
+	.pr-plan--highlighted {
+		background: var(--color-night);
+		color: var(--color-on-night);
+		border-color: transparent;
+	}
+
+	.pr-plan__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.pr-plan__name {
+		font-family: var(--font-heading);
+		font-size: 1.35rem;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	.pr-plan__tag {
+		margin: 6px 0 0;
+		font-size: 0.94rem;
+		color: var(--color-text-secondary);
+	}
+
+	.pr-plan--highlighted .pr-plan__tag {
+		color: var(--color-on-night-muted);
+	}
+
+	.pr-plan__badge {
+		padding: 4px 10px;
+		border-radius: var(--radius-full);
+		font-size: 0.75rem;
+		font-weight: 600;
+		background: rgb(255 255 255 / 0.14);
+		color: var(--color-on-night);
+		white-space: nowrap;
+	}
+
+	.pr-plan__price-block {
+		margin-block-start: 22px;
+		padding-block-end: 20px;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.pr-plan--highlighted .pr-plan__price-block {
+		border-block-end-color: rgb(255 255 255 / 0.14);
+	}
+
+	.pr-plan__price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 10px;
+		margin: 0;
+	}
+
+	.pr-plan__amount {
+		font-size: clamp(2rem, 3.2vw, 2.6rem);
+		line-height: 1.1;
+	}
+
+	.pr-plan__tokens {
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.pr-plan__note {
+		margin: 8px 0 0;
+		font-size: 0.86rem;
+		color: var(--color-muted);
+	}
+
+	.pr-plan--highlighted .pr-plan__note {
+		color: var(--color-on-night-muted);
+	}
+
+	.pr-plan__features {
+		list-style: none;
+		margin: 22px 0 28px;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 11px;
+		font-size: 0.94rem;
+		line-height: 1.45;
+	}
+
+	.pr-plan__features li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.pr-plan--highlighted .tick {
+		background: rgb(255 255 255 / 0.14);
+		color: var(--color-on-night);
+	}
+
+	.pr-plan__action {
+		margin-block-start: auto;
+	}
+
+	.pr-plan__action .btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.pr-footnote {
+		margin: 20px 0 0;
+		text-align: center;
+		font-size: 0.86rem;
+		color: var(--color-muted);
+	}
+
+	/* Safe sending */
+	.pr-safe-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.pr-safe-card {
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.pr-safe-card__title {
+		font-family: var(--font-heading);
+		font-size: 1rem;
+		font-weight: 600;
+		margin: 6px 0 0;
+		color: var(--color-text);
+	}
+
+	.pr-safe-card__desc {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.45;
+		color: var(--color-text-secondary);
+	}
+
+	/* CTA */
+	.pr-cta {
+		text-align: center;
+	}
+
+	.pr-cta__inner {
+		max-width: 640px;
+		margin-inline: auto;
+	}
+
+	.pr-cta__title {
+		color: var(--color-on-night);
+	}
+
+	.pr-cta__sub {
+		margin: 14px auto 0;
+		font-size: 1.02rem;
+		line-height: 1.6;
+		color: var(--color-on-night-muted);
+	}
+
+	.pr-cta__actions {
+		margin-block-start: 28px;
+		justify-content: center;
+	}
+
+	@media (max-width: 960px) {
+		.pr-steps,
+		.pr-plans {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.pr-safe-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.pr-plan {
+			padding: 24px;
+		}
+
+		.pr-safe-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
